@@ -1,0 +1,11 @@
+# File export gốc từ Canva (22MB), chỉ để tham chiếu
+_design/
+
+# Cấu hình cục bộ của Claude / editor
+.claude/
+.vscode/
+
+# Rác hệ điều hành
+Thumbs.db
+Desktop.ini
+.DS_Store
