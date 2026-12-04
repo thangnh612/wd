@@ -103,5 +103,11 @@ Người dùng bật "giảm chuyển động" trong hệ điều hành sẽ kh�
 
 ## Đăng web
 
-Upload mọi thứ trừ `_design/` lên một host tĩnh bất kỳ (Netlify, Vercel, GitHub Pages, Cloudflare Pages).
+Web đang chạy trên Cloudflare Worker `wd`: https://wd.tc626.workers.dev
+
+- Worker đã nối với repo GitHub `thangnh612/wd`. Mỗi lần push lên `main`, Cloudflare tự chạy `npx wrangler deploy`.
+- Cấu hình deploy nằm trong `wrangler.jsonc`.
+- `.assetsignore` liệt kê các file không đưa lên web: README, docs, tests, apps-script.
+- Xem tiến trình build trong Cloudflare: Workers & Pages → `wd` → Deployments.
+
 Thẻ `og:image` đang là đường dẫn tương đối. Sau khi có domain, đổi thành URL đầy đủ để Zalo/Facebook hiện ảnh xem trước.
