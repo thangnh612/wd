@@ -440,3 +440,6 @@ label[for="f-count"] { margin-top: calc(38 * var(--uf)); }
 /* S3: đoạn thư dùng font serif nghiêng (Lora Italic) cho cảm giác kể chuyện */
 .s3 .letter { font-family: "Lora", Georgia, serif; font-style: italic; letter-spacing: .005em; }
 .s3 .letter p + p { margin-top: .7em; }
+
+/* Phần đang tạm ẩn bằng thuộc tính hidden */
+.sec[hidden] { display: none; }
