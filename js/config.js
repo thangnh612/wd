@@ -11,4 +11,7 @@ window.WEDDING_CONFIG = {
   // Chép file nhạc của bạn vào đường dẫn này (mp3 nên dưới ~5MB để tải nhanh).
   musicSrc: "assets/audio/music.mp3",
   musicVolume: 0.6, // 0 → 1
+
+  // Hiện tên khách từ link ?to=... (bìa, lời mời, ô họ tên). Đang TẠM TẮT: đổi thành true để bật lại.
+  showGuestName: false,
 };

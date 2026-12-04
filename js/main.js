@@ -6,7 +6,7 @@
   document.documentElement.classList.add("js");
 
   /* ---------------- Tên khách (?to=...) ---------------- */
-  var guest = window.getGuestName ? window.getGuestName(location.search) : "";
+  var guest = (cfg.showGuestName !== false && window.getGuestName) ? window.getGuestName(location.search) : "";
   if (guest) {
     var coverGuest = document.getElementById("coverGuest");
     var inviteGuest = document.getElementById("inviteGuest");

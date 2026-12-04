@@ -37,6 +37,8 @@ Trang bìa: ảnh phủ kín màn hình, phong bì được đặt theo đúng v
 
 ## Link riêng cho từng khách
 
+> **Đang tạm tắt:** `showGuestName: false` trong `js/config.js`. Đổi thành `true` để bật lại.
+
 Thêm `?to=<tên khách>` vào link thì tên hiện ở 3 chỗ:
 - trang bìa, dạng "Kính gửi …": phía trên phong bì, hoặc viết lên phong bì (dưới con dấu) khi màn hình rộng không đủ chỗ
 - trên đường kẻ đứt sau "Trân trọng kính mời:"
