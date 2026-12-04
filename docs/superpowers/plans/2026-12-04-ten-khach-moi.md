@@ -19,7 +19,7 @@
 - Name in the invitation: Pinyon Script, directly above `.dash`.
 - RSVP field `#f-name` is prefilled and stays editable.
 - No name means the page looks exactly as it does now.
-- Link format for the README: `="https://demo.tc626.workers.dev/?to="&ENCODEURL(A2)`
+- Link format for the README: `="https://wd.tc626.workers.dev/?to="&ENCODEURL(A2)`
 - `#noi-dung` must still work together with `?to=`.
 
 ## Review Focus

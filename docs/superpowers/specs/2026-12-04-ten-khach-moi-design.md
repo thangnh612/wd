@@ -4,7 +4,7 @@
 Mỗi khách nhận một link riêng. Khi mở link, khách thấy tên mình trên thiệp, giống thiệp in có ghi tên.
 
 ## Cách làm đã chọn: tên nằm trong link (cách A)
-- Link có dạng `https://demo.tc626.workers.dev/?to=<tên đã mã hoá>`.
+- Link có dạng `https://wd.tc626.workers.dev/?to=<tên đã mã hoá>`.
 - Cách B (mã ngắn, danh sách nằm trong web) bị loại: phải đưa web lên lại mỗi lần thêm khách, và ai cũng xem được toàn bộ danh sách.
 - Cách C (mã ngắn, danh sách trong Google Sheet) bị loại: cần cài thêm phần Apps Script, và tên có thể hiện chậm. Có thể làm sau nếu muốn link gọn.
 
@@ -33,7 +33,7 @@ Trang giữ nguyên như hiện tại:
 
 ## Tạo link cho khách
 - Danh sách khách nằm trong Google Sheet: cột A là tên, cột B là link.
-- Công thức cột B: `="https://demo.tc626.workers.dev/?to="&ENCODEURL(A2)`
+- Công thức cột B: `="https://wd.tc626.workers.dev/?to="&ENCODEURL(A2)`
 - Hướng dẫn được ghi vào README.
 
 ## Không làm

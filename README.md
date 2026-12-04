@@ -51,13 +51,13 @@ Tạo link hàng loạt bằng Google Sheet:
 | | A | B |
 |---|---|---|
 | 1 | Tên khách | Link |
-| 2 | Anh Minh & gia đình | `="https://demo.tc626.workers.dev/?to="&ENCODEURL(A2)` |
+| 2 | Anh Minh & gia đình | `="https://wd.tc626.workers.dev/?to="&ENCODEURL(A2)` |
 
 Kéo công thức ở cột B xuống cho các dòng tiếp theo.
 
 Lưu ý:
 - Tên tối đa 60 ký tự. Phần dư sẽ bị cắt, kể cả cắt giữa một từ, nên hãy viết tên ngắn gọn.
-- Đổi domain thì sửa phần `https://demo.tc626.workers.dev/` trong công thức.
+- Đổi domain thì sửa phần `https://wd.tc626.workers.dev/` trong công thức.
 - Ảnh xem trước khi gửi qua Zalo/Facebook giống nhau cho mọi link. Tên chỉ hiện khi khách mở thiệp.
 - Test của hàm đọc tên: `node --test tests/` (cần Node 16.17 trở lên).
 
