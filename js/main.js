@@ -158,7 +158,7 @@
   }
 
   /* ---------------- Đếm ngược ---------------- */
-  var target = new Date(cfg.weddingDate || "2027-01-16T16:00:00+07:00").getTime();
+  var target = new Date(cfg.weddingDate || "2027-01-17T11:00:00+07:00").getTime();
   var nums = {};
   document.querySelectorAll("#countdown .cd-num").forEach(function (el) { nums[el.dataset.k] = el; });
 
