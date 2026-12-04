@@ -1,0 +1,14 @@
+# Không đưa các file này lên web (chỉ dùng khi phát triển)
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+apps-script
+docs
+tests
+_design
+.claude
+.vscode
+.superpowers
+node_modules

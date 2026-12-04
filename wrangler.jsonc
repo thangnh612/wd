@@ -1,0 +1,9 @@
+// Cấu hình deploy lên Cloudflare Worker "wd" (https://wd.tc626.workers.dev).
+// Cloudflare tự chạy `npx wrangler deploy` mỗi lần push lên nhánh main.
+{
+  "name": "wd",
+  "compatibility_date": "2026-11-26",
+  "assets": {
+    "directory": "./"
+  }
+}
