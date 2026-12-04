@@ -5,71 +5,41 @@
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add("js");
 
+  /* ---------------- Tên khách (?to=...) ---------------- */
+  var guest = window.getGuestName ? window.getGuestName(location.search) : "";
+  if (guest) {
+    var coverGuest = document.getElementById("coverGuest");
+    var inviteGuest = document.getElementById("inviteGuest");
+    coverGuest.querySelector(".cg-name").textContent = guest;
+    inviteGuest.textContent = guest;
+    coverGuest.hidden = false;
+    inviteGuest.hidden = false;
+    inviteGuest.parentNode.classList.add("has-guest");
+
+    // Màn hình rộng (16:9, điện thoại xoay ngang) không đủ chỗ phía trên phong bì
+    // → viết tên lên phần trống dưới con dấu, như địa chỉ trên phong thư
+    var placeCoverGuest = function () {
+      var cover = document.getElementById("cover");
+      if (cover.hidden) return;
+      coverGuest.classList.remove("cg-on-env");
+      coverGuest.style.top = "";
+      coverGuest.style.removeProperty("--eh");
+      if (coverGuest.getBoundingClientRect().top >= 8) return;
+      var env = document.getElementById("openBtn").getBoundingClientRect();
+      coverGuest.classList.add("cg-on-env");
+      coverGuest.style.setProperty("--eh", Math.round(env.height) + "px");
+      coverGuest.style.top = Math.round(env.top + env.height * 0.76 - cover.getBoundingClientRect().top) + "px";
+    };
+    placeCoverGuest();
+    window.addEventListener("resize", placeCoverGuest);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCoverGuest);
+  }
+
   /* ---------------- Mở thiệp ---------------- */
   var cover = document.getElementById("cover");
   var content = document.getElementById("content");
   var openBtn = document.getElementById("openBtn");
   var opened = false;
-  var coverInner = document.getElementById("coverInner");
-
-  function fitCover() {
-    var s = Math.max(1, cover.clientHeight / coverInner.offsetHeight);
-    coverInner.style.setProperty("--cs", s.toFixed(4));
-  }
-  fitCover();
-  window.addEventListener("resize", fitCover);
-
-  /* ---------------- Khung ảnh bên trái (màn hình rộng) ---------------- */
-  // Ảnh hiện ở khung trái cho từng phần: [bìa, S1, S2, S3, S4, S5, S6, S7]
-  // (tránh trùng với ảnh đang có trong cột bên phải cùng phần đó)
-  var SIDE_PHOTOS = ["s1-hero", "s7-studio", "s7-1", "s4-bg", "s3-chandelier", "s7-4", "s7-3", "s1-hero"];
-  var wideMQ = window.matchMedia("(min-width: 900px) and (min-aspect-ratio: 1/1)");
-  var side = document.getElementById("side");
-  var sideSlides = document.getElementById("sideSlides");
-  var sideBuilt = false;
-  var slideEls = {};
-  var activeKey = null;
-
-  function ensureSlide(key) {
-    if (!key || slideEls[key]) return slideEls[key];
-    var src = "assets/img/" + key + ".webp";
-    var el = document.createElement("div");
-    el.className = "side-slide";
-    el.innerHTML = '<img class="blur" alt="" src="' + src + '"><img class="main" alt="" src="' + src + '">';
-    sideSlides.appendChild(el);
-    slideEls[key] = el;
-    return el;
-  }
-
-  function showSide(i) {
-    var key = SIDE_PHOTOS[i];
-    if (!key || key === activeKey) return;
-    var el = ensureSlide(key);
-    ensureSlide(SIDE_PHOTOS[i + 1]); // tải trước ảnh kế tiếp
-    if (activeKey) slideEls[activeKey].classList.remove("on");
-    void el.offsetWidth;
-    el.classList.add("on");
-    activeKey = key;
-  }
-
-  function buildSide() {
-    if (sideBuilt || !wideMQ.matches) return;
-    sideBuilt = true;
-    var secs = [cover].concat([].slice.call(document.querySelectorAll("#content > .sec")));
-    showSide(0);
-    setTimeout(function () { side.classList.add("ready"); }, 200);
-    if (!("IntersectionObserver" in window)) return;
-    // Phần nào đi qua đường giữa màn hình thì đổi ảnh theo phần đó
-    var sio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) showSide(secs.indexOf(e.target));
-      });
-    }, { rootMargin: "-50% 0px -50% 0px", threshold: 0 });
-    secs.forEach(function (s) { sio.observe(s); });
-  }
-  buildSide();
-  if (wideMQ.addEventListener) wideMQ.addEventListener("change", buildSide);
-  else if (wideMQ.addListener) wideMQ.addListener(buildSide);
 
   /* ---------------- Nhạc nền ---------------- */
   var audio = document.getElementById("bgMusic");
@@ -143,8 +113,8 @@
       setTimeout(function () { musicBtn.classList.add("show"); }, reduceMotion ? 0 : 1200);
     }
     openBtn.classList.add("opening");
-    var t1 = reduceMotion ? 0 : 450;
-    var t2 = reduceMotion ? 0 : 1100;
+    var t1 = reduceMotion ? 0 : 500;
+    var t2 = reduceMotion ? 0 : 1250;
     setTimeout(function () { cover.classList.add("leaving"); }, t1);
     setTimeout(function () {
       cover.hidden = true;
@@ -227,6 +197,7 @@
       if (no) countEl.value = "";
     }
   });
+  if (guest) nameEl.value = guest;
   nameEl.addEventListener("input", function () { nameEl.classList.remove("err"); });
   countEl.addEventListener("input", function () { countEl.classList.remove("err"); });
 

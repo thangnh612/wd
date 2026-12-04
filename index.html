@@ -8,145 +8,123 @@
   <meta property="og:title" content="Hong Thang &amp; Phuong Chi — Save the date 16.01.2027">
   <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi.">
   <meta property="og:image" content="assets/img/og.jpg">
-  <meta name="theme-color" content="#574635">
+  <meta name="theme-color" content="#5f4f3c">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Cormorant+Garamond:wght@400;500&family=Lora&family=Merriweather:wght@300;400&family=Montserrat:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@500&family=Space+Grotesk:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Cormorant+Garamond:wght@500&family=Lora:ital,wght@0,400;1,400&family=Merriweather:wght@300&family=Montserrat:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&family=Playfair+Display:wght@500&family=Space+Grotesk:wght@400&display=swap" rel="stylesheet">
 
-  <link rel="preload" as="image" href="assets/img/cover.webp">
+  <link rel="preload" as="image" href="assets/img/cover-s.webp" imagesrcset="assets/img/cover-s.webp 1400w, assets/img/cover.webp 2710w" imagesizes="max(100vw, 150vh)">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<!-- Khung ảnh bên trái: chỉ hiện trên màn hình rộng (≥ 900px, nằm ngang).
-     Các ảnh được JS thêm vào và đổi theo phần thiệp đang xem. -->
-<aside class="side" id="side" aria-hidden="true">
-  <div class="side-slides" id="sideSlides"></div>
-  <div class="side-shade"></div>
-  <div class="side-cap">
-    <p class="side-kicker">Save the date</p>
-    <p class="side-names">Hong Thang <span class="side-amp">&amp;</span> Phuong Chi</p>
-    <p class="side-date">16 · 01 · 2027 <span class="side-dot">—</span> Ninh Bình</p>
-  </div>
-</aside>
+<div class="page">
 
-<div class="stage">
-
-  <!-- ============ TRANG BÌA: PHONG BÌ + DẤU SÁP ============ -->
-  <section id="cover" class="sec" style="--sh:2774" aria-label="Thiệp mời">
-    <div class="cover-inner" id="coverInner">
-      <img class="bg" src="assets/img/cover.webp" alt="" width="1366" height="2774">
-      <button id="openBtn" class="a seal-btn" style="--x:519.1;--y:1327.1;--w:327.8;--h:283.4" aria-label="Mở thiệp">
-        <img class="seal" src="assets/img/seal.webp" alt="">
-        <span class="mono-wrap" style="--x:58.5;--y:36.9;--w:215.4;--h:196.3">
-          <img class="mono" src="assets/img/monogram.webp" alt="">
-        </span>
-      </button>
-    </div>
+  <!-- ============ TRANG BÌA: CỬA MỞ + PHONG BÌ ============ -->
+  <section id="cover" aria-label="Thiệp mời">
+    <img class="cover-bg" src="assets/img/cover-s.webp" srcset="assets/img/cover-s.webp 1400w, assets/img/cover.webp 2710w" sizes="max(100vw, 150vh)" alt="" width="1355" height="904">
+    <button id="openBtn" class="env-btn" type="button" aria-label="Mở thiệp">
+      <img class="env" src="assets/img/envelope.webp" alt="" width="412" height="353">
+      <span class="mono-wrap"><img src="assets/img/monogram.webp" alt=""></span>
+    </button>
+    <p id="coverGuest" class="cover-guest" hidden><span class="cg-label">Kính gửi</span><span class="cg-name"></span></p>
   </section>
 
   <!-- ============ NỘI DUNG ============ -->
   <main id="content" hidden>
 
     <!-- S1: Ảnh cầu thang + tên -->
-    <section class="sec" style="--sh:2893">
-      <div class="bg-frame rz"><img src="assets/img/s1-hero.webp" alt="Cô dâu chú rể bên cầu thang" width="1366" height="2893"></div>
-      <h1 class="a t f-hair c-cream up rv" style="--x:0;--y:697.4;--w:587.5;--fs:142.6;--ls:-0.036em;text-align:center">Hong<br>Thang</h1>
-      <img class="a rv" style="--x:575;--y:840;--w:290" src="assets/img/amp.png" alt="&amp;">
-      <h1 class="a t f-hair c-cream up rv" style="--x:649.2;--y:1078.7;--w:716.8;--fs:156.6;--ls:-0.036em;text-align:center">Phuong<br>Chi</h1>
+    <section class="sec px" style="--sh:2119;background:#887a66">
+      <div class="cv">
+        <div class="a ph rz" style="--x:18.7;--y:18.09;--w:1328.6;--h:2082.99"><img src="assets/img/s1-hero-s.webp" srcset="assets/img/s1-hero-s.webp 1727w, assets/img/s1-hero.webp 2657w" sizes="97vw" alt="Cô dâu chú rể bên cầu thang" width="1328" height="2083"></div>
+        <h1 class="a t f-hair c-cream up rv" style="--x:0;--y:384.8;--w:587.5;--fs:142.6;--ls:-0.036em;text-align:center">Hong<br>Thang</h1>
+        <img class="a rv" style="--x:550.64;--y:719.05;--w:264.71" src="assets/img/amp.png" alt="&amp;">
+        <h1 class="a t f-hair c-cream up rv" style="--x:649.2;--y:888.3;--w:716.8;--fs:156.6;--ls:-0.036em;text-align:center">Phuong<br>Chi</h1>
+      </div>
     </section>
 
-    <!-- S2: Thông tin hai gia đình + thời gian, địa điểm -->
-    <section class="sec" style="--sh:2819;background:var(--cream)">
-      <div class="a rz-soft" style="--x:257.6;--y:882.2;--w:850.7;--h:1054.6;overflow:hidden;opacity:.35">
-        <img class="mono-s2" src="assets/img/monogram.webp" alt="">
+    <!-- S2: Hai gia đình, báo tin, thời gian, địa điểm -->
+    <section class="sec fl s2">
+      <div class="fam rv">
+        <div class="fam-col">
+          <p class="ft" style="--fs:15">Ông Bà</p>
+          <p class="ft b up names" style="--fs:18">Trần Hữu Thành<br>Nguyễn Thị Phương Lan</p>
+          <p class="ft i" style="--fs:15">Ninh Bình</p>
+        </div>
+        <div class="fam-col">
+          <p class="ft" style="--fs:15">Bà</p>
+          <p class="ft b up names" style="--fs:18">Nguyễn Thị Tiệp</p>
+          <p class="ft i" style="--fs:15">Hải Phòng</p>
+        </div>
       </div>
 
-      <h2 class="a t f-serif c-brown up rv" style="--x:35.9;--y:61.2;--w:823.2;--fs:183.5">Phuong<br>Chi</h2>
-      <span class="a t f-serif c-brown rv" style="--x:651.8;--y:389;--w:129.1;--fs:143">&amp;</span>
-      <h2 class="a t f-serif c-brown up rv" style="--x:504.3;--y:628;--w:823.2;--fs:183.5;text-align:right">Hong<br>Thang</h2>
-
-      <div class="a t f-sans c-brown up rv" style="--x:35.9;--y:458;--w:700;--fs:40;--lh:1.2">
-        <div>Ông bà</div>
-        <div class="b">Trần Hữu Thành</div>
-        <div class="b">Nguyễn Thị Phương Lan</div>
-        <div>Ninh Bình</div>
-      </div>
-      <div class="a t f-sans c-brown up rv" style="--x:803.7;--y:1024.8;--w:540;--fs:40;--lh:1.2">
-        <div>Bà</div>
-        <div class="b">Nguyễn Thị Tiệp</div>
-        <div>Hải Phòng</div>
+      <div class="axis">
+        <p class="ft up rv announce" style="--fs:16">Trân trọng báo tin<br>Lễ vu quy của con chúng tôi</p>
+        <p class="ft f-script rv bride" style="--fs:38">Trần Nguyễn Phương Chi</p>
+        <div class="kin rv">
+          <span class="ft" style="--fs:14.81">Út Nữ</span>
+          <img src="assets/img/rings.png" alt="" width="74" height="18">
+          <span class="ft" style="--fs:14.81">Trưởng Nam</span>
+        </div>
+        <p class="ft f-script rv groom" style="--fs:38">Nguyễn Hồng Thắng</p>
+        <div class="mono-s2 rz-soft"><img src="assets/img/monogram.webp" alt=""></div>
       </div>
 
-      <p class="a t f-serif c-brown rv" style="--x:145.2;--y:1635.8;--w:1084.2;--fs:92.1;text-align:center">16:00 <span class="bar">|</span> 16.01.2027</p>
-      <p class="a t f-serif c-brown up rv" style="--x:145.2;--y:1770.6;--w:1084.2;--fs:43.8;text-align:center">(Nhằm ngày 09 tháng 12 năm Bính Ngọ)</p>
-      <p class="a t f-sans c-brown up i rv" style="--x:253.8;--y:1855;--w:875.6;--fs:38.3;--lh:1.4;text-align:center">Trân trọng kính mời:</p>
-      <div class="a dash rv" style="--x:252.1;--y:2007;--w:879"></div>
-      <p class="a t f-sans c-brown up i rv" style="--x:253.8;--y:2048.2;--w:875.6;--fs:38.3;--lh:1.4;text-align:center">Đến dự buổi tiệc rượu chung vui<br>cùng gia đình chúng tôi tại</p>
-      <h3 class="a t f-display c-brown up rv" style="--x:225.6;--y:2198.9;--w:924.7;--fs:92.1;text-align:center">Tư gia nhà gái</h3>
-      <p class="a t f-sans c-brown i rv" style="--x:252.1;--y:2334;--w:872;--fs:38.3;--lh:1.4;text-align:center">Sảnh Happy (tầng 2 rẽ phải)<br>Địa chỉ: Tổ dân phố Đông Mỹ Thắng -<br>Phường Đông A - tỉnh Ninh Bình</p>
-      <p class="a t f-sans c-brown rv" style="--x:309.5;--y:2532.8;--w:758.2;--fs:38.3;--lh:1.4;text-align:center">Đón khách 15:00 | Nhập tiệc 16:00</p>
+      <div class="axis when">
+        <p class="ft f-hair rv date" style="--fs:42.25">16:00 <span class="bar">|</span> 16.01.2027</p>
+        <p class="ft f-serif up rv lunar" style="--fs:20.1">(Nhằm ngày 09 tháng 12 năm Bính Ngọ)</p>
+        <p class="ft i up rv invite" style="--fs:17.58">Trân trọng kính mời:</p>
+        <p id="inviteGuest" class="ft f-script rv guest-name" style="--fs:38" hidden></p>
+        <div class="dash rv"></div>
+        <p class="ft i up rv attend" style="--fs:17.58">Đến dự buổi tiệc rượu chung vui<br>cùng gia đình chúng tôi tại</p>
+        <h2 class="ft f-display up rv venue" style="--fs:42.25">Tư gia nhà gái</h2>
+        <p class="ft i rv addr" style="--fs:17.58">Địa chỉ: Tổ dân phố Đông Mỹ Thắng -<br>Phường Đông A - tỉnh Ninh Bình</p>
+        <p class="ft rv hours" style="--fs:17.58">Đón khách 15:00 | Nhập tiệc 16:00</p>
+      </div>
     </section>
 
-    <!-- S3: Thông tin buổi tiệc -->
-    <section class="sec" style="--sh:2819;background:#87755f">
-      <div class="a frame rz" style="--x:73.2;--y:86.9;--w:1216;--h:1366.8"><img src="assets/img/s3-chandelier.webp" alt="Đèn chùm pha lê"></div>
-      <h2 class="a t f-serif c-cream up rv" style="--x:136.6;--y:1570.8;--w:1000;--fs:113.2;--lh:1.17">Thông tin<br>buổi tiệc</h2>
-
-      <div class="a line rv" style="--x:136.6;--y:2058;--w:1092.8"></div>
-      <div class="a line rv" style="--x:136.6;--y:2221.5;--w:1092.8"></div>
-      <div class="a line rv" style="--x:136.6;--y:2442.7;--w:1092.8"></div>
-
-      <p class="a t f-grot c-cream row rv" style="--x:136.6;--y:1954.3;--w:377">15:00</p>
-      <p class="a t f-grot c-cream row rv" style="--x:627.6;--y:1954.3;--w:600">Đón khách</p>
-      <p class="a t f-grot c-cream row rv" style="--x:136.6;--y:2117.8;--w:377">16:00</p>
-      <p class="a t f-grot c-cream row rv" style="--x:627.6;--y:2117.8;--w:600">Khai tiệc</p>
-      <p class="a t f-grot c-cream row rv" style="--x:136.6;--y:2281.3;--w:377">LỄ VU QUY</p>
-      <p class="a t f-grot c-cream row rv" style="--x:136.6;--y:2444.8;--w:377">17/01/2027</p>
-      <p class="a t f-grot c-cream row rv" style="--x:627.6;--y:2444.8;--w:600">8H00 - Lễ gia tiên</p>
-    </section>
-
-    <!-- S4: Save the date + đếm ngược -->
-    <section class="sec" style="--sh:2819">
-      <div class="bg-frame rz"><img src="assets/img/s4-bg.webp" alt="Cô dâu chú rể nắm tay đi dọc hành lang" loading="lazy"></div>
-      <h2 class="a t f-hair c-white up rv" style="--x:91.6;--y:97.5;--w:700;--fs:145.7;--lh:1.17;--ls:-0.05em">Save<br>the<br>date</h2>
-      <div class="a countdown rv" id="countdown" style="--x:91.6;--y:609.4;--w:648.6;--h:324.3" aria-live="off"><div class="cd-inner">
-        <div class="cd-cell"><span class="cd-num" data-k="d">00</span><span class="cd-lbl">Ngày</span></div>
-        <span class="cd-sep">:</span>
-        <div class="cd-cell"><span class="cd-num" data-k="h">00</span><span class="cd-lbl">Giờ</span></div>
-        <span class="cd-sep">:</span>
-        <div class="cd-cell"><span class="cd-num" data-k="m">00</span><span class="cd-lbl">Phút</span></div>
-        <span class="cd-sep">:</span>
-        <div class="cd-cell"><span class="cd-num" data-k="s">00</span><span class="cd-lbl">Giây</span></div>
-      </div></div>
-    </section>
-
-    <!-- S5: Ảnh oval + lời ngỏ -->
-    <section class="sec" style="--sh:2819;background:var(--cream)">
-      <div class="a oval rz" style="--x:204.9;--y:206.2;--w:956.1;--h:1232.6"><img src="assets/img/s5-oval.webp" alt="Cô dâu chú rể bên khung cửa sổ" loading="lazy"></div>
-      <div class="a t f-body rv" style="--x:136.6;--y:1566.9;--w:1092.8;--fs:46.7;--lh:1.5;color:#3d2f22;text-align:justify">
+    <!-- S3: Ảnh oval + lời ngỏ -->
+    <section class="sec fl s3">
+      <div class="oval rz"><img src="assets/img/s3-oval-s.webp" srcset="assets/img/s3-oval-s.webp 623w, assets/img/s3-oval.webp 959w" sizes="(max-width: 700px) 69vw, max(360px, 35vw)" alt="Cô dâu chú rể bên khung cửa sổ" width="480" height="618" loading="lazy"></div>
+      <div class="ft letter rv" style="--fs:11.88">
         <p>Sau hơn 9 năm cùng nhau đi qua đủ những cung bậc cảm xúc, chúng con trân trọng từng người đã dõi theo, chứng kiến và thương yêu hai đứa trong suốt chặng đường ấy.</p>
         <p>Giờ đây, chúng con mong được chia sẻ niềm vui này cùng mọi người. Sự có mặt của mọi người sẽ là một niềm hạnh phúc rất lớn, bởi với chúng con, một ngày ý nghĩa sẽ càng trọn vẹn khi có những người mình thương cùng hiện diện, chung vui và lưu lại một kỷ niệm đẹp.</p>
       </div>
     </section>
 
-    <!-- S6: Xác nhận tham dự -->
-    <section class="sec" style="--sh:2819">
-      <div class="bg-frame"><img src="assets/img/s6-bg.webp" alt="" loading="lazy"></div>
-      <h2 class="a t f-grot c-cream up rv" style="--x:192.7;--y:72;--w:1029.6;--fs:77.1;--lh:1.2;text-align:center">Xác nhận tham dự</h2>
-      <p class="a t f-grot c-cream rv" style="--x:143.7;--y:234.9;--w:1078.6;--fs:43.2;--lh:1.4;text-align:center">Gia đình rất mong được đón tiếp bạn trong ngày đặc biệt sắp tới.<br>Hãy xác nhận sự có mặt của bạn để gia đình chuẩn bị tiếp đón một cách chu đáo nhất!</p>
+    <!-- S4: Save the date + đếm ngược -->
+    <section class="sec px" style="--sh:1489;--cx:208.8;--cw:948.4;background:var(--cream)">
+      <div class="cv">
+        <div class="a ph rz" style="--x:248.83;--y:93.24;--w:868.34;--h:1302.51"><img src="assets/img/s4-date-s.webp" srcset="assets/img/s4-date-s.webp 1129w, assets/img/s4-date.webp 1737w" sizes="(max-width: 700px) 92vw, 64vw" alt="Cô dâu chú rể nắm tay đi dọc hành lang" width="868" height="1303" loading="lazy"></div>
+        <h2 class="a t f-hair c-white up rv" style="--x:274.43;--y:151.5;--w:400;--fs:83.06;--lh:1.17;--ls:-0.05em">Save<br>the<br>date</h2>
+        <div class="a countdown rv" id="countdown" style="--x:274.43;--y:443.35;--w:369.75;--h:184.88" aria-live="off">
+          <div class="cd-row">
+            <span class="cd-num" data-k="d">00</span><span class="cd-sep">:</span>
+            <span class="cd-num" data-k="h">00</span><span class="cd-sep">:</span>
+            <span class="cd-num" data-k="m">00</span><span class="cd-sep">:</span>
+            <span class="cd-num" data-k="s">00</span>
+          </div>
+          <div class="cd-row cd-lbls"><span>Ngày</span><span>Giờ</span><span>Phút</span><span>Giây</span></div>
+        </div>
+      </div>
+    </section>
 
-      <form id="rsvp" class="a rsvp rv" style="--x:246;--y:560;--w:874" novalidate>
+    <!-- S5: Xác nhận tham dự -->
+    <section class="sec fl s5">
+      <h2 class="ft f-body up rv" style="--fs:36.21">Xác nhận tham dự</h2>
+      <p class="ft f-body rv lead" style="--fs:20.28">Gia đình rất mong được đón tiếp bạn trong ngày đặc biệt sắp tới.<br>Hãy xác nhận sự có mặt của bạn để gia đình chuẩn bị tiếp đón một cách chu đáo nhất!</p>
+
+      <form id="rsvp" class="rsvp rv" novalidate>
         <label class="lbl" for="f-name">Họ và tên</label>
         <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required>
 
         <fieldset>
-          <legend class="lbl q">Bạn sẽ đến tham dự cùng gia đình chúng tôi chứ?</legend>
+          <legend class="lbl">Bạn sẽ đến tham dự cùng gia đình chúng tôi chứ?</legend>
           <label class="opt"><input type="radio" name="attend" value="yes" required><span class="box"></span>Tất nhiên tôi sẽ tham dự</label>
           <label class="opt"><input type="radio" name="attend" value="no"><span class="box"></span>Rất tiếc, tôi không thể tham dự</label>
         </fieldset>
 
-        <label class="lbl" for="f-count">số lượng người tham dự</label>
+        <label class="lbl" for="f-count">Số lượng người tham dự</label>
         <input id="f-count" name="guests" type="number" inputmode="numeric" min="1" max="20">
 
         <button type="submit" class="send">Gửi thông tin xác nhận</button>
@@ -154,14 +132,29 @@
       </form>
     </section>
 
-    <!-- S7: Album + Happy wedding -->
-    <section class="sec" style="--sh:4071;background:#fff">
-      <div class="a frame rz" style="--x:0;--y:0;--w:674;--h:1024"><img src="assets/img/s7-1.webp" alt="Ảnh cưới bên cầu thang" loading="lazy"></div>
-      <div class="a frame rz" style="--x:674;--y:0;--w:692;--h:1024"><img src="assets/img/s7-2.webp" alt="Ảnh cưới trong sảnh" loading="lazy"></div>
-      <div class="a frame rz" style="--x:0;--y:1025;--w:674;--h:1010"><img src="assets/img/s7-3.webp" alt="Ảnh cưới bên cánh cửa" loading="lazy"></div>
-      <div class="a frame rz" style="--x:674;--y:1025;--w:692;--h:1010"><img src="assets/img/s7-4.webp" alt="Ảnh cưới khiêu vũ" loading="lazy"></div>
-      <div class="a frame rz" style="--x:0;--y:2036;--w:1366;--h:2035"><img src="assets/img/s7-studio.webp" alt="Ảnh cưới studio" loading="lazy"></div>
-      <h2 class="a t f-hair c-brown up rv" style="--x:39.9;--y:2096.7;--w:900;--fs:145.7;--lh:1.17;--ls:-0.05em">Happy<br>wedding</h2>
+    <!-- S5 (tiếp): Ảnh khung cửa + Happy wedding -->
+    <section class="sec px" style="--sh:1792.4;--cx:154.3;--cw:1057.4;background:#5f4f3c">
+      <div class="cv">
+        <div class="a ph rz" style="--x:194.34;--y:67.94;--w:977.31;--h:1465.97"><img src="assets/img/s5-door-s.webp" srcset="assets/img/s5-door-s.webp 1271w, assets/img/s5-door.webp 1955w" sizes="(max-width: 700px) 93vw, 72vw" alt="Cô dâu chú rể trước khung cửa" width="978" height="1466" loading="lazy"></div>
+        <h2 class="a t f-hair c-cream up rv" style="--x:202.29;--y:1578.13;--w:700;--fs:87.42;--ls:-0.05em"><span class="light">Happy</span><br>Wedding</h2>
+      </div>
+    </section>
+
+    <!-- S6: Album 2×2 -->
+    <section class="sec px" style="--sh:1137;--cx:165;--cw:1036;background:#e3dcce">
+      <div class="cv">
+        <div class="a ph rz" style="--x:205.3;--y:61.31;--w:469.24;--h:498.49"><img src="assets/img/s6-1-s.webp" srcset="assets/img/s6-1-s.webp 610w, assets/img/s6-1.webp 938w" sizes="(max-width: 700px) 46vw, 35vw" alt="Cô dâu bên ban công" width="470" height="499" loading="lazy"></div>
+        <div class="a ph rz" style="--x:691.47;--y:61.31;--w:469.24;--h:498.49"><img src="assets/img/s6-2-s.webp" srcset="assets/img/s6-2-s.webp 610w, assets/img/s6-2.webp 938w" sizes="(max-width: 700px) 46vw, 35vw" alt="Cô dâu chú rể trên cầu thang" width="470" height="499" loading="lazy"></div>
+        <div class="a ph rz" style="--x:205.3;--y:577.21;--w:469.24;--h:498.49"><img src="assets/img/s6-3-s.webp" srcset="assets/img/s6-3-s.webp 610w, assets/img/s6-3.webp 938w" sizes="(max-width: 700px) 46vw, 35vw" alt="Cô dâu chú rể khiêu vũ trong sảnh" width="470" height="499" loading="lazy"></div>
+        <div class="a ph rz" style="--x:691.47;--y:577.21;--w:469.24;--h:498.49"><img src="assets/img/s6-4-s.webp" srcset="assets/img/s6-4-s.webp 610w, assets/img/s6-4.webp 938w" sizes="(max-width: 700px) 46vw, 35vw" alt="Cô dâu chú rể nắm tay trong sảnh" width="470" height="499" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- S7: Chữ lồng kết thúc -->
+    <section class="sec px" style="--sh:768;--cx:286;--cw:794;background:#fff">
+      <div class="cv">
+        <div class="a rz-soft" style="--x:336.82;--y:48.81;--w:611.9;--h:631.49;opacity:.35"><img src="assets/img/monogram.webp" alt="" width="612" height="631" style="width:100%;height:100%"></div>
+      </div>
     </section>
   </main>
 </div>
@@ -173,6 +166,7 @@
 <audio id="bgMusic" loop preload="none"></audio>
 
 <script src="js/config.js"></script>
+<script src="js/guest.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
