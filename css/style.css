@@ -130,11 +130,11 @@ p, h1, h2, h3, fieldset, legend { margin: 0; padding: 0; border: 0; font-weight:
 }
 .cover-guest[hidden] { display: none; }
 .cover-guest.cg-on-env {
-  bottom: auto; max-width: calc(var(--eh) * 1.0);
+  bottom: auto; max-width: calc(var(--eh) * 1.05);
   color: #5f4f3c; text-shadow: none;
 }
 .cg-on-env .cg-label { font-size: max(10px, calc(var(--eh) * .032)); }
-.cg-on-env .cg-name { font-size: max(18px, calc(var(--eh) * .075)); line-height: 1.1; }
+.cg-on-env .cg-name { font-size: max(12px, calc(var(--eh) * .075 * var(--k, 1))); line-height: 1.1; }
 /* Tên mờ đi cùng phong bì khi mở thiệp */
 .cover-guest { transition: opacity .35s ease; }
 .env-btn.opening ~ .cover-guest { opacity: 0; }

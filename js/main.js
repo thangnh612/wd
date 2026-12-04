@@ -24,11 +24,21 @@
       coverGuest.classList.remove("cg-on-env");
       coverGuest.style.top = "";
       coverGuest.style.removeProperty("--eh");
+      coverGuest.style.removeProperty("--k");
       if (coverGuest.getBoundingClientRect().top >= 8) return;
       var env = document.getElementById("openBtn").getBoundingClientRect();
       coverGuest.classList.add("cg-on-env");
       coverGuest.style.setProperty("--eh", Math.round(env.height) + "px");
-      coverGuest.style.top = Math.round(env.top + env.height * 0.76 - cover.getBoundingClientRect().top) + "px";
+      // Khoảng trống dưới con dấu: 74% → 92.5% chiều cao phong bì.
+      // Tên dài (2 dòng) thì thu nhỏ chữ dần cho vừa, rồi căn giữa trong khoảng đó.
+      var band = env.height * 0.185;
+      var k = 1;
+      while (coverGuest.offsetHeight > band && k > 0.55) {
+        k -= 0.05;
+        coverGuest.style.setProperty("--k", k.toFixed(2));
+      }
+      var free = Math.max(0, band - coverGuest.offsetHeight);
+      coverGuest.style.top = Math.round(env.top + env.height * 0.74 + free / 2 - cover.getBoundingClientRect().top) + "px";
     };
     placeCoverGuest();
     window.addEventListener("resize", placeCoverGuest);

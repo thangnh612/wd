@@ -13,7 +13,8 @@
       return "";
     }
     if (!raw || raw.indexOf("�") !== -1) return "";
-    return Array.from(raw.trim()).slice(0, MAX_LEN).join("").trim();
+    // NFC trước khi cắt: chữ gõ kiểu tổ hợp (e + dấu) không bị mất dấu ở chỗ cắt
+    return Array.from(raw.normalize("NFC").trim()).slice(0, MAX_LEN).join("").trim();
   }
 
   if (typeof window !== "undefined") window.getGuestName = getGuestName;

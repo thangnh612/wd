@@ -36,3 +36,15 @@ test("cuts to 60 code points without splitting a character", () => {
   assert.equal(r.length, 60);
   assert.equal(r, "ệ".repeat(60));
 });
+
+test("normalizes combining marks to NFC before cutting", () => {
+  const nfd = "ệ".normalize("NFD"); // 3 code points
+  // Without NFC: 91 code points, cut to 60 → last letter becomes "ẹ"
+  const r = getGuestName("?to=" + encodeURIComponent("a" + nfd.repeat(30)));
+  assert.equal(r, "a" + "ệ".repeat(30));
+});
+
+test("trims trailing space left by the 60-character cut", () => {
+  const r = getGuestName("?to=" + encodeURIComponent("x".repeat(59) + " y"));
+  assert.equal(r, "x".repeat(59));
+});
