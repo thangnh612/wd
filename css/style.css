@@ -443,3 +443,19 @@ label[for="f-count"] { margin-top: calc(38 * var(--uf)); }
 
 /* Phần đang tạm ẩn bằng thuộc tính hidden */
 .sec[hidden] { display: none; }
+
+/* ---------- S1: tên cô dâu chú rể nổi trên ảnh ---------- */
+/* Bóng mờ để chữ trắng tách khỏi trần nhà sáng */
+.hero-name { text-shadow: 0 1px 3px rgba(40, 28, 16, .45), 0 3px 12px rgba(40, 28, 16, .45), 0 8px 36px rgba(40, 28, 16, .5); }
+.hero-amp  { filter: drop-shadow(0 2px 5px rgba(40, 28, 16, .4)) drop-shadow(0 6px 20px rgba(40, 28, 16, .35)); }
+/* Hiện lần lượt: Hong Thang → & → Phuong Chi; chữ từ mờ, giãn, hơi thấp → rõ, đúng vị trí */
+.js .hero-name.in { animation: heroIn 1.8s cubic-bezier(.2, .7, .2, 1) var(--d, 0s) both; }
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(.35em); filter: blur(8px); letter-spacing: .06em; }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+.js .hero-amp.in { animation-name: heroAmpIn; }
+@keyframes heroAmpIn {
+  from { opacity: 0; transform: scale(.8) rotate(-6deg); }
+  to   { opacity: 1; transform: none; }
+}
