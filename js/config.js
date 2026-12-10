@@ -12,6 +12,6 @@ window.WEDDING_CONFIG = {
   musicSrc: "assets/audio/music.mp3",
   musicVolume: 0.6, // 0 → 1
 
-  // Hiện tên khách từ link ?to=... (bìa, lời mời, ô họ tên). Đang TẠM TẮT: đổi thành true để bật lại.
-  showGuestName: false,
+  // Hiện tên khách từ link ?to=... (bìa, lời mời, ô họ tên). Đổi thành false để tắt.
+  showGuestName: true,
 };
