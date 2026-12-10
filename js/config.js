@@ -5,7 +5,7 @@ window.WEDDING_CONFIG = {
 
   // URL Web App của Google Apps Script (xem apps-script/README.md).
   // Để trống thì form vẫn hiển thị nhưng báo "chưa cấu hình" khi gửi.
-  rsvpEndpoint: "",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbymRlByeW5UQUw8vCzaXVwihuYVAc3OIsAmGNH4S1JLHhgf87-mdatt2OYoD3D1FGuUYA/exec",
 
   // Nhạc nền: phát khi khách bấm vào con dấu trên bìa thư.
   // Chép file nhạc của bạn vào đường dẫn này (mp3 nên dưới ~5MB để tải nhanh).
