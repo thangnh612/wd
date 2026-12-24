@@ -4,156 +4,226 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hong Thang &amp; Phuong Chi — Thiệp cưới</title>
-  <meta name="description" content="Trân trọng kính mời bạn đến dự lễ thành hôn của Hong Thang &amp; Phuong Chi — 17.01.2027">
-  <meta property="og:title" content="Hong Thang &amp; Phuong Chi — Save the date 17.01.2027">
+  <meta name="description" content="Trân trọng kính mời bạn đến dự tiệc cưới của Hong Thang &amp; Phuong Chi — 14.03.2027">
+  <meta property="og:title" content="Hong Thang &amp; Phuong Chi — Save the date 14.03.2027">
   <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi.">
   <meta property="og:image" content="assets/img/og.jpg">
-  <meta name="theme-color" content="#5f4f3c">
+  <meta name="theme-color" content="#fbeef1">
+  <!-- Mở thẳng một màn (có hash) thì không dựng bìa, để không tải ảnh bìa -->
+  <script>if (location.hash.length > 1) document.documentElement.classList.add("deep");</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Cormorant+Garamond:wght@500&family=Lora:ital,wght@0,400;1,400&family=Merriweather:wght@300&family=Montserrat:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&family=Playfair+Display:wght@500&family=Space+Grotesk:wght@400&display=swap" rel="stylesheet">
-
-  <link rel="preload" as="image" href="assets/img/cover-s.webp" imagesrcset="assets/img/cover-s.webp 1400w, assets/img/cover.webp 2710w" imagesizes="max(100vw, 150vh)">
+  <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:ital,wght@0,400;0,500;1,500&family=Noto+Serif&family=Noto+Serif+Display:wght@400..600&family=Pinyon+Script&family=Space+Grotesk&family=Ysabeau:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="page">
 
-  <!-- ============ TRANG BÌA: CỬA MỞ + PHONG BÌ ============ -->
+  <!-- ============ TRANG BÌA ============ -->
   <section id="cover" aria-label="Thiệp mời">
-    <img class="cover-bg" src="assets/img/cover-s.webp" srcset="assets/img/cover-s.webp 1400w, assets/img/cover.webp 2710w" sizes="max(100vw, 150vh)" alt="" width="1355" height="904">
-    <button id="openBtn" class="env-btn" type="button" aria-label="Mở thiệp">
-      <img class="env" src="assets/img/envelope.webp" alt="" width="412" height="353">
-      <span class="mono-wrap"><img src="assets/img/monogram.webp" alt=""></span>
-    </button>
-    <p id="coverGuest" class="cover-guest" hidden><span class="cg-label">Kính gửi</span><span class="cg-name"></span></p>
+    <div class="cover-art"></div>
+    <div class="cover-stage">
+      <p id="coverGuest" class="cover-guest" hidden><span class="cg-label">Kính gửi</span><span class="cg-name"></span></p>
+      <button id="openBtn" class="env-btn" type="button" aria-label="Mở thiệp">
+        <img class="env" src="assets/img/cover-env-s.webp" srcset="assets/img/cover-env-s.webp 700w, assets/img/cover-env.webp 920w" sizes="(max-aspect-ratio: 1/1) 80vw, 34vw" alt="" width="460" height="366" loading="lazy">
+        <span class="seal"><img src="assets/img/seal.webp" alt="" width="105" height="99" loading="lazy"><img class="mono" src="assets/img/seal-mono.webp" alt="" width="42" height="54" loading="lazy"></span>
+      </button>
+    </div>
   </section>
 
-  <!-- ============ NỘI DUNG ============ -->
+  <!-- ============ NỘI DUNG: 4 màn, chuyển bằng hash (xem js/main.js) ============ -->
   <main id="content" hidden>
 
-    <!-- S1: Ảnh cầu thang + tên -->
-    <section class="sec px" style="--sh:2119;background:#887a66">
-      <div class="cv">
-        <div class="a ph rz" style="--x:18.7;--y:18.09;--w:1328.6;--h:2082.99"><img src="assets/img/s1-hero-s.webp" srcset="assets/img/s1-hero-s.webp 1727w, assets/img/s1-hero.webp 2657w" sizes="97vw" alt="Cô dâu chú rể bên cầu thang" width="1328" height="2083"></div>
-        <h1 class="a t f-hair c-cream up rv hero-name" style="--d:.15s;--x:0;--y:384.8;--w:587.5;--fs:142.6;--ls:-0.036em;text-align:center">Hong<br>Thang</h1>
-        <img class="a rv hero-name hero-amp" style="--d:.65s;--x:550.64;--y:719.05;--w:264.71" src="assets/img/amp.png" alt="&amp;">
-        <h1 class="a t f-hair c-cream up rv hero-name" style="--d:1.05s;--x:649.2;--y:888.3;--w:716.8;--fs:156.6;--ls:-0.036em;text-align:center">Phuong<br>Chi</h1>
-      </div>
-    </section>
-
-    <!-- S2: Hai gia đình, báo tin, thời gian, địa điểm -->
-    <section class="sec fl s2">
-      <div class="fam rv">
-        <div class="fam-col">
-          <p class="ft" style="--fs:15">Ông Bà</p>
-          <p class="ft b up names" style="--fs:18">Trần Hữu Thành<br>Nguyễn Thị Phương Lan</p>
-          <p class="ft i" style="--fs:15">Ninh Bình</p>
+    <!-- MÀN 1: #trang-chinh -->
+    <div class="screen" data-screen="trang-chinh" data-title="Thiệp cưới" hidden>
+      <section class="home">
+        <h1 class="name-frame rv" tabindex="-1">
+          <img src="assets/img/name-frame-s.webp" srcset="assets/img/name-frame-s.webp 420w, assets/img/name-frame.webp 567w" sizes="(max-width: 700px) 300px, 30vw" alt="" width="283" height="301" loading="lazy">
+          <span class="nf-text"><span>Hong Thang</span><span class="amp">&amp;</span><span>Phuong Chi</span><time datetime="2027-03-14">14.03.2027</time></span>
+        </h1>
+        <div class="letter rv">
+          <p>Chúng mình muốn gửi đến mọi người lời mời trân quý cho một ngày thật đặc biệt - ngày hai đứa chính thức bước sang một hành trình mới. Sau hơn 9 năm cùng nhau đi qua đủ những cung bậc cảm xúc, chúng mình trân trọng từng người đã dõi theo, chứng kiến và thương yêu chúng mình trong suốt chặng đường ấy.</p>
+          <p>Giờ đây, chúng mình mong được chia sẻ niềm vui này cùng mọi người. Sự có mặt của mọi người sẽ là một niềm hạnh phúc rất lớn, bởi với chúng mình, một ngày ý nghĩa sẽ càng trọn vẹn khi có những người mình thương cùng hiện diện, chung vui và lưu lại một kỷ niệm đẹp.</p>
         </div>
-        <div class="fam-col">
-          <p class="ft" style="--fs:15">Bà</p>
-          <p class="ft b up names" style="--fs:18">Nguyễn Thị Tiệp</p>
-          <p class="ft i" style="--fs:15">Hải Phòng</p>
+      </section>
+    </div>
+
+    <!-- MÀN 2: #buoi-tiec -->
+    <div class="screen" data-screen="buoi-tiec" data-title="Thông tin buổi tiệc" hidden>
+
+      <section class="save">
+        <h1 class="disp up rv save-title" tabindex="-1">Save the date</h1>
+        <p class="disp rv save-date">11:00 <span class="bar">|</span> 14.03.2027</p>
+        <p class="cap rv">Trân trọng kính mời:</p>
+        <div class="guest-line rv"><p id="inviteGuest" class="guest-name" hidden></p></div>
+        <p class="cap rv">Đến dự buổi tiệc rượu chung vui<br>cùng gia đình chúng tôi tại</p>
+        <h2 class="disp up rv venue">Trung tâm Hội nghị &amp;<br>Tiệc cưới De Valis</h2>
+        <p class="txt rv">Địa chỉ: 187-189 Nguyễn Chí Thanh, Long Kim, Hòa Thành, Tây Ninh</p>
+        <p class="txt rv hours">Đón khách 10:30 | Khai tiệc 11:30</p>
+        <div class="countdown rv" id="countdown" aria-live="off">
+          <div><span class="cd-num" data-k="d">00</span><small>Ngày</small></div><span class="cd-sep">:</span>
+          <div><span class="cd-num" data-k="h">00</span><small>Giờ</small></div><span class="cd-sep">:</span>
+          <div><span class="cd-num" data-k="m">00</span><small>Phút</small></div><span class="cd-sep">:</span>
+          <div><span class="cd-num" data-k="s">00</span><small>Giây</small></div>
         </div>
-      </div>
+        <p class="txt rv near">Ngày ấy đang đến gần!<br>Chúng mình mong được gặp lại những người thân thương, cùng nhau tạm gác những bộn bề bên ngoài kia để cùng chia sẻ niềm vui và viết tiếp câu chuyện cùng chúng mình.</p>
+      </section>
 
-      <div class="axis">
-        <p class="ft up rv announce" style="--fs:16">Trân trọng báo tin<br>Lễ vu quy của con chúng tôi</p>
-        <p class="ft f-script rv bride" style="--fs:38">Trần Nguyễn Phương Chi</p>
-        <div class="kin rv">
-          <span class="ft" style="--fs:14.81">Út Nữ</span>
-          <img src="assets/img/rings.png" alt="" width="74" height="18">
-          <span class="ft" style="--fs:14.81">Trưởng Nam</span>
-        </div>
-        <p class="ft f-script rv groom" style="--fs:38">Nguyễn Hồng Thắng</p>
-        <div class="mono-s2 rz-soft"><img src="assets/img/monogram.webp" alt=""></div>
-      </div>
-
-      <div class="axis when">
-        <p class="ft f-hair rv date" style="--fs:42.25">11:00 <span class="bar">|</span> 17.01.2027</p>
-        <p class="ft f-serif up rv lunar" style="--fs:20.1">(Nhằm ngày 10 tháng 12 năm Bính Ngọ)</p>
-        <p class="ft i up rv invite" style="--fs:17.58">Trân trọng kính mời:</p>
-        <p id="inviteGuest" class="ft f-script rv guest-name" style="--fs:38" hidden></p>
-        <div class="dash rv"></div>
-        <p class="ft i up rv attend" style="--fs:17.58">Đến dự buổi tiệc rượu chung vui<br>cùng gia đình chúng tôi tại</p>
-        <h2 class="ft f-display up rv venue" style="--fs:42.25">Tư gia nhà gái</h2>
-        <p class="ft i rv addr" style="--fs:17.58">Địa chỉ: Tổ dân phố Đông Mỹ Thắng -<br>Phường Đông A - tỉnh Ninh Bình</p>
-        <p class="ft i rv hours" style="--fs:17.58">Lúc 16h00 ngày 16.01.2027<br>(Nhằm ngày 09 tháng 12 năm Bính Ngọ)</p>
-      </div>
-    </section>
-
-    <!-- S3: Ảnh oval + lời ngỏ -->
-    <section class="sec fl s3">
-      <div class="oval rz"><img src="assets/img/s3-oval-s.webp" srcset="assets/img/s3-oval-s.webp 623w, assets/img/s3-oval.webp 959w" sizes="(max-width: 700px) 69vw, max(360px, 35vw)" alt="Cô dâu chú rể bên khung cửa sổ" width="480" height="618" loading="lazy"></div>
-      <div class="ft letter rv" style="--fs:11.88">
-        <p>Sau hơn 9 năm cùng nhau đi qua đủ những cung bậc cảm xúc, chúng con trân trọng từng người đã dõi theo, chứng kiến và thương yêu hai chúng con trong suốt chặng đường ấy.</p>
-        <p>Giờ đây, chúng con mong được chia sẻ niềm vui này cùng mọi người. Sự có mặt của mọi người sẽ là một niềm hạnh phúc rất lớn, bởi với chúng con, một ngày ý nghĩa sẽ càng trọn vẹn khi có những người mình thương cùng hiện diện, chung vui và lưu lại một kỷ niệm đẹp.</p>
-      </div>
-    </section>
-
-    <!-- S4: Save the date + đếm ngược -->
-    <section class="sec px" style="--sh:1489;--cx:208.8;--cw:948.4;background:var(--cream)">
-      <div class="cv">
-        <div class="a ph rz" style="--x:248.83;--y:93.24;--w:868.34;--h:1302.51"><img src="assets/img/s4-date-s.webp" srcset="assets/img/s4-date-s.webp 1129w, assets/img/s4-date.webp 1737w" sizes="(max-width: 700px) 92vw, 64vw" alt="Cô dâu chú rể nắm tay đi dọc hành lang" width="868" height="1303" loading="lazy"></div>
-        <h2 class="a t f-hair c-white up rv" style="--x:274.43;--y:151.5;--w:400;--fs:83.06;--lh:1.17;--ls:-0.05em">Save<br>the<br>date</h2>
-        <div class="a countdown rv" id="countdown" style="--x:274.43;--y:443.35;--w:369.75;--h:184.88" aria-live="off">
-          <div class="cd-row">
-            <span class="cd-num" data-k="d">00</span><span class="cd-sep">:</span>
-            <span class="cd-num" data-k="h">00</span><span class="cd-sep">:</span>
-            <span class="cd-num" data-k="m">00</span><span class="cd-sep">:</span>
-            <span class="cd-num" data-k="s">00</span>
+      <section class="info">
+        <div class="info-cv">
+          <img class="vine-r" src="assets/img/vine-r-s.webp" srcset="assets/img/vine-r-s.webp 300w, assets/img/vine-r.webp 527w" sizes="(max-width: 700px) 24vw, 20vw" alt="" width="264" height="831" loading="lazy">
+          <div class="plate">
+            <h2 class="disp up rv">Thông tin<br>buổi tiệc</h2>
+            <p class="script tl-title rv">Timeline</p>
+            <ol class="timeline rv">
+              <li><time>10:30</time><span>Đón khách - chụp ảnh</span></li>
+              <li><time>11:00</time><span>Hôn lễ</span></li>
+              <li><time>11:30</time><span>Khai tiệc</span></li>
+              <li><time>12:00</time><span>Âm nhạc - chụp ảnh lưu niệm</span></li>
+            </ol>
+            <p class="script dc-title rv">Dress Code</p>
+            <div class="dots rv" role="img" aria-label="Màu trang phục gợi ý: đen, nâu, vàng rơm, xanh rêu nhạt, hồng phấn, xanh nhạt, xanh xám, trắng kem">
+              <i style="background:#2b2c29"></i><i style="background:#654c42"></i><i style="background:#cec49b"></i><i style="background:#e1dece"></i><i style="background:#f4d3d3"></i><i style="background:#dee3eb"></i><i style="background:#bcc5cf"></i><i style="background:#f8f9ec"></i>
+            </div>
           </div>
-          <div class="cd-row cd-lbls"><span>Ngày</span><span>Giờ</span><span>Phút</span><span>Giây</span></div>
+          <img class="vine-l" src="assets/img/vine-l-s.webp" srcset="assets/img/vine-l-s.webp 300w, assets/img/vine-l.webp 600w" sizes="(max-width: 700px) 40vw, 44vw" alt="" width="593" height="1134" loading="lazy">
+          <img class="table" src="assets/img/table-s.webp" srcset="assets/img/table-s.webp 560w, assets/img/table.webp 960w" sizes="(max-width: 700px) 94vw, 74vw" alt="Tranh vẽ bàn tiệc" width="1009" height="1016" loading="lazy">
         </div>
+      </section>
+
+      <!-- Xác nhận tham dự (muốn tạm ẩn: thêm thuộc tính hidden vào thẻ section dưới đây) -->
+      <section class="rsvp-sec">
+        <div class="tiles">
+          <img class="cat cat-b" src="assets/img/cat-black-s.webp" srcset="assets/img/cat-black-s.webp 180w, assets/img/cat-black.webp 440w" sizes="(max-width: 700px) 110px, 18vw" alt="" width="241" height="180" loading="lazy">
+          <img class="cat cat-o" src="assets/img/cat-orange-s.webp" srcset="assets/img/cat-orange-s.webp 220w, assets/img/cat-orange.webp 560w" sizes="(max-width: 700px) 140px, 21vw" alt="" width="283" height="100" loading="lazy">
+        </div>
+        <div class="card rv">
+          <h2 class="disp up">Xác nhận tham dự</h2>
+          <p class="lead">Chúng mình rất mong được đón tiếp bạn trong ngày đặc biệt sắp tới.<br>Hãy xác nhận sự có mặt của bạn để chúng mình chuẩn bị tiếp đón một cách chu đáo nhất!</p>
+          <form id="rsvp" class="form" novalidate>
+            <label class="lbl" for="f-name">Họ và tên</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+            <fieldset>
+              <legend class="lbl">Bạn sẽ đến với chúng mình chứ?</legend>
+              <label class="opt"><input type="radio" name="attend" value="yes" required><span class="box"></span>Tất nhiên tôi sẽ tham dự</label>
+              <label class="opt"><input type="radio" name="attend" value="no"><span class="box"></span>Rất tiếc, tôi không thể tham dự</label>
+            </fieldset>
+            <label class="lbl" for="f-count">Số lượng người tham dự</label>
+            <input id="f-count" name="guests" type="number" inputmode="numeric" min="1" max="20">
+            <button type="submit" class="send">Gửi thông tin xác nhận</button>
+            <p class="msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Lời chúc: chỉ hiện khi showWishes = true trong js/config.js -->
+      <section class="wish-sec" id="wishSec" hidden>
+        <h2 class="disp up rv">Một chút nhắn gửi yêu thương</h2>
+        <form id="wish" class="form wish-card rv" novalidate>
+          <label class="lbl" for="w-name">Họ và tên</label>
+          <input id="w-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+          <label class="lbl" for="w-wish">Ngày đặc biệt này sẽ càng trở nên ý nghĩa hơn khi có những lời yêu thương từ bạn. Thắng và Chi rất mong được đọc những lời chúc, những cảm xúc hay đôi điều nhắn gửi mà bạn muốn dành tặng chúng mình trong dịp đặc biệt này cũng như hành trình sắp tới.</label>
+          <textarea id="w-wish" name="wish" rows="3" maxlength="1000"></textarea>
+          <label class="lbl" for="w-note">Nếu bạn có bất kỳ thắc mắc, lưu ý đặc biệt hoặc cần chúng mình hỗ trợ điều gì trong ngày này, đừng ngần ngại chia sẻ tại đây nhé. Chúng mình sẽ cố gắng chuẩn bị thật chu đáo để bạn có một ngày chung vui thật trọn vẹn.</label>
+          <textarea id="w-note" name="note" rows="3" maxlength="1000"></textarea>
+          <button type="submit" class="send">Gửi</button>
+          <p class="msg" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- MÀN 3: #chuyen-tinh -->
+    <div class="screen" data-screen="chuyen-tinh" data-title="Our Love Story" hidden>
+      <section class="love">
+        <h1 class="love-title rv" tabindex="-1"><span class="our">Our</span> <span class="ls">Love Story</span></h1>
+        <!-- --x, --y: tâm ảnh theo toạ độ Canva (px); --r: góc nghiêng -->
+        <div class="heart rv">
+        <button class="pola" type="button" style="--x:1058.0;--y:329.0;--r:12.1deg" data-full="assets/img/love-01-l.webp"><img src="assets/img/love-01-s.webp" srcset="assets/img/love-01-s.webp 190w, assets/img/love-01.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Hai đứa dưới gốc cây cổ thụ" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:876.5;--y:390.2;--r:0.0deg" data-full="assets/img/love-02-l.webp"><img src="assets/img/love-02-s.webp" srcset="assets/img/love-02-s.webp 190w, assets/img/love-02.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Hôn nhau bên bánh sinh nhật" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:1176.3;--y:514.2;--r:-11.2deg" data-full="assets/img/love-03-l.webp"><img src="assets/img/love-03-s.webp" srcset="assets/img/love-03-s.webp 190w, assets/img/love-03.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Chở nhau trên xe máy" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:1106.7;--y:691.7;--r:17.0deg" data-full="assets/img/love-04-l.webp"><img src="assets/img/love-04-s.webp" srcset="assets/img/love-04-s.webp 190w, assets/img/love-04.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Ôm nhau trên bãi cỏ dưới chân núi" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:954.9;--y:546.1;--r:8.5deg" data-full="assets/img/love-05-l.webp"><img src="assets/img/love-05-s.webp" srcset="assets/img/love-05-s.webp 190w, assets/img/love-05.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Ngồi cùng nhau trong quán ăn" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:974.1;--y:862.5;--r:-2.5deg" data-full="assets/img/love-06-l.webp"><img src="assets/img/love-06-s.webp" srcset="assets/img/love-06-s.webp 190w, assets/img/love-06.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Ngày tốt nghiệp của Chi" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:883.5;--y:668.8;--r:-8.2deg" data-full="assets/img/love-07-l.webp"><img src="assets/img/love-07-s.webp" srcset="assets/img/love-07-s.webp 190w, assets/img/love-07.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Cười tươi chụp chung" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:505.3;--y:406.0;--r:6.1deg" data-full="assets/img/love-08-l.webp"><img src="assets/img/love-08-s.webp" srcset="assets/img/love-08-s.webp 190w, assets/img/love-08.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Đội mũ bảo hiểm đi chơi tối" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:308.0;--y:340.6;--r:-14.9deg" data-full="assets/img/love-09-l.webp"><img src="assets/img/love-09-s.webp" srcset="assets/img/love-09-s.webp 190w, assets/img/love-09.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Chụp chung ở nhà" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:726.6;--y:534.6;--r:-8.2deg" data-full="assets/img/love-10-l.webp"><img src="assets/img/love-10-s.webp" srcset="assets/img/love-10-s.webp 190w, assets/img/love-10.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Hôn nhau sau lời cầu hôn" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:385.2;--y:548.4;--r:-1.0deg" data-full="assets/img/love-11-l.webp"><img src="assets/img/love-11-s.webp" srcset="assets/img/love-11-s.webp 190w, assets/img/love-11.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Dạo chơi trước ngôi nhà gạch vàng" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:187.0;--y:527.8;--r:9.5deg" data-full="assets/img/love-12-l.webp"><img src="assets/img/love-12-s.webp" srcset="assets/img/love-12-s.webp 190w, assets/img/love-12.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Chụp chung trước sân bay" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:250.4;--y:710.4;--r:-15.8deg" data-full="assets/img/love-13-l.webp"><img src="assets/img/love-13-s.webp" srcset="assets/img/love-13-s.webp 190w, assets/img/love-13.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Buổi tối đi chơi có ánh đèn" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:516.3;--y:617.2;--r:12.9deg" data-full="assets/img/love-14-l.webp"><img src="assets/img/love-14-s.webp" srcset="assets/img/love-14-s.webp 190w, assets/img/love-14.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Chụp trước gương" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:389.9;--y:858.7;--r:0.0deg" data-full="assets/img/love-15-l.webp"><img src="assets/img/love-15-s.webp" srcset="assets/img/love-15-s.webp 190w, assets/img/love-15.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Chụp trước gương sau giờ làm" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:514.3;--y:1007.0;--r:10.9deg" data-full="assets/img/love-16-l.webp"><img src="assets/img/love-16-s.webp" srcset="assets/img/love-16-s.webp 190w, assets/img/love-16.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Chụp trước gương, Chi mặc áo trắng" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:695.9;--y:1103.9;--r:-3.8deg" data-full="assets/img/love-17-l.webp"><img src="assets/img/love-17-s.webp" srcset="assets/img/love-17-s.webp 190w, assets/img/love-17.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Thắng và Chi chụp cận mặt" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:732.5;--y:921.8;--r:12.2deg" data-full="assets/img/love-18-l.webp"><img src="assets/img/love-18-s.webp" srcset="assets/img/love-18-s.webp 190w, assets/img/love-18.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Tạo hình trái tim bằng tay" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:891.9;--y:1005.2;--r:14.8deg" data-full="assets/img/love-19-l.webp"><img src="assets/img/love-19-s.webp" srcset="assets/img/love-19-s.webp 190w, assets/img/love-19.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Chụp trước gương, áo hồng" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:546.4;--y:796.4;--r:-11.1deg" data-full="assets/img/love-20-l.webp"><img src="assets/img/love-20-s.webp" srcset="assets/img/love-20-s.webp 190w, assets/img/love-20.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Chi khoe nhẫn bên bó hoa hồng" width="190" height="183" loading="lazy"></button>
+        <button class="pola" type="button" style="--x:716.5;--y:734.5;--r:2.2deg" data-full="assets/img/love-21-l.webp"><img src="assets/img/love-21-s.webp" srcset="assets/img/love-21-s.webp 190w, assets/img/love-21.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Bàn tay đeo nhẫn cầu hôn" width="190" height="183" loading="lazy"></button>
+        </div>
+        <div class="letter rv">
+          <p>Chúng mình từng là hai người bạn trong những năm tháng thanh xuân, cùng đi qua một quãng đời mà khi ấy, chẳng ai nghĩ rằng một ngày nào đó, hai đứa sẽ nắm tay nhau bước chung một con đường. Tháng 8 năm 2018, một chương mới bắt đầu. Từ những ngày tháng bình dị bên nhau đến những chặng đường xa cách, từ những niềm vui nhỏ bé đến những lần chẳng dễ dàng để thấu hiểu và sẻ chia, chúng mình đã cùng nhau đi qua những năm tháng đẹp nhất, cũng không ít lần thử thách lòng kiên nhẫn và sự bao dung. Thời gian đã đưa chúng mình qua nhiều phiên bản của chính mình. Có những điều đổi thay, có những ước mơ lớn dần, nhưng thật may, sau tất cả, chúng mình vẫn ở đây, vẫn nắm tay nhau và cùng hướng về một mái nhà chung. Có lẽ, điều đẹp đẽ nhất không phải là đã gặp nhau từ khi nào, mà là sau ngần ấy năm tháng, chúng mình vẫn muốn chọn nhau cho những năm tháng còn lại.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- MÀN 4: #album -->
+    <div class="screen" data-screen="album" data-title="Album" hidden>
+      <section class="album">
+        <h1 class="disp rv" tabindex="-1">Album</h1>
+        <div class="grid">
+        <button class="shot rv" type="button" data-full="assets/img/album-01-l.webp"><img src="assets/img/album-01-s.webp" srcset="assets/img/album-01-s.webp 400w, assets/img/album-01.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu bên ban công" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-02-l.webp"><img src="assets/img/album-02-s.webp" srcset="assets/img/album-02-s.webp 400w, assets/img/album-02.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu chú rể nắm tay đi dọc hành lang" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-03-l.webp"><img src="assets/img/album-03-s.webp" srcset="assets/img/album-03-s.webp 400w, assets/img/album-03.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Giày cưới và khăn voan" width="400" height="533" loading="lazy"></button>
+        <div class="day rv"><b>THANG &amp; CHI</b><i>Wedding day</i><time datetime="2027-03-14">14.03.2027</time></div>
+        <button class="shot rv" type="button" data-full="assets/img/album-04-l.webp"><img src="assets/img/album-04-s.webp" srcset="assets/img/album-04-s.webp 400w, assets/img/album-04.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu chú rể bên cầu thang lớn" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-05-l.webp"><img src="assets/img/album-05-s.webp" srcset="assets/img/album-05-s.webp 400w, assets/img/album-05.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu giơ bó hoa bên chú rể trước khung cửa" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-06-l.webp"><img src="assets/img/album-06-s.webp" srcset="assets/img/album-06-s.webp 400w, assets/img/album-06.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu chú rể ôm nhau trong sảnh" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-07-l.webp"><img src="assets/img/album-07-s.webp" srcset="assets/img/album-07-s.webp 400w, assets/img/album-07.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu chú rể bên cửa sổ" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-08-l.webp"><img src="assets/img/album-08-s.webp" srcset="assets/img/album-08-s.webp 400w, assets/img/album-08.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu chú rể khiêu vũ trong sảnh" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-09-l.webp"><img src="assets/img/album-09-s.webp" srcset="assets/img/album-09-s.webp 400w, assets/img/album-09.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Chú rể ngồi cầm hoa" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-10-l.webp"><img src="assets/img/album-10-s.webp" srcset="assets/img/album-10-s.webp 400w, assets/img/album-10.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu chú rể nhìn nhau" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-11-l.webp"><img src="assets/img/album-11-s.webp" srcset="assets/img/album-11-s.webp 400w, assets/img/album-11.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu nâng khăn voan" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-12-l.webp"><img src="assets/img/album-12-s.webp" srcset="assets/img/album-12-s.webp 400w, assets/img/album-12.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu cầm hoa" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-13-l.webp"><img src="assets/img/album-13-s.webp" srcset="assets/img/album-13-s.webp 400w, assets/img/album-13.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu chú rể nắm tay xoay vòng" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-14-l.webp"><img src="assets/img/album-14-s.webp" srcset="assets/img/album-14-s.webp 400w, assets/img/album-14.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Chú rể cầm hoa" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-15-l.webp"><img src="assets/img/album-15-s.webp" srcset="assets/img/album-15-s.webp 400w, assets/img/album-15.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu giơ cao bó hoa" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-16-l.webp"><img src="assets/img/album-16-s.webp" srcset="assets/img/album-16-s.webp 400w, assets/img/album-16.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu chú rể dưới khăn voan" width="400" height="533" loading="lazy"></button>
+        <button class="shot rv" type="button" data-full="assets/img/album-17-l.webp"><img src="assets/img/album-17-s.webp" srcset="assets/img/album-17-s.webp 400w, assets/img/album-17.webp 720w" sizes="(max-width: 700px) 47vw, min(25vw, 390px)" alt="Cô dâu chú rể cùng nâng khăn voan" width="400" height="533" loading="lazy"></button>
+        </div>
+      </section>
+    </div>
+
+    <!-- CỤM PHONG BÌ: dùng chung cho cả 4 màn -->
+    <nav class="cluster" aria-label="Các phần của thiệp">
+      <div class="cl-cv">
+        <a class="c-env" href="#buoi-tiec"><img src="assets/img/env-open-s.webp" srcset="assets/img/env-open-s.webp 620w, assets/img/env-open.webp 1101w" sizes="(max-width: 700px) 80vw, 40vw" alt="" width="551" height="667" loading="lazy"><span class="disp up">Thông<br>tin buổi<br>tiệc</span></a>
+        <img class="c-p1" src="assets/img/polaroid-1-s.webp" srcset="assets/img/polaroid-1-s.webp 300w, assets/img/polaroid-1.webp 689w" sizes="(max-width: 700px) 36vw, 25vw" alt="" width="345" height="397" loading="lazy">
+        <img class="c-lily" src="assets/img/lily-s.webp" srcset="assets/img/lily-s.webp 160w, assets/img/lily.webp 274w" sizes="(max-width: 700px) 15vw, 10vw" alt="" width="137" height="121" loading="lazy">
+        <img class="c-p2" src="assets/img/polaroid-2-s.webp" srcset="assets/img/polaroid-2-s.webp 300w, assets/img/polaroid-2.webp 513w" sizes="(max-width: 700px) 30vw, 19vw" alt="" width="257" height="347" loading="lazy">
+        <img class="c-orchid" src="assets/img/orchid-s.webp" srcset="assets/img/orchid-s.webp 170w, assets/img/orchid.webp 260w" sizes="(max-width: 700px) 17vw, 10vw" alt="" width="130" height="462" loading="lazy">
+        <img class="c-lily2" src="assets/img/lily-s.webp" srcset="assets/img/lily-s.webp 160w, assets/img/lily.webp 274w" sizes="(max-width: 700px) 13vw, 9vw" alt="" width="137" height="121" loading="lazy">
+        <img class="c-p3" src="assets/img/polaroid-3-s.webp" srcset="assets/img/polaroid-3-s.webp 300w, assets/img/polaroid-3.webp 513w" sizes="(max-width: 700px) 32vw, 19vw" alt="" width="256" height="332" loading="lazy">
+        <img class="c-bouquet" src="assets/img/bouquet-s.webp" srcset="assets/img/bouquet-s.webp 300w, assets/img/bouquet.webp 617w" sizes="(max-width: 700px) 36vw, 23vw" alt="" width="309" height="633" loading="lazy">
+        <a class="c-pink" href="#chuyen-tinh"><img src="assets/img/card-pink-s.webp" srcset="assets/img/card-pink-s.webp 460w, assets/img/card-pink.webp 788w" sizes="(max-width: 700px) 64vw, 29vw" alt="" width="394" height="296" loading="lazy"><span class="disp up">Our<br>Love<br>Story</span></a>
+        <a class="c-green" href="#album"><img src="assets/img/card-green-s.webp" srcset="assets/img/card-green-s.webp 560w, assets/img/card-green.webp 993w" sizes="(max-width: 700px) 78vw, 37vw" alt="" width="497" height="286" loading="lazy"><span class="disp up">Album</span></a>
       </div>
-    </section>
-
-    <!-- S5: Xác nhận tham dự (muốn tạm ẩn: thêm thuộc tính hidden vào thẻ section dưới đây) -->
-    <section class="sec fl s5">
-      <h2 class="ft f-body up rv" style="--fs:36.21">Xác nhận tham dự</h2>
-      <p class="ft f-body rv lead" style="--fs:20.28">Gia đình rất mong được đón tiếp bạn trong ngày đặc biệt sắp tới.<br>Hãy xác nhận sự có mặt của bạn để gia đình chuẩn bị tiếp đón một cách chu đáo nhất!</p>
-
-      <form id="rsvp" class="rsvp rv" novalidate>
-        <label class="lbl" for="f-name">Họ và tên</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required>
-
-        <fieldset>
-          <legend class="lbl">Bạn sẽ đến tham dự cùng gia đình chúng tôi chứ?</legend>
-          <label class="opt"><input type="radio" name="attend" value="yes" required><span class="box"></span>Tất nhiên tôi sẽ tham dự</label>
-          <label class="opt"><input type="radio" name="attend" value="no"><span class="box"></span>Rất tiếc, tôi không thể tham dự</label>
-        </fieldset>
-
-        <label class="lbl" for="f-count">Số lượng người tham dự</label>
-        <input id="f-count" name="guests" type="number" inputmode="numeric" min="1" max="20">
-
-        <button type="submit" class="send">Gửi thông tin xác nhận</button>
-        <p class="msg" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-
-    <!-- S5 (tiếp): Ảnh khung cửa + Happy wedding -->
-    <section class="sec px" style="--sh:1792.4;--cx:154.3;--cw:1057.4;background:#5f4f3c">
-      <div class="cv">
-        <div class="a ph rz" style="--x:194.34;--y:67.94;--w:977.31;--h:1465.97"><img src="assets/img/s5-door-s.webp" srcset="assets/img/s5-door-s.webp 1271w, assets/img/s5-door.webp 1955w" sizes="(max-width: 700px) 93vw, 72vw" alt="Cô dâu chú rể trước khung cửa" width="978" height="1466" loading="lazy"></div>
-        <h2 class="a t f-hair c-cream up rv" style="--x:202.29;--y:1578.13;--w:700;--fs:87.42;--ls:-0.05em"><span class="light">Happy</span><br>Wedding</h2>
-      </div>
-    </section>
-
-    <!-- S6: Album 2×2 -->
-    <section class="sec px" style="--sh:1137;--cx:165;--cw:1036;background:#e3dcce">
-      <div class="cv">
-        <div class="a ph rz" style="--x:205.3;--y:61.31;--w:469.24;--h:498.49"><img src="assets/img/s6-1-s.webp" srcset="assets/img/s6-1-s.webp 610w, assets/img/s6-1.webp 938w" sizes="(max-width: 700px) 46vw, 35vw" alt="Cô dâu bên ban công" width="470" height="499" loading="lazy"></div>
-        <div class="a ph rz" style="--x:691.47;--y:61.31;--w:469.24;--h:498.49"><img src="assets/img/s6-2-s.webp" srcset="assets/img/s6-2-s.webp 610w, assets/img/s6-2.webp 938w" sizes="(max-width: 700px) 46vw, 35vw" alt="Cô dâu chú rể trên cầu thang" width="470" height="499" loading="lazy"></div>
-        <div class="a ph rz" style="--x:205.3;--y:577.21;--w:469.24;--h:498.49"><img src="assets/img/s6-3-s.webp" srcset="assets/img/s6-3-s.webp 610w, assets/img/s6-3.webp 938w" sizes="(max-width: 700px) 46vw, 35vw" alt="Cô dâu chú rể khiêu vũ trong sảnh" width="470" height="499" loading="lazy"></div>
-        <div class="a ph rz" style="--x:691.47;--y:577.21;--w:469.24;--h:498.49"><img src="assets/img/s6-4-s.webp" srcset="assets/img/s6-4-s.webp 610w, assets/img/s6-4.webp 938w" sizes="(max-width: 700px) 46vw, 35vw" alt="Cô dâu chú rể nắm tay trong sảnh" width="470" height="499" loading="lazy"></div>
-      </div>
-    </section>
+      <a class="home-link" href="#trang-chinh">Về trang chính</a>
+    </nav>
   </main>
 </div>
 
+<!-- Xem ảnh lớn -->
+<dialog id="lightbox" class="lb" aria-label="Xem ảnh">
+  <img alt="">
+  <button type="button" class="lb-x" aria-label="Đóng">×</button>
+  <button type="button" class="lb-p" aria-label="Ảnh trước">‹</button>
+  <button type="button" class="lb-n" aria-label="Ảnh sau">›</button>
+  <span class="lb-c" aria-live="polite"></span>
+</dialog>
+
 <!-- Nút bật/tắt nhạc (chỉ hiện sau khi mở thiệp) -->
-<button id="musicBtn" class="music-btn" type="button" aria-label="Tắt nhạc" aria-pressed="true" hidden>
+<button id="musicBtn" class="music-btn" type="button" aria-label="Bật nhạc" aria-pressed="false" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
 </button>
 <audio id="bgMusic" loop preload="none"></audio>

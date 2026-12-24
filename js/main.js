@@ -11,45 +11,16 @@
     var coverGuest = document.getElementById("coverGuest");
     var inviteGuest = document.getElementById("inviteGuest");
     coverGuest.querySelector(".cg-name").textContent = guest;
+    coverGuest.classList.toggle("is-long", guest.length > 28);
     inviteGuest.textContent = guest;
     coverGuest.hidden = false;
     inviteGuest.hidden = false;
-    inviteGuest.parentNode.classList.add("has-guest");
-
-    // Màn hình rộng (16:9, điện thoại xoay ngang) không đủ chỗ phía trên phong bì
-    // → viết tên lên phần trống dưới con dấu, như địa chỉ trên phong thư
-    var placeCoverGuest = function () {
-      var cover = document.getElementById("cover");
-      if (cover.hidden) return;
-      coverGuest.classList.remove("cg-on-env");
-      coverGuest.style.top = "";
-      coverGuest.style.removeProperty("--eh");
-      coverGuest.style.removeProperty("--k");
-      if (coverGuest.getBoundingClientRect().top >= 8) return;
-      var env = document.getElementById("openBtn").getBoundingClientRect();
-      coverGuest.classList.add("cg-on-env");
-      coverGuest.style.setProperty("--eh", Math.round(env.height) + "px");
-      // Khoảng trống dưới con dấu: 74% → 92.5% chiều cao phong bì.
-      // Tên dài (2 dòng) thì thu nhỏ chữ dần cho vừa, rồi căn giữa trong khoảng đó.
-      var band = env.height * 0.185;
-      var k = 1;
-      while (coverGuest.offsetHeight > band && k > 0.55) {
-        k -= 0.05;
-        coverGuest.style.setProperty("--k", k.toFixed(2));
-      }
-      var free = Math.max(0, band - coverGuest.offsetHeight);
-      coverGuest.style.top = Math.round(env.top + env.height * 0.74 + free / 2 - cover.getBoundingClientRect().top) + "px";
-    };
-    placeCoverGuest();
-    window.addEventListener("resize", placeCoverGuest);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCoverGuest);
   }
 
-  /* ---------------- Mở thiệp ---------------- */
   var cover = document.getElementById("cover");
   var content = document.getElementById("content");
   var openBtn = document.getElementById("openBtn");
-  var opened = false;
+  var opened = false; // true sau khi khách vào nội dung lần đầu
 
   /* ---------------- Nhạc nền ---------------- */
   var audio = document.getElementById("bgMusic");
@@ -113,52 +84,156 @@
     else audio.play().then(function () { setPlayingUI(true); }).catch(function () {});
   });
 
-  function openInvite(fromClick) {
-    if (opened) return;
-    opened = true;
-    if (cfg.musicSrc) {
-      if (fromClick === true) playMusic(); // mở qua #noi-dung thì để khách tự bấm nút nhạc
-      else setPlayingUI(false);
-      musicBtn.hidden = false;
-      setTimeout(function () { musicBtn.classList.add("show"); }, reduceMotion ? 0 : 1200);
-    }
-    openBtn.classList.add("opening");
-    var t1 = reduceMotion ? 0 : 500;
-    var t2 = reduceMotion ? 0 : 1250;
-    setTimeout(function () { cover.classList.add("leaving"); }, t1);
-    setTimeout(function () {
-      cover.hidden = true;
-      content.hidden = false;
-      window.scrollTo(0, 0);
-      void content.offsetWidth; // ép trình duyệt tính style để transition chạy
-      content.classList.add("shown");
-      startReveal();
-    }, t2);
+  function showMusicBtn(delay) {
+    if (!cfg.musicSrc || !musicBtn.hidden) return;
+    musicBtn.hidden = false;
+    setTimeout(function () { musicBtn.classList.add("show"); }, reduceMotion ? 0 : delay);
   }
-  openBtn.addEventListener("click", function () { openInvite(true); });
-  if (location.hash === "#noi-dung") openInvite();
+
+  /* ---------------- Chuyển màn bằng hash ----------------
+     Không có hash → bìa. #noi-dung và hash lạ → Trang chính. */
+  var HOME = "trang-chinh";
+  var BASE_TITLE = document.title;
+  var screens = {};
+  document.querySelectorAll(".screen").forEach(function (el) { screens[el.dataset.screen] = el; });
+  var links = document.querySelectorAll(".cl-cv a");
+  var current; // undefined: chưa vẽ; "": bìa; còn lại: tên màn
+  var opening = false;
+  var openTimers = [];
+
+  function wanted() {
+    var h = location.hash.slice(1);
+    if (!h) return "";
+    return Object.prototype.hasOwnProperty.call(screens, h) ? h : HOME;
+  }
+
+  function render() {
+    var name = wanted();
+    if (lightbox.open) lightbox.close();
+    if (name === current) return;
+    openTimers.forEach(clearTimeout);
+    opening = false;
+    var first = current === undefined;
+    current = name;
+    document.documentElement.classList.remove("deep");
+    cover.classList.remove("opening", "leaving");
+    cover.hidden = !!name;
+    content.hidden = !name;
+    document.title = BASE_TITLE;
+    if (!name) return;
+
+    Object.keys(screens).forEach(function (k) { screens[k].hidden = k !== name; });
+    content.classList.toggle("on-home", name === HOME);
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (name !== HOME) document.title = screens[name].dataset.title + " — " + BASE_TITLE.split(" — ")[0];
+    opened = true;
+    showMusicBtn(first ? 0 : 1200);
+    if (!first) screens[name].querySelector("h1").focus({ preventScroll: true });
+  }
+
+  // Nhớ vị trí cuộn của từng mục lịch sử để Back và tải lại về đúng chỗ
+  var scrollTimer;
+  function saveScroll() {
+    clearTimeout(scrollTimer);
+    history.replaceState({ y: Math.round(window.scrollY) }, "");
+  }
+  function restoreScroll() {
+    clearTimeout(scrollTimer);
+    window.scrollTo(0, (history.state && history.state.y) || 0);
+  }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.addEventListener("scroll", function () {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(saveScroll, 200);
+  }, { passive: true });
+  window.addEventListener("pagehide", saveScroll);
+  document.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest('a[href^="#"]')) saveScroll();
+  }, true);
+  // popstate chạy cho cả bấm liên kết #..., Back và Forward
+  window.addEventListener("popstate", function () { render(); restoreScroll(); });
+
+  openBtn.addEventListener("click", function () {
+    if (opening) return;
+    opening = true;
+    if (cfg.musicSrc && !userPaused && !(audio.src && !audio.paused)) playMusic();
+    cover.classList.add("opening");
+    openTimers = [
+      setTimeout(function () { cover.classList.add("leaving"); }, reduceMotion ? 0 : 500),
+      setTimeout(function () {
+        history.pushState(null, "", "#" + HOME);
+        render();
+        window.scrollTo(0, 0);
+      }, reduceMotion ? 0 : 1250),
+    ];
+  });
 
   /* ---------------- Hiện dần khi cuộn ---------------- */
-  function startReveal() {
-    var targets = document.querySelectorAll(".rv, .rz, .rz-soft");
+  (function () {
+    var targets = document.querySelectorAll(".rv");
     if (!("IntersectionObserver" in window) || reduceMotion) {
       targets.forEach(function (el) { el.classList.add("in"); });
       return;
     }
+    // Phần tử trong màn đang ẩn chưa giao với khung nhìn, nên chỉ hiện dần khi màn được mở
     var io = new IntersectionObserver(function (entries) {
-      var batch = entries.filter(function (e) { return e.isIntersecting; })
-        .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
-      batch.forEach(function (e, i) {
-        e.target.style.transitionDelay = Math.min(i * 90, 450) + "ms";
-        e.target.classList.add("in");
-        io.unobserve(e.target);
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      entries.filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; })
+        .forEach(function (e, i) {
+          e.target.style.transitionDelay = Math.min(i * 90, 450) + "ms";
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
     targets.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* ---------------- Xem ảnh lớn ---------------- */
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = lightbox.querySelector("img");
+  var lbCount = lightbox.querySelector(".lb-c");
+  var shots = [], shotIndex = 0;
+
+  function showShot(i) {
+    shotIndex = (i + shots.length) % shots.length;
+    var btn = shots[shotIndex];
+    lbImg.removeAttribute("src"); // không để ảnh cũ đứng lại trong lúc tải
+    lbImg.src = btn.dataset.full;
+    lbImg.alt = btn.querySelector("img").alt;
+    lbCount.textContent = (shotIndex + 1) + " / " + shots.length;
   }
+  document.querySelectorAll("[data-full]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      shots = Array.from(btn.parentNode.querySelectorAll("[data-full]"));
+      showShot(shots.indexOf(btn));
+      lightbox.showModal();
+    });
+  });
+  lightbox.querySelector(".lb-x").addEventListener("click", function () { lightbox.close(); });
+  lightbox.querySelector(".lb-p").addEventListener("click", function () { showShot(shotIndex - 1); });
+  lightbox.querySelector(".lb-n").addEventListener("click", function () { showShot(shotIndex + 1); });
+  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) lightbox.close(); });
+  lightbox.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") showShot(shotIndex - 1);
+    if (e.key === "ArrowRight") showShot(shotIndex + 1);
+  });
+  var touchX = null;
+  lightbox.addEventListener("touchstart", function (e) { touchX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  lightbox.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) showShot(shotIndex + (dx < 0 ? 1 : -1));
+  });
+
+  render();
+  restoreScroll();
 
   /* ---------------- Đếm ngược ---------------- */
-  var target = new Date(cfg.weddingDate || "2027-01-17T11:00:00+07:00").getTime();
+  var target = new Date(cfg.weddingDate || "2027-03-14T11:00:00+07:00").getTime();
   var nums = {};
   document.querySelectorAll("#countdown .cd-num").forEach(function (el) { nums[el.dataset.k] = el; });
 
@@ -185,31 +260,51 @@
   var timer = setInterval(tick, 1000);
   tick();
 
+  /* ---------------- Gửi form tới Google Sheet ---------------- */
+  // Dùng chung cho hai form: khoá nút khi đang gửi, báo kết quả ở .msg
+  function sayIn(form) {
+    var msg = form.querySelector(".msg");
+    return function (text, kind) {
+      msg.textContent = text;
+      msg.className = "msg" + (kind ? " " + kind : "");
+    };
+  }
+  function send(form, say, data, onOk) {
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.rsvpEndpoint || "")) {
+      say("Form chưa được cấu hình đúng nơi nhận (rsvpEndpoint trong js/config.js).", "bad");
+      return;
+    }
+    var btn = form.querySelector(".send");
+    btn.disabled = true;
+    say("Đang gửi…");
+    // Apps Script không trả header CORS → gửi no-cors (phản hồi "opaque").
+    fetch(cfg.rsvpEndpoint, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) })
+      .then(onOk, function () { say("Gửi không thành công, bạn thử lại giúp nhé.", "bad"); })
+      .then(function () { btn.disabled = false; });
+  }
+  function clearErrOnInput(el) {
+    el.addEventListener("input", function () { el.classList.remove("err"); });
+  }
+
   /* ---------------- Form xác nhận tham dự ---------------- */
   var form = document.getElementById("rsvp");
-  var msg = form.querySelector(".msg");
+  var say = sayIn(form);
   var nameEl = form.elements.name;
   var countEl = form.elements.guests;
   var fieldset = form.querySelector("fieldset");
-  var sendBtn = form.querySelector(".send");
   var STORE_KEY = "rsvp-sent";
-
-  function say(text, kind) {
-    msg.textContent = text;
-    msg.className = "msg" + (kind ? " " + kind : "");
-  }
 
   form.addEventListener("change", function (e) {
     if (e.target.name === "attend") {
       fieldset.classList.remove("err");
       var no = e.target.value === "no";
       countEl.disabled = no;
-      if (no) countEl.value = "";
+      if (no) { countEl.value = ""; countEl.classList.remove("err"); }
     }
   });
   if (guest) nameEl.value = guest;
-  nameEl.addEventListener("input", function () { nameEl.classList.remove("err"); });
-  countEl.addEventListener("input", function () { countEl.classList.remove("err"); });
+  clearErrOnInput(nameEl);
+  clearErrOnInput(countEl);
 
   try {
     if (localStorage.getItem(STORE_KEY)) say("Bạn đã gửi xác nhận. Cảm ơn bạn rất nhiều!", "ok");
@@ -227,30 +322,45 @@
     if (attend === "yes" && !(guests >= 1 && guests <= 20)) { countEl.classList.add("err"); ok = false; }
     if (!ok) { say("Bạn vui lòng điền đầy đủ thông tin nhé.", "bad"); return; }
 
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.rsvpEndpoint || "")) {
-      say("Form chưa được cấu hình đúng nơi nhận (rsvpEndpoint trong js/config.js).", "bad");
-      return;
-    }
-
-    sendBtn.disabled = true;
-    say("Đang gửi…");
-    var body = new URLSearchParams({
+    send(form, say, {
       name: name,
       attend: attend === "yes" ? "Tham dự" : "Không tham dự",
       guests: attend === "yes" ? String(guests) : "0",
+    }, function () {
+      say("Cảm ơn bạn! Chúng mình đã nhận được xác nhận.", "ok");
+      form.reset();
+      countEl.disabled = false;
+      try { localStorage.setItem(STORE_KEY, "1"); } catch (_) {}
+    });
+  });
+
+  /* ---------------- Form lời chúc (bật bằng showWishes) ---------------- */
+  if (cfg.showWishes === true) {
+    var wishForm = document.getElementById("wish");
+    var wishSay = sayIn(wishForm);
+    var wName = wishForm.elements.name, wWish = wishForm.elements.wish, wNote = wishForm.elements.note;
+    document.getElementById("wishSec").hidden = false;
+    if (guest) wName.value = guest;
+    clearErrOnInput(wName);
+    [wWish, wNote].forEach(function (el) {
+      el.addEventListener("input", function () { wWish.classList.remove("err"); });
     });
 
-    // Apps Script không trả header CORS → gửi no-cors (phản hồi "opaque").
-    fetch(cfg.rsvpEndpoint, { method: "POST", mode: "no-cors", body: body })
-      .then(function () {
-        say("Cảm ơn bạn! Gia đình đã nhận được xác nhận.", "ok");
-        form.reset();
-        countEl.disabled = false;
-        try { localStorage.setItem(STORE_KEY, "1"); } catch (_) {}
-      })
-      .catch(function () {
-        say("Gửi không thành công, bạn thử lại giúp nhé.", "bad");
-      })
-      .then(function () { sendBtn.disabled = false; });
-  });
+    wishForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = { type: "wish", name: wName.value.trim(), wish: wWish.value.trim(), note: wNote.value.trim() };
+      var text = data.wish || data.note;
+      if (!data.name) wName.classList.add("err");
+      if (!text) wWish.classList.add("err");
+      if (!data.name || !text) {
+        wishSay("Bạn vui lòng ghi họ tên và ít nhất một lời nhắn nhé.", "bad");
+        return;
+      }
+      send(wishForm, wishSay, data, function () {
+        wishSay("Cảm ơn bạn! Chúng mình đã nhận được lời nhắn.", "ok");
+        wWish.value = "";
+        wNote.value = "";
+      });
+    });
+  }
 })();
