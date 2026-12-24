@@ -33,6 +33,7 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 | `css/style.css` | Bố cục, font, hiệu ứng |
 | `js/config.js` | **Ngày cưới**, **URL nhận form**, nhạc, bật/tắt tên khách và lời chúc: chỉnh ở đây |
 | `js/main.js` | Mở thiệp, chuyển màn, nhạc, đếm ngược, xem ảnh lớn, gửi form |
+| `js/dolls.js` | Hai búp bê ở góc trái dưới: tư thế, động tác, lúc nào ló đầu hoặc ẩn |
 | `js/guest.js` | Đọc tên khách từ `?to=` trong link |
 | `tests/` | Test cho `js/guest.js` và `apps-script/Code.gs` (`node --test tests/`) |
 | `assets/img/` | Ảnh web đã nén. `*-s.webp`: cỡ nhỏ cho điện thoại; `*-l.webp`: cỡ lớn, chỉ tải khi khách bấm xem ảnh |
@@ -78,6 +79,21 @@ Lưu ý:
 - Đổi domain thì sửa phần `https://wd.tc626.workers.dev/` trong công thức.
 - Ảnh xem trước khi gửi qua Zalo/Facebook giống nhau cho mọi link. Tên chỉ hiện khi khách mở thiệp.
 - Test của hàm đọc tên: `node --test tests/` (cần Node 16.17 trở lên).
+
+## Búp bê cô dâu, chú rể
+
+Tắt hẳn: `showDolls: false` trong `js/config.js`.
+
+| Lúc nào | Búp bê làm gì |
+|---|---|
+| Vừa mở phong bì | Ló lên, vẫy tay, bóng thoại "Chào <tên khách>!" hoặc "Chào bạn!" |
+| Vào Our Love Story | Nghiêng đầu vào nhau, trái tim bay |
+| Gửi form xong | Tham dự: nhảy và tung hoa. Không tham dự: cúi chào cảm ơn. Gửi lỗi: không làm gì |
+| Khách chạm vào | Hôn gió |
+
+- Điện thoại: cuộn trang thì chỉ ló đầu; chỗ dừng có chữ hay liên kết bên dưới thì lặn hẳn. Đang nhập form hoặc xem ảnh lớn thì ẩn.
+- Nút × ẩn búp bê, trình duyệt nhớ lựa chọn này (`dolls-hidden` trong localStorage). Nút "Hiện lại búp bê" khi đó nằm cuối trang.
+- `assets/img/dolls.webp` gộp mọi lớp ảnh (đầu, thân, tay, hoa, trái tim). Vị trí từng lớp nằm trong bảng `ART`; đổi ảnh thì phải sửa bảng này. Ảnh chỉ tải sau khi khách mở thiệp.
 
 ## Nguồn ảnh
 

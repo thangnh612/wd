@@ -219,7 +219,8 @@ section { position: relative; overflow: hidden; }
   display: block; width: max-content; margin: calc(24 * var(--u)) auto 0; padding: 12px 16px;
   font: 500 15px/1.4 "Montserrat", Arial, sans-serif; color: var(--brown); text-underline-offset: .25em;
 }
-.on-home .home-link { display: none; }
+.on-home a.home-link { display: none; }
+.dolls-show { margin-top: 4px; min-height: 44px; border: 0; background: none; text-decoration: underline; cursor: pointer; }
 
 /* ---------- Màn 2: Save the date ---------- */
 .save {
@@ -389,6 +390,45 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 .music-btn.playing svg { animation: spin 6s linear infinite; }
 .music-btn:not(.playing)::after { content: ""; position: absolute; left: 50%; top: 9px; bottom: 9px; width: 1.6px; background: currentColor; transform: rotate(45deg); }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Búp bê (js/dolls.js) ----------
+   --dh: chiều cao búp bê. 1em trong .dl-box = 100 đơn vị khung vẽ (khung cao 424). */
+.dolls {
+  position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none;
+  --dh: clamp(72px, 10.25vw, 140px); --dl: calc(8px + env(safe-area-inset-left, 0px));
+}
+.dl-box {
+  position: absolute; left: var(--dl); bottom: 0; width: 3.6em; height: 4.24em; font-size: calc(var(--dh) / 4.24);
+  transition: transform .5s var(--ease-out), visibility 0s;
+}
+.dolls[data-level="peek"] .dl-box { transform: translateY(64%); }
+.dolls[data-level="away"] .dl-box { transform: translateY(106%); }
+.dolls[data-level="gone"] .dl-box { transform: translateY(106%); visibility: hidden; transition: transform .35s ease-in, visibility 0s .35s; }
+.dl-art, .dl-doll, .dl-fx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.dl-doll { top: .12em; width: 3.4em; height: 4em; transform-origin: 50% 100%; }
+.dl-j, .dl-in { position: absolute; width: 0; height: 0; }
+.dl-doll, .dl-doll .dl-j { transition: transform var(--t, .4s) ease-in-out; }
+.dl-s { position: absolute; background: url("../assets/img/dolls.webp") no-repeat; background-size: 6em 5.54em; }
+.dl-hit { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.dl-hit:focus-visible { outline: none; }
+.dl-hit:focus-visible ~ .dl-art::before { content: ""; position: absolute; inset: 2px -4px 2px -4px; border: 2px solid var(--brown); border-radius: 10px; box-shadow: 0 0 0 2px #fff; }
+/* Vùng chạm 44px, hình tròn nhìn thấy 22px */
+.dl-x { position: absolute; left: 100%; bottom: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; transition: opacity .3s; }
+.dl-x span { display: block; width: 22px; height: 22px; margin: auto; font: 400 17px/21px Arial, sans-serif; color: #fff; background: rgba(87, 70, 54, .75); border-radius: 50%; }
+.dl-x:hover span { background: var(--brown); }
+.dl-x:focus-visible { outline: 2px solid var(--brown); outline-offset: -4px; border-radius: 50%; }
+.dolls.pass .dl-hit, .dolls.pass .dl-x { pointer-events: none; }
+.dolls:not([data-level="up"]) .dl-x { opacity: 0; visibility: hidden; }
+.dl-bubble {
+  position: absolute; left: var(--dl); bottom: calc(var(--dh) + 16px); width: max-content; max-width: min(280px, 100vw - 32px);
+  padding: 10px 16px; font: 500 16px/1.4 "Montserrat", Arial, sans-serif; color: var(--ink); background: #fffaf2;
+  border: 1px solid #e3cfc0; border-radius: 16px; box-shadow: 0 4px 14px rgba(59, 44, 32, .18); overflow-wrap: anywhere;
+  opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .3s, transform .3s, visibility 0s .3s;
+}
+.dl-bubble::after { content: ""; position: absolute; left: 34px; bottom: -7px; width: 12px; height: 12px; background: inherit; border: inherit; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.dl-bubble.show { opacity: 1; visibility: visible; transform: none; transition-delay: .25s, .25s, .25s; }
+.dl-bubble.low { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.dl-bubble.low::after { display: none; }
 
 /* Hai bên form không đủ chỗ: hai chú mèo nằm trên mép form */
 @media (max-width: 1160px) {

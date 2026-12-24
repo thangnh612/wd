@@ -5,6 +5,9 @@
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add("js");
 
+  // Báo cho js/dolls.js biết trang vừa làm gì
+  function fire(name, detail) { document.dispatchEvent(new CustomEvent("wd:" + name, { detail: detail })); }
+
   /* ---------------- Tên khách (?to=...) ---------------- */
   var guest = (cfg.showGuestName !== false && window.getGuestName) ? window.getGuestName(location.search) : "";
   if (guest) {
@@ -106,6 +109,7 @@
   });
   var current; // undefined: chưa vẽ; "": bìa; còn lại: tên màn
   var opening = false;
+  var greet = false; // true: vừa mở phong bì, búp bê sẽ chào
   var openTimers = [];
 
   function wanted() {
@@ -127,7 +131,7 @@
     cover.hidden = !!name;
     content.hidden = !name;
     document.title = BASE_TITLE;
-    if (!name) return;
+    if (!name) { fire("screen", { name: "" }); return; }
 
     Object.keys(screens).forEach(function (k) { screens[k].hidden = k !== name; });
     content.classList.toggle("on-home", name === HOME);
@@ -139,6 +143,8 @@
     opened = true;
     showMusicBtn(first ? 0 : 1200);
     if (!first) screens[name].querySelector("h1").focus({ preventScroll: true });
+    fire("screen", { name: name, greet: greet });
+    greet = false;
   }
 
   // Nhớ vị trí cuộn của từng mục lịch sử để Back và tải lại về đúng chỗ
@@ -168,10 +174,12 @@
     opening = true;
     if (cfg.musicSrc && !userPaused && !(audio.src && !audio.paused)) playMusic();
     cover.classList.add("opening");
+    fire("opening");
     openTimers = [
       setTimeout(function () { cover.classList.add("leaving"); }, reduceMotion ? 0 : 500),
       setTimeout(function () {
         history.pushState(null, "", "#" + HOME);
+        greet = true;
         render();
         window.scrollTo(0, 0);
       }, reduceMotion ? 0 : 1250),
@@ -217,11 +225,13 @@
       shots = Array.from(btn.parentNode.querySelectorAll("[data-full]"));
       showShot(shots.indexOf(btn));
       lightbox.showModal();
+      fire("lightbox", { open: true });
     });
   });
   lightbox.querySelector(".lb-x").addEventListener("click", function () { lightbox.close(); });
   lightbox.querySelector(".lb-p").addEventListener("click", function () { showShot(shotIndex - 1); });
   lightbox.querySelector(".lb-n").addEventListener("click", function () { showShot(shotIndex + 1); });
+  lightbox.addEventListener("close", function () { fire("lightbox", { open: false }); });
   lightbox.addEventListener("click", function (e) { if (e.target === lightbox) lightbox.close(); });
   lightbox.addEventListener("keydown", function (e) {
     if (e.key === "ArrowLeft") showShot(shotIndex - 1);
@@ -338,6 +348,7 @@
       form.reset();
       countEl.disabled = false;
       try { localStorage.setItem(STORE_KEY, "1"); } catch (_) {}
+      fire("rsvp", { attend: attend });
     });
   });
 
