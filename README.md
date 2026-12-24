@@ -87,7 +87,9 @@ Tắt hẳn: `showDolls: false` trong `js/config.js`.
 | Lúc nào | Búp bê làm gì |
 |---|---|
 | Vừa mở phong bì | Ló lên, vẫy tay, bóng thoại "Chào <tên khách>!" hoặc "Chào bạn!" |
+| Vào Thông tin buổi tiệc | Chú rể chỉ tay, cô dâu nhìn theo và gật, "Hẹn bạn 14.03 nhé!" (ngày lấy từ `weddingDate`) |
 | Vào Our Love Story | Nghiêng đầu vào nhau, trái tim bay |
+| Vào Album | Tạo dáng, đèn flash nháy một lần, "Cười lên nào!" |
 | Gửi form xong | Tham dự: nhảy và tung hoa. Không tham dự: cúi chào cảm ơn. Gửi lỗi: không làm gì |
 | Khách chạm vào | Hôn gió |
 

@@ -45,6 +45,7 @@
     petalA: [238, 474, 32, 38, -16, -19],
     petalB: [278, 474, 32, 38, -16, -19],
     bloom: [470, 320, 42, 60, -20, -31],
+    hPoint: [540, 474, 34, 50, -15, -13],
   };
   // Viền ngoài của hai búp bê khi đứng yên (đơn vị khung vẽ): chỉ vùng này nhận chạm
   var OUTLINE = [[2, 420], [20, 380], [86, 240], [72, 222], [46, 215], [44, 180], [60, 110], [60, 60], [80, 30], [130, 20], [185, 35], [207, 70], [209, 110],
@@ -141,6 +142,7 @@
       // Lòng bàn tay hướng ra trước: ngón cái luôn ở phía đầu
       if (a.open && sx < 170) hand.style.transform = "scaleX(-1)";
       a.mitt = sprite("hMitt", hand);
+      if (!bride && sx > 170) a.point = sprite("hPoint", hand);
       if (!holds) sprite(k + "Fore", fore);
       return a;
     }
@@ -148,25 +150,28 @@
   }
 
   /* ---------------- Tư thế ----------------
-     d: [x, y, xoay, co dọc] cả người · h: [xoay, y] đầu · l, r: [vai, khuỷu, bàn tay xoè] tay bên trái/phải
-     màn hình (r của cô dâu cầm hoa, số thứ ba là góc bó hoa) · e: mắt · m: miệng */
+     d: [x, y, xoay, co dọc, lật ngang (-1)] cả người · h: [xoay, y] đầu · f: [x, y] mắt miệng lệch theo hướng nhìn
+     l, r: [vai, khuỷu, bàn tay] tay bên trái/phải màn hình; bàn tay 0: khép, 1: xoè, 2: chỉ (chỉ có ở r của chú rể);
+     r của cô dâu cầm hoa, số thứ ba là góc bó hoa · e: mắt · m: miệng */
   var REST = {
-    b: { d: [0, 0, 0, 1], h: [0, 0], l: [17, -6, 0], r: [-22, 110, -88], e: "Eyes", m: "Smile" },
-    g: { d: [0, 0, 0, 1], h: [0, 0], l: [9, -2, 0], r: [-9, 2, 0], e: "Eyes", m: "Smile" },
+    b: { d: [0, 0, 0, 1], h: [0, 0], f: [0, 0], l: [17, -6, 0], r: [-22, 110, -88], e: "Eyes", m: "Smile" },
+    g: { d: [0, 0, 0, 1], h: [0, 0], f: [0, 0], l: [9, -2, 0], r: [-9, 2, 0], e: "Eyes", m: "Smile" },
   };
 
   function set(o, p) {
     var rest = REST[o.k];
     function v(key) { return p && p[key] || rest[key]; }
-    var d = v("d"), h = v("h");
-    o.d.style.transform = "translate(" + em(d[0]) + "," + em(d[1]) + ") rotate(" + d[2] + "deg) scaleY(" + d[3] + ")";
+    var d = v("d"), h = v("h"), f = v("f");
+    o.d.style.transform = "translate(" + em(d[0]) + "," + em(d[1]) + ") rotate(" + d[2] + "deg) scale(" + (d[4] || 1) + "," + d[3] + ")";
+    Object.keys(o.face).forEach(function (n) { o.face[n].style.transform = "translate(" + em(f[0]) + "," + em(f[1]) + ")"; });
     o.heads.forEach(function (e) { e.style.transform = "translateY(" + em(h[1]) + ") rotate(" + h[0] + "deg)"; });
     [v("l"), v("r")].forEach(function (a, i) {
       var arm = o.arms[i];
       arm.up.style.transform = "rotate(" + a[0] + "deg)";
       arm.fore.style.transform = "rotate(" + a[1] + "deg)";
       if (arm.flowers) { arm.flowers.style.transform = "rotate(" + a[2] + "deg)"; return; }
-      arm.open.style.opacity = a[2] ? 1 : 0;
+      arm.open.style.opacity = a[2] === 1 ? 1 : 0;
+      if (arm.point) arm.point.style.opacity = a[2] === 2 ? 1 : 0;
       arm.mitt.style.opacity = a[2] ? 0 : 1;
     });
     face(o, v("e"), v("m"));
@@ -210,7 +215,21 @@
     }
   }
 
-  /* ---------------- Bốn động tác (và cúi chào) ---------------- */
+  // Đèn flash: một quầng sáng nhỏ quanh búp bê, sáng lên rồi tắt đúng một lần
+  function flash() {
+    if (!fx.animate) return;
+    var e = el("dl-flash", fx);
+    e.animate([{ opacity: 0, transform: "scale(.6)" }, { opacity: .85, transform: "scale(1)", offset: .2, easing: "ease-out" }, { opacity: 0, transform: "scale(1.08)" }],
+      { duration: 850 }).onfinish = function () { e.remove(); };
+  }
+
+  // "14.03" từ weddingDate, theo giờ Việt Nam dù máy khách ở múi giờ nào
+  function partyDay() {
+    var d = new Date(new Date(cfg.weddingDate).getTime() + 7 * 3600e3);
+    return isNaN(d) ? "" : d.toISOString().slice(5, 10).split("-").reverse().join(".");
+  }
+
+  /* ---------------- Các động tác ---------------- */
   var cur = null, timers = [], bubbleTimer;
 
   function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
@@ -252,6 +271,39 @@
       });
       later(4300, function () { pose(null, null, 600); });
       return 5000;
+    },
+    invite: function (still) {
+      var day = partyDay();
+      speak(day ? "Hẹn bạn " + day + " nhé!" : "Hẹn gặp bạn nhé!", 4000);
+      if (!still) {
+        var point = { d: [0, 0, 1.5, 1], h: [4, 0], f: [5, 0], r: [-86, -10, 2], m: "Laugh" };
+        var look = { h: [5, 0], f: [8, 0] }, nod = { h: [7, 9], f: [8, 5], e: "Shut" };
+        later(450, function () { pose(null, point, 480); });
+        later(850, function () { pose(look, point, 420); });
+        [1650, 2250].forEach(function (t) {
+          later(t, function () { pose(nod, point, 260); });
+          later(t + 300, function () { pose(look, point, 260); });
+        });
+        later(3400, function () { pose(null, null, 500); });
+      }
+      return 4000;
+    },
+    photo: function (still) {
+      speak("Cười lên nào!", 4000);
+      if (!still) {
+        // Cô dâu xoay người để tay cầm hoa ra phía ngoài, không che mặt chú rể
+        var b = { d: [6, 0, 0, 1, -1], h: [-5, 0], l: [12, -4, 0], r: [-142, -16, 158] };
+        var g = { d: [-24, 0, 0, 1], h: [-5, 0], r: [-142, -22, 1] };
+        later(450, function () { pose(b, g, 480); });
+        later(1350, flash);
+        later(1600, function () {
+          b.m = g.m = "Laugh";
+          b.e = g.e = "Shut";
+          pose(b, g, 300);
+        });
+        later(3400, function () { pose(null, null, 500); });
+      }
+      return 4000;
     },
     party: function (still) {
       speak("Hẹn gặp bạn nhé!", 4200);
@@ -476,6 +528,7 @@
   });
 
   /* ---------------- Sự kiện từ main.js ---------------- */
+  var ON_ENTER = { "buoi-tiec": "invite", "chuyen-tinh": "love", album: "photo" };
   document.addEventListener("wd:opening", load);
   document.addEventListener("wd:screen", function (e) {
     screenName = e.detail.name;
@@ -488,7 +541,7 @@
     update();
     if (!screenName) return;
     if (e.detail.greet) act("greet");
-    else if (screenName === "chuyen-tinh") act("love");
+    else if (ON_ENTER[screenName]) act(ON_ENTER[screenName]);
     if (document.readyState === "complete") load();
     else window.addEventListener("load", load, { once: true }); // mở thẳng một màn: nhường nội dung tải trước
   });
