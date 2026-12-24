@@ -220,9 +220,25 @@
     lbImg.alt = btn.querySelector("img").alt;
     lbCount.textContent = (shotIndex + 1) + " / " + shots.length;
   }
+  // Mọi ảnh của màn đang mở. Trong một cụm .trio: xếp từ trái sang, rồi từ trên xuống,
+  // vì ảnh lớn đứng đầu trong HTML nhưng ở chương 2 nằm bên phải trên máy tính
+  function shotsIn(screen) {
+    var list = [], group = 0, last;
+    screen.querySelectorAll("[data-full]").forEach(function (el) {
+      var r = el.getBoundingClientRect(), trio = el.closest(".trio");
+      if (!trio || trio !== last) group++;
+      last = trio;
+      list.push({ el: el, group: group, x: r.left, y: r.top });
+    });
+    list.sort(function (a, b) {
+      if (a.group !== b.group) return a.group - b.group;
+      return Math.abs(a.x - b.x) > 30 ? a.x - b.x : a.y - b.y;
+    });
+    return list.map(function (s) { return s.el; });
+  }
   document.querySelectorAll("[data-full]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      shots = Array.from(btn.parentNode.querySelectorAll("[data-full]"));
+      shots = shotsIn(btn.closest(".screen"));
       showShot(shots.indexOf(btn));
       lightbox.showModal();
       fire("lightbox", { open: true });

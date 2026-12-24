@@ -21,7 +21,7 @@ Tất cả nằm trong một `index.html`. Đổi màn bằng hash nên nhạc k
 | `#trang-chinh`, `#noi-dung` | Trang chính |
 | `#buoi-tiec` | Save the date, timeline, dress code, xác nhận tham dự, lời chúc |
 | `#chuyen-tinh` | Our Love Story (trái tim 21 ảnh) |
-| `#album` | Album 17 ảnh |
+| `#album` | Album 20 ảnh, chia hai chương |
 
 Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung cho cả 4 màn.
 
@@ -36,7 +36,7 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 | `js/dolls.js` | Hai búp bê ở góc trái dưới: tư thế, động tác, lúc nào ló đầu hoặc ẩn |
 | `js/guest.js` | Đọc tên khách từ `?to=` trong link |
 | `tests/` | Test cho `js/guest.js` và `apps-script/Code.gs` (`node --test tests/`) |
-| `assets/img/` | Ảnh web đã nén. `*-s.webp`: cỡ nhỏ cho điện thoại; `*-l.webp`: cỡ lớn, chỉ tải khi khách bấm xem ảnh |
+| `assets/img/` | Ảnh web đã nén. `*-s.webp`: cỡ nhỏ cho điện thoại; `*-l.webp`: cỡ lớn, chỉ tải khi khách bấm xem ảnh; `album-*-m.webp`, `album-*-x.webp`: cỡ cho ô ảnh lớn của Album trên màn nét cao |
 | `apps-script/` | Script Google Sheets nhận form và hướng dẫn cài |
 | `resources/` | Ảnh gốc và file thiết kế, chỉ để trên máy, không đưa lên git hay web |
 
@@ -47,8 +47,22 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 | Màn hình | Bố cục |
 |---|---|
 | > 700px | Theo thiết kế Canva |
-| ≤ 700px | Cụm phong bì xếp dọc, hoa và bàn tiệc nằm dưới timeline, album 2 cột |
+| ≤ 700px | Cụm phong bì xếp dọc, hoa và bàn tiệc nằm dưới timeline, album: một ảnh rộng rồi một cặp ảnh nhỏ, lặp lại |
 | Màn hình dọc | Bìa dùng ảnh cắt riêng (`cover-p.webp`): thấy núi và tháp, phong bì nằm ở phần trời |
+
+## Album
+
+| Phần | Ảnh (`album-NN`) | Bố cục trên máy tính |
+|---|---|---|
+| Mở đầu | 01 | Ảnh ngang |
+| Chương 1 "Áo dài và nắng cũ" | 02–10 | 02 lớn bên trái cạnh 03, 04 · hàng 05–07 · 08 ngang cạnh 09, 10 |
+| Dải nghỉ | | Thang & Chi · 14.03.2027 |
+| Chương 2 "Váy trắng và hoa hồng tím" | 11–19 | 11 lớn bên phải cạnh 12, 13 · hàng 14–16 · 17 lớn bên phải cạnh 18, 19 |
+| Ảnh kết | 20 | Ảnh ngang |
+
+- Mỗi cụm `.trio` trong `index.html` có đúng 3 ảnh; ảnh đầu là ảnh rộng trên điện thoại. Xem ảnh lớn đi theo thứ tự nhìn thấy trên trang, qua cả hai chương.
+- Bề rộng các cỡ: ô thường `-s` 400, không hậu tố 720, `-m` 1120, `-x` 1600. Ảnh ngang 08, 20: 640, 1120, `-x` 1600; ảnh 01: 800, 1400, `-x` 2400. `-l` là ảnh đủ khung, cạnh dài 1600.
+- Tên chương sửa ở `.chap-t`. Chữ ă, đ, ĩ, ũ, ơ, ư viết thẳng ở đây làm trang tải thêm khoảng 170KB font; chữ "cũ" đang viết là `cu&#771;` để tránh việc này.
 
 ## Form lời chúc
 
@@ -103,7 +117,7 @@ Tắt hẳn: `showDolls: false` trong `js/config.js`.
 |---|---|
 | Hoa, phong bì, khung, mèo, bàn tiệc, nền, tranh bìa | Xuất từ PDF của Canva kèm lớp trong suốt |
 | `love-01` … `love-21` | `resources/Love story imgs`, cắt theo khung Canva |
-| `album-01` … `album-17` | Lấy từ PDF của Canva, theo thứ tự: NHT_8157, 7932, (giày cưới), 8507, 8207, 8247, 8143, 8237, 9071, 8953, 9171, 9303, 8970, 9052, 8949, 9258, 9155 |
+| `album-01` … `album-20` | `resources/Ảnh cưới`, theo thứ tự: NHT_8224, 7921, 8157, 8237, 8507, 8143, (giày cưới), 8247, 7932, 8207, 8953, 9303, 9071, 8970, 9171, 9052, 9049, 9258, 8949, 9155. Ảnh giày cưới (07) lấy từ PDF của Canva vì không có ảnh gốc |
 
 ## Nhạc nền
 

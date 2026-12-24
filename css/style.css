@@ -351,17 +351,53 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 .pola:hover, .pola:focus-visible { z-index: 2; transform: translate(-50%, -50%) rotate(var(--r)) scale(1.1); }
 .pola:focus-visible, .shot:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
 
-/* ---------- Màn 4: Album ---------- */
-.album { padding: calc(44 * var(--u) + 10px) 12px calc(60 * var(--u)); }
+/* ---------- Màn 4: Album ----------
+   Hai chương, mỗi chương ba cụm .trio. Ô ảnh giữ tỉ lệ cố định nên trang không nhảy khi ảnh tải xong. */
+.album { padding: calc(44 * var(--u) + 10px) 12px calc(48 * var(--u) + 12px); }
 .album h1 { font-size: clamp(42px, calc(68 * var(--u)), 80px); text-align: center; color: var(--brown); }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: min(100%, calc(1000 * var(--u))); margin: calc(26 * var(--u) + 6px) auto 0; }
-.shot { display: block; padding: 0; border: 0; background: #e9e5df; aspect-ratio: 3 / 4; overflow: hidden; cursor: zoom-in; }
+.hero { width: min(100%, max(1000 * var(--u), 700px)); margin: calc(20 * var(--u) + 6px) auto 0; }
+.hero .shot { aspect-ratio: 16 / 9; }
+.hero img { object-position: 50% 100%; }
+.shot { display: block; width: 100%; padding: 0; border: 0; background: #e9e5df; aspect-ratio: 3 / 4; overflow: hidden; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
 .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
-.shot:hover img { transform: scale(1.04); }
-.day { display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: "Montserrat", Arial, sans-serif; color: #26211d; }
-.day b { font-weight: 500; font-size: clamp(16px, calc(26 * var(--u)), 30px); }
-.day i { font: 400 clamp(25px, calc(42 * var(--u)), 50px)/1.2 "Pinyon Script", cursive; }
-.day time { margin-top: 1.4em; font-size: clamp(14px, calc(18 * var(--u)), 21px); font-weight: 500; }
+@media (hover: hover) { .shot:hover img { transform: scale(1.04); } }
+
+.chap { padding: calc(56 * var(--u) + 14px) 12px calc(64 * var(--u) + 12px); }
+.chap-1 { background: #faf5ec; }
+.chap-2 { background: #fdf4f6; }
+.chap-2 .shot { background: #dcdbdc; }
+/* Viền ren: lấy từ thẻ hồng của cụm phong bì (card-pink) */
+.chap-t, .lace { border: var(--lace) solid transparent; border-image: url("../assets/img/card-pink-s.webp") 46 fill / var(--lace) stretch; }
+.chap-t {
+  --lace: clamp(16px, calc(22 * var(--u)), 26px);
+  position: relative; width: fit-content; max-width: 100%; margin: 0 auto calc(36 * var(--u) + 12px);
+  padding: calc(10 * var(--u) + 4px) calc(44 * var(--u) + 14px) calc(14 * var(--u) + 6px);
+  font-size: clamp(25px, calc(42 * var(--u)), 50px); line-height: 1.25; text-align: center; text-wrap: balance; color: var(--brown);
+}
+.lily { width: clamp(44px, calc(84 * var(--u)), 100px); pointer-events: none; }
+.chap-t .lily, .lace .lily { position: absolute; z-index: 1; }
+.chap-t .lily { left: calc(-30 * var(--u) - 10px); top: calc(-34 * var(--u) - 12px); }
+
+.trio { --gap: clamp(8px, calc(14 * var(--u)), 17px); display: grid; gap: var(--gap); width: min(100%, max(920 * var(--u), 700px)); margin: 0 auto; }
+.trio + .trio, .end { margin-top: clamp(8px, calc(14 * var(--u)), 17px); }
+.t-big, .t-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.t-wide { grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); }
+.t-wide .shot:first-child { aspect-ratio: auto; height: 100%; }
+.t-wide .shot:first-child img { object-position: 60% 50%; }
+.lace { --lace: clamp(12px, calc(18 * var(--u)), 22px); position: relative; }
+.lace .lily { left: calc(-1.6 * var(--lace)); top: calc(-1.6 * var(--lace)); }
+.right .lace .lily { left: auto; right: calc(-1.6 * var(--lace)); transform: scaleX(-1); }
+.t-big .lace { grid-area: 1 / 1 / 3 / 3; }
+.t-big.right .lace { grid-area: 1 / 2 / 3 / 4; }
+.t-big .lace .shot { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+.end { width: min(100%, max(800 * var(--u), 700px)); margin-left: auto; margin-right: auto; padding-top: calc(40 * var(--u)); }
+.end .shot { aspect-ratio: 4 / 3; }
+
+.day { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px calc(14 * var(--u) + 6px); padding: calc(34 * var(--u) + 14px) 12px; color: var(--brown); }
+.day b { font: 400 clamp(29px, calc(52 * var(--u)), 62px)/1.2 "Pinyon Script", cursive; }
+.day i { font: 500 20px/1 "Montserrat", Arial, sans-serif; }
+.day time { font: 500 clamp(15px, calc(22 * var(--u)), 26px)/1.2 "Montserrat", Arial, sans-serif; letter-spacing: .06em; }
+.day .flip { transform: scaleX(-1); }
 
 /* ---------- Xem ảnh lớn ---------- */
 .lb { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(28, 21, 16, .94); color: #fff; overflow: hidden; touch-action: pan-y pinch-zoom; }
@@ -499,13 +535,21 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
   .love .letter { width: calc(100% - 28px); }
   .heart { --h: calc((100vw - 20px) / 1226); --s: 1.22; margin-top: 26px; }
   @supports (width: 1cqw) { .heart { --h: calc((100cqw - 20px) / 1226); } }
-  .grid { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Album: một ảnh rộng hết khung, rồi một cặp ảnh nhỏ, lặp lại */
+  .hero .shot, .t-wide .shot:first-child { aspect-ratio: 4 / 3; }
+  .chap-t { padding-left: 10px; padding-right: 10px; font-size: clamp(20px, 6vw, 26px); }
+  .chap-t .lily { left: -26px; top: -28px; }
+  .trio { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trio > :first-child, .t-big.right .lace { grid-area: 1 / 1 / 2 / 3; }
+  .t-big .lace { aspect-ratio: 3 / 4; }
 }
 
 /* Người dùng tắt chuyển động */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .rv { opacity: 1 !important; }
+  .shot:hover img { transform: none; }
   /* Cụm phong bì: chỉ đổi màu chữ và gạch chân */
   .mv, .photo img, .cl-cv > img { transform: none !important; }
   .cl-cv a, .photo { filter: none !important; }

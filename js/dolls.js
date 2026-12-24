@@ -407,7 +407,7 @@
     var found = false;
     document.querySelectorAll(".screen:not([hidden]), .cluster").forEach(function (part) {
       if (found || !over(part.getBoundingClientRect())) return;
-      found = Array.prototype.some.call(part.querySelectorAll("a, button, input, textarea, label"), function (e) {
+      found = Array.prototype.some.call(part.querySelectorAll("a, button, input, textarea, label, .chap-t"), function (e) {
         return (photos || !e.hasAttribute("data-full")) && over(e.getBoundingClientRect());
       });
       if (noText) return;
