@@ -9,3 +9,6 @@ _design/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Ảnh gốc và file thiết kế, chỉ để trên máy
+resources/
