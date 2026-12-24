@@ -104,6 +104,7 @@ Cách hoạt động:
 - Chữ lồng TC trên dấu sáp "đập" nhẹ; bấm phong bì thì phong bì nhấc lên và bìa mờ dần.
 - Chữ và khối hiện dần khi cuộn tới; đổi màn thì mờ → rõ.
 - Số đếm ngược "rơi" nhẹ khi đổi giá trị.
+- Rê chuột hoặc Tab tới một thẻ trong cụm phong bì: thẻ phóng to, nhấc lên (thẻ "Thông tin buổi tiệc" rút lên khỏi phong bì), hoa đung đưa, phần còn lại nhạt đi. Độ nhấc, nghiêng, phóng là `--lift`, `--tilt`, `--grow` ở `.c-env`, `.c-pink`, `.c-green` trong `css/style.css`. Màn cảm ứng: thẻ lún xuống khi chạm.
 
 Font Google thay cho font trả phí của Canva: Noto Serif Display (tiêu đề), Noto Serif (đoạn văn), Montserrat, Ysabeau, Space Grotesk, Italianno, Pinyon Script. Tất cả có đủ dấu tiếng Việt.
 

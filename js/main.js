@@ -97,6 +97,13 @@
   var screens = {};
   document.querySelectorAll(".screen").forEach(function (el) { screens[el.dataset.screen] = el; });
   var links = document.querySelectorAll(".cl-cv a");
+  // Thẻ lún xuống khi nhấn. Dùng class thay cho :active để màn cảm ứng nào cũng phản hồi ngay
+  links.forEach(function (a) {
+    a.addEventListener("pointerdown", function (e) { if (e.button === 0) a.classList.add("press"); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (type) {
+      a.addEventListener(type, function () { a.classList.remove("press"); });
+    });
+  });
   var current; // undefined: chưa vẽ; "": bìa; còn lại: tên màn
   var opening = false;
   var openTimers = [];
