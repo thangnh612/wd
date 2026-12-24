@@ -1,48 +1,66 @@
 # Thiệp cưới Hong Thang & Phuong Chi
 
-Trang web tĩnh (HTML/CSS/JS thuần, không cần build) dựng lại từ thiết kế Canva "PC+HT 17/11" (khổ 1366px).
+Trang web tĩnh (HTML/CSS/JS thuần, không cần build) dựng theo thiết kế Canva "CHITHANG_THIEP ONLINE" (5 trang, khổ 1366px). Tiệc cưới 14.03.2027 tại Tây Ninh.
 
 ## Chạy thử trên máy
 
 ```powershell
-python -m http.server 5173 --directory C:\Program1\WD
+# chạy trong thư mục gốc của repo
+python -m http.server 5173
 ```
 
-Mở http://localhost:5173. Thêm `#noi-dung` vào cuối URL để bỏ qua trang bìa khi chỉnh sửa.
+Mở http://localhost:5173. Thêm hash ở bảng dưới vào cuối URL để mở thẳng một màn, bỏ qua bìa.
+
+## Các màn
+
+Tất cả nằm trong một `index.html`. Đổi màn bằng hash nên nhạc không ngắt và `?to=` không mất.
+
+| Hash | Màn |
+|---|---|
+| (không có) | Bìa |
+| `#trang-chinh`, `#noi-dung` | Trang chính |
+| `#buoi-tiec` | Save the date, timeline, dress code, xác nhận tham dự, lời chúc |
+| `#chuyen-tinh` | Our Love Story (trái tim 21 ảnh) |
+| `#album` | Album 17 ảnh |
+
+Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung cho cả 4 màn.
 
 ## Cấu trúc
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `index.html` | Toàn bộ nội dung. Phần ảnh dùng toạ độ Canva (đơn vị px của khổ 1366); phần chữ dài dùng bố cục dòng chảy để tự xuống dòng trên điện thoại |
+| `index.html` | Toàn bộ nội dung |
 | `css/style.css` | Bố cục, font, hiệu ứng |
-| `js/config.js` | **Ngày cưới** và **URL nhận RSVP**: chỉnh ở đây |
-| `js/main.js` | Mở thiệp, hiện dần khi cuộn, đếm ngược, gửi form, hiện tên khách |
+| `js/config.js` | **Ngày cưới**, **URL nhận form**, nhạc, bật/tắt tên khách và lời chúc: chỉnh ở đây |
+| `js/main.js` | Mở thiệp, chuyển màn, nhạc, đếm ngược, xem ảnh lớn, gửi form |
 | `js/guest.js` | Đọc tên khách từ `?to=` trong link |
-| `tests/` | Test cho `js/guest.js` (`node --test tests/`) |
-| `assets/img/` | Ảnh chụp: cắt từ file gốc theo đúng khung Canva, mỗi ảnh 2 cỡ (`*-s.webp` ≈ 1.3× khổ Canva, `*.webp` ≈ 2×). Trình duyệt tự chọn cỡ theo màn hình qua `srcset`. Phong bì, chữ lồng, `&`, nhẫn: xuất từ bản sao Canva |
-| `apps-script/` | Script Google Sheets nhận RSVP và hướng dẫn cài |
-| `_design/` | File export gốc từ Canva để tham chiếu. **Không cần upload khi đăng web** |
+| `tests/` | Test cho `js/guest.js` và `apps-script/Code.gs` (`node --test tests/`) |
+| `assets/img/` | Ảnh web đã nén. `*-s.webp`: cỡ nhỏ cho điện thoại; `*-l.webp`: cỡ lớn, chỉ tải khi khách bấm xem ảnh |
+| `apps-script/` | Script Google Sheets nhận form và hướng dẫn cài |
+| `resources/` | Ảnh gốc và file thiết kế, chỉ để trên máy, không đưa lên git hay web |
 
 ## Bố cục theo thiết bị
 
-Thiết kế mới là khổ web (1366px), nên trang phủ kín bề ngang trên mọi màn hình.
+`--u` trong CSS là 1px của khổ Canva 1366px, co giãn theo bề ngang và ngừng phóng to từ 1640px.
 
 | Màn hình | Bố cục |
 |---|---|
-| Máy tính, tablet (> 700px) | Theo đúng thiết kế Canva, co giãn theo bề ngang |
-| Điện thoại (≤ 700px) | Phần ảnh chỉ lấy vùng giữa khổ 1366 để ảnh to hơn (`--cx`, `--cw` trên từng `section`). Chữ nhỏ được giữ ở cỡ tối thiểu 12px và tự xuống dòng |
+| > 700px | Theo thiết kế Canva |
+| ≤ 700px | Cụm phong bì xếp dọc, hoa và bàn tiệc nằm dưới timeline, album 2 cột |
+| Màn hình dọc | Bìa dùng ảnh cắt riêng (`cover-p.webp`): thấy núi và tháp, phong bì nằm ở phần trời |
 
-Trang bìa: ảnh phủ kín màn hình, phong bì được đặt theo đúng vị trí trên ảnh dù ảnh bị cắt.
+## Form lời chúc
+
+Đang tắt (`showWishes: false`). Chỉ bật sau khi triển khai bản `Code.gs` mới, xem `apps-script/README.md`. Với bản cũ, lời chúc bị mất mà khách vẫn thấy báo thành công.
 
 ## Link riêng cho từng khách
 
 > Bật/tắt bằng `showGuestName` trong `js/config.js` (`true` = hiện tên, `false` = tắt).
 
-Thêm `?to=<tên khách>` vào link thì tên hiện ở 3 chỗ:
-- trang bìa, dạng "Kính gửi …": phía trên phong bì, hoặc viết lên phong bì (dưới con dấu) khi màn hình rộng không đủ chỗ
+Thêm `?to=<tên khách>` vào link thì tên hiện ở:
+- trang bìa, dạng "Kính gửi …", phía trên phong bì
 - trên đường kẻ đứt sau "Trân trọng kính mời:"
-- điền sẵn trong ô họ tên của form
+- ô họ tên của form xác nhận và form lời chúc (điền sẵn)
 
 Link không có `?to=` thì trang giữ nguyên như cũ.
 
@@ -61,18 +79,13 @@ Lưu ý:
 - Ảnh xem trước khi gửi qua Zalo/Facebook giống nhau cho mọi link. Tên chỉ hiện khi khách mở thiệp.
 - Test của hàm đọc tên: `node --test tests/` (cần Node 16.17 trở lên).
 
-## Ảnh gốc dùng cho từng khung
+## Nguồn ảnh
 
-File gốc nằm trong `_design/goc/` (không đưa lên git).
-
-| Khung | File gốc |
+| Ảnh | Nguồn |
 |---|---|
-| `cover` (bìa) | NHT_8247 |
-| `s1-hero` (cầu thang, đèn chùm) | NHT_8507 |
-| `s3-oval` (cửa sổ) | NHT_8143 |
-| `s4-date` (hành lang) | NHT_7932 |
-| `s5-door` (khung cửa, giơ hoa) | NHT_8207 |
-| `s6-1` … `s6-4` (album) | NHT_8157, NHT_8522, NHT_8237, NHT_8224 |
+| Hoa, phong bì, khung, mèo, bàn tiệc, nền, tranh bìa | Xuất từ PDF của Canva kèm lớp trong suốt |
+| `love-01` … `love-21` | `resources/Love story imgs`, cắt theo khung Canva |
+| `album-01` … `album-17` | Lấy từ PDF của Canva, theo thứ tự: NHT_8157, 7932, (giày cưới), 8507, 8207, 8247, 8143, 8237, 9071, 8953, 9171, 9303, 8970, 9052, 8949, 9258, 9155 |
 
 ## Nhạc nền
 
@@ -84,20 +97,15 @@ Cách hoạt động:
 - Nút tròn góc dưới phải dùng để tắt/bật.
 - Nhạc tự dừng khi khách chuyển tab hoặc khoá màn hình, và phát lại khi quay về.
 - Nếu không tìm thấy file nhạc, nút tự ẩn và trang vẫn chạy bình thường.
-- Mở bằng `#noi-dung` thì nhạc không tự phát: trình duyệt chỉ cho phát sau khi khách bấm.
+- Mở thẳng một màn bằng hash thì nhạc không tự phát: trình duyệt chỉ cho phát sau khi khách bấm.
 
 ## Hiệu ứng
 
-| Hiệu ứng | Nguồn |
-|---|---|
-| Chữ lồng TC trên dấu sáp "đập" (scale 0.85 ↔ 1.15, chu kỳ ~0.9s) | Đo từ bản xem trước Canva của thiết kế trước, giữ nguyên cho thiết kế mới (chưa đo lại) |
-| Bấm phong bì thì chuyển sang trang nội dung, nội dung mờ → rõ trong ~1.27s | Đo từ Canva (thiết kế trước) |
-| Ảnh zoom 1.15 → 1 | Tỉ lệ đo từ Canva (thiết kế trước). Thời lượng 2.4s là ước lượng |
-| Chữ và khối mờ → rõ lần lượt khi cuộn tới | Ước lượng |
-| Phong bì phóng nhẹ rồi nhấc lên, mờ dần khi bấm; bìa mờ dần | Thêm mới |
-| Số đếm ngược "rơi" nhẹ khi đổi giá trị, hover/active trên nút và lựa chọn | Thêm mới |
+- Chữ lồng TC trên dấu sáp "đập" nhẹ; bấm phong bì thì phong bì nhấc lên và bìa mờ dần.
+- Chữ và khối hiện dần khi cuộn tới; đổi màn thì mờ → rõ.
+- Số đếm ngược "rơi" nhẹ khi đổi giá trị.
 
-Font: Canva không cho đọc tên font, nên đây là font Google gần giống nhất: Bodoni Moda (chỉ dùng cho chữ không dấu), Pinyon Script (tên viết tay), Cormorant Garamond, Playfair Display, Montserrat, Space Grotesk, Lora, Merriweather.
+Font Google thay cho font trả phí của Canva: Noto Serif Display (tiêu đề), Noto Serif (đoạn văn), Montserrat, Ysabeau, Space Grotesk, Italianno, Pinyon Script. Tất cả có đủ dấu tiếng Việt.
 
 Người dùng bật "giảm chuyển động" trong hệ điều hành sẽ không thấy animation.
 
