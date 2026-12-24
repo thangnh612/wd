@@ -57,7 +57,7 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 | Mở đầu | 01 | Ảnh ngang |
 | Chương 1 "Áo dài và nắng cũ" | 02–10 | 02 lớn bên trái cạnh 03, 04 · hàng 05–07 · 08 ngang cạnh 09, 10 |
 | Dải nghỉ | | Thang & Chi · 14.03.2027 |
-| Chương 2 "Váy trắng và hoa hồng tím" | 11–19 | 11 lớn bên phải cạnh 12, 13 · hàng 14–16 · 17 lớn bên phải cạnh 18, 19 |
+| Chương 2 "Váy và hoa" | 11–19 | 11 lớn bên phải cạnh 12, 13 · hàng 14–16 · 17 lớn bên phải cạnh 18, 19 |
 | Ảnh kết | 20 | Ảnh ngang |
 
 - Mỗi cụm `.trio` trong `index.html` có đúng 3 ảnh; ảnh đầu là ảnh rộng trên điện thoại. Xem ảnh lớn đi theo thứ tự nhìn thấy trên trang, qua cả hai chương.
