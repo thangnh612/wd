@@ -572,7 +572,7 @@
   function slid(s, k) { return move(s.x * k, s.y * k, s.base); }
   slides.forEach(function (s) {
     var t = 8.35 + s.i % 4 * .06;
-    s.anim = track(s.node, "transform", [[t, slid(s, 1), OUT], [t + 1.15, slid(s, 0)]]);
+    track(s.node, "transform", [[t, slid(s, 1), OUT], [t + 1.15, slid(s, 0)]]);
   });
   track(garden, "show", [[8.35, 0], [8.45, 1]]);
   Array.prototype.forEach.call(garden.querySelectorAll(".bl"), function (n) { track(n, "opacity", [[9.2, 0], [9.7, 1]]); });
@@ -621,7 +621,7 @@
     html.classList.add("intro-garden");
     var gs = getComputedStyle(garden), green = gs.visibility === "hidden" ? 0 : +gs.opacity;
     var at = slides.map(function (s) { return green ? getComputedStyle(s.node).transform : slid(s, .4); });
-    anims.forEach(function (a) { a.onfinish = null; if (cover.querySelector(".in-root").contains(a.effect.target)) a.pause(); else a.cancel(); });
+    anims.forEach(function (a) { a.onfinish = null; if (root.contains(a.effect.target)) a.pause(); else a.cancel(); });
     var opt = { duration: 500, easing: "ease-in-out", fill: "both" };
     var on = html.classList.contains("intro-on");
     if (!on) from.opacity = 0; // nền cổng chưa tải xong: tranh bìa hiện dần từ nền kem
