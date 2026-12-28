@@ -9,6 +9,17 @@
   if (!html.classList.contains("intro")) return;
   clearTimeout(window.introWait);
 
+  var anims = [], timers = [];
+  try { run(); } catch (e) { // lỗi bất ngờ: gỡ sạch cảnh để khách vẫn vào được bìa
+    console.error("Cảnh mở đầu lỗi:", e);
+    timers.forEach(clearTimeout);
+    anims.forEach(function (a) { a.cancel(); });
+    var left = document.querySelector(".in-root");
+    if (left) left.remove();
+    html.classList.remove("intro", "intro-on");
+  }
+
+  function run() {
   var WAIT = 3000;          // chờ ảnh tối đa, tính từ lúc mở trang (ms)
   var PRE = 0.9, END = 9.7; // giây: đứng chờ trước khi kéo, và từ lúc kéo tới lúc bấm được phong bì
   var PULL = 2.3;           // giây: thời gian mèo kéo rèm
@@ -21,7 +32,7 @@
   var W = cover.clientWidth, H = cover.clientHeight;
   var tall = window.matchMedia("(max-aspect-ratio: 1/1)").matches; // cùng điều kiện đổi tranh trong style.css
   var small = tall || H < 500;
-  var anims = [], timers = [], state = "wait";
+  var state = "wait";
 
   /* ---------------- Tiện ích ---------------- */
   function el(cls, parent, tag) {
@@ -527,6 +538,7 @@
   track(names, "opacity", [[8.35, 1, "ease-in"], [8.75, 0]]);
 
   // Bìa phong bì hiện vào khi cảnh lui
+  track(skip, "opacity", [[8.6, 1], [9.3, 0]]);
   track(stage, "show", [[8.75, 0, "ease-out"], [9.55, 1]]);
 
   /* ---------------- Vòng đời ---------------- */
@@ -558,7 +570,7 @@
     html.classList.add("intro-on");
     anims.push(art.animate([from, { transform: "none", opacity: 1 }], opt),
       scene.animate([{ opacity: dim }, { opacity: 0 }], opt),
-      skip.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "both" }),
+      skip.animate([{ opacity: getComputedStyle(skip).opacity }, { opacity: 0 }], { duration: 200, fill: "both" }),
       stage.animate([{ opacity: shown, visibility: "visible" }, { opacity: 1, visibility: "visible" }], { duration: 450, delay: 200, easing: "ease-out", fill: "both" }));
     leaveAt = Date.now() + 700;
     timers.push(setTimeout(clean, 700));
@@ -616,5 +628,6 @@
     if (state !== "wait") return;
     state = "ready";
     play();
-  }, leave);
+  }).catch(leave);
+  }
 })();
