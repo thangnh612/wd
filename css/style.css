@@ -155,9 +155,9 @@ section { position: relative; overflow: hidden; }
 }
 @media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 1/2) and (max-width: 500px) {
   .has-guest .g-tree-a { right: calc(-25 * var(--q)); top: calc(-20 * var(--q)); }
-  .has-long .g-tree-a { right: calc(-37 * var(--q)); top: calc(-27 * var(--q)); }
+  .has-long .g-tree-a { right: calc(-30 * var(--q)); top: calc(-6 * var(--q)); transform: rotate(42deg); } /* xoay cho tán chạy dọc mép phải */
   .has-guest .g-race2 { top: calc(30 * var(--q)); }
-  .has-long .g-race2 { top: calc(-3 * var(--q)); }
+  .has-long .g-race2 { top: calc(46 * var(--q)); z-index: 1; }
   .has-long .g-orchid { left: calc(-9 * var(--q)); top: calc(-26 * var(--q)); }
   .has-guest .b1 { display: none; }
 }

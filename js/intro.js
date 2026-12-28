@@ -689,6 +689,8 @@
     if (state !== "wait") return;
     state = "ready";
     html.classList.add("intro-garden");
+    // ảnh đang nằm ngoài mép: tải luôn, không chờ tới lúc trượt vào
+    Array.prototype.forEach.call(garden.querySelectorAll("img"), function (i) { i.loading = "eager"; });
     play();
   }).catch(leave);
   }
