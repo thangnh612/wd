@@ -83,7 +83,7 @@ section { position: relative; overflow: hidden; }
 .g-tree-a { width: calc(42 * var(--q)); right: calc(-3 * var(--q)); top: calc(-2 * var(--q)); }
 .has-long .g-tree-a { right: calc(-8 * var(--q)); top: calc(-6 * var(--q)); }
 .g-tree-a img { transform-origin: 100% 30%; --a: .7deg; --d: 7.5s; }
-.g-tree-b { width: calc(43 * var(--q)); left: calc(-2 * var(--q)); bottom: calc(-2 * var(--q)); }
+.g-tree-b { width: calc(34.4 * var(--q)); left: calc(-2 * var(--q)); bottom: calc(-2 * var(--q)); }
 .g-tree-b img { transform-origin: 10% 100%; --a: .7deg; --d: 9s; --dl: -4s; }
 .g-orchid { width: calc(8.5 * var(--q)); left: calc(7 * var(--q)); top: calc(-3 * var(--q)); }
 .g-orchid img { transform-origin: 60% 0; --a: 1.8deg; --d: 5.5s; --dl: -2s; }
