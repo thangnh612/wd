@@ -61,13 +61,14 @@ Khối `.garden` trong `#cover` (`index.html`), nằm dưới `.cover-stage` và
 - Mở bằng hash thì không tải các ảnh này. Khi có cảnh mở đầu, ảnh chỉ tải sau khi cảnh đã đủ ảnh của nó.
 - Dừng khi thẻ bị ẩn (`.still`) hoặc rời bìa; bật "giảm chuyển động" thì đứng yên.
 
-## Tranh bìa: ba lớp
+## Tranh bìa và đoạn giới thiệu núi, bùng binh
 
-`.cover-art` gồm tranh nền `.ca-bg` (`cover.webp`, màn dọc `cover-p.webp`), núi `.ca-hill` (`hill.webp`) và bùng binh `.ca-isle` (`isle.webp`). Hai lớp trên tách từ chính tranh nền rồi nhuộm đậm hơn, đặt trùng khít lên chỗ cũ; ảnh lớp nào lỗi thì tranh nền vẫn đủ hình.
+Tranh bìa là nền của `.cover-art`, độ nhạt là `opacity` của nó; `js/intro.js` đọc lại số này để cảnh kết thúc đúng độ nhạt đó.
 
-- Độ nhạt của nền là `opacity` của `.ca-bg`; `js/intro.js` đọc lại số này để cảnh kết thúc đúng độ nhạt đó.
-- Trong `.ca-in`, 1em = 100px của `cover.webp` (1672×941). `.ca-sky` cắt theo đường mái nhà để núi luôn nằm sau nhà.
-- Đổi tranh nền thì phải tách lại hai lớp, sửa vị trí `.ca-hill img`, `.ca-isle` và hai đường cắt `.ca-sky`, `.in-erase`.
+Khi rèm mở, `js/intro.js` đặt thêm nhóm `.in-top` lên tranh: lớp sương trắng làm nhạt phần còn lại, núi `.in-hill` (`hill.webp`) và bùng binh `.in-isle` (`isle.webp`), tách từ chính tranh nền rồi nhuộm đậm. Tới giây `REST` hai lớp về đúng cỡ, rồi cả nhóm tan một lần, trả lại màu tranh gốc trước khi vẽ chữ TC. Màn phong bì không có hai lớp này; tắt cảnh, mở bằng hash hay giảm chuyển động thì không tải ảnh của chúng.
+
+- Trong `.in-map`, 1em = 100px của `cover.webp` (1672×941). `.in-sky` cắt theo đường mái nhà để núi luôn nằm sau nhà.
+- Đổi tranh nền thì phải tách lại hai lớp, sửa vị trí `.in-hill img`, `.in-isle` và các đường cắt `.in-sky`, `.in-erase`, `.in-sun.rest`.
 
 ## Cảnh mở đầu
 
@@ -79,8 +80,8 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 |---|---|
 | trước 0 | Rèm khép, hai chú mèo nắm mép rèm, nhìn nhau và gật đầu (khoảng 0,9 giây sau khi ảnh tải xong) |
 | 0 – 2,3 | Mèo lùi ra hai bên, kéo rèm theo; núi nhô lên sau dãy nhà, rồi bùng binh đậm lên và tiến ra trước; mây, chim, cáp treo, xe hoa chuyển động |
-| 2,3 – 3,55 | Mèo quay ra khách, cúi chào, một tay đặt trước ngực; viền ren, hoa lan, hoa ly lớp sau hiện ra |
-| 3,55 – 4,3 | Hai mèo bước ra khỏi mép màn hình phía mình; hoa ly lớp trước nở vào chỗ trống; cả ba lớp tranh dịu xuống |
+| 2,3 – 3,55 | Mèo quay ra khách, cúi chào, một tay đặt trước ngực; viền ren, hoa lan, hoa ly lớp sau hiện ra; từ giây 3 núi và bùng binh thu về đúng cỡ |
+| 3,55 – 4,3 | Hai mèo bước ra khỏi mép màn hình phía mình; hoa ly lớp trước nở vào chỗ trống; núi và bùng binh về màu tranh gốc, cả tranh nhạt bớt |
 | 4,3 – 6,3 | Chữ TC được vẽ dần (mèo đã khuất hẳn) |
 | 6,2 – 8,4 | Tên hai bạn và ngày cưới |
 | 8,35 – 9,7 | Hoa lui đi, cây lá trượt vào từ các góc cùng lúc phong bì hiện ra |

@@ -219,36 +219,37 @@
   world.style.fontSize = 100 * k + "px"; // 100px của tranh = 1em
   world.style.transformOrigin = tall ? px(W / 2 - (W - 1672 * k)) + " " + px(941 * k)
     : px(836 * k) + " " + px(H * .6 - (H - 941 * k) / 2);
-  // Lớp trong tranh: nền, núi (sau dãy nhà), bùng binh. Thứ thêm vào (class in-x) dùng chung toạ độ với world
-  var back = art.querySelector(".ca-bg"), sky = art.querySelector(".ca-sky"), hill = art.querySelector(".ca-hill"), isle = art.querySelector(".ca-isle");
-  var ART = 1, BACK = +getComputedStyle(back).opacity; // độ nhạt của nền ở bìa, lấy từ style.css
-  function under(cls, node) { // đặt thêm một lớp ngay dưới node
-    var n = document.createElement("div");
-    n.className = "in-x " + cls;
-    node.parentNode.insertBefore(n, node);
-    return n;
-  }
+  var ART = +getComputedStyle(art).opacity; // độ nhạt của tranh ở bìa, lấy từ style.css
   var zoom = [[0, "scale(1)", INOUT], [4.4, "scale(1.06)"], [8.3, "scale(1.06)", INOUT], [9.5, "scale(1)"]];
   var pale = [[3.3, 1, "ease-in-out"], [4.2, .44], [8.4, .44, "ease-in-out"], [9.4, ART]];
   [art, world].forEach(function (n) { track(n, "transform", zoom); });
   track(art, "opacity", pale);
-  /* Núi dâng lên từ sau dãy nhà, rồi bùng binh nhô ra trước và lớn nhẹ; nền nhạt dần cùng lúc.
-     Cả hai chỉ phóng to quanh điểm nằm trong hình nên luôn che kín hình gốc ở dưới; trước 4,4 giây về đúng chỗ */
-  track(back, "opacity", [[.7, 1, "ease-in-out"], [2.3, BACK]]);
-  under("in-erase", hill);
-  track(hill, "transform", [[.7, "translateY(1.25em) scale(1)", "cubic-bezier(.3,.1,.25,1)"], [2.3, "translateY(0em) scale(1.07)", "linear"], [3.3, "translateY(0em) scale(1.09)", "ease-in-out"], [4.5, "translateY(0em) scale(1)"]]);
-  var shade = under(tall ? "in-glow far" : "in-glow", isle);
-  track(shade, "opacity", [[1.4, 0, "ease-in-out"], [2.7, 1], [3.3, 1, "ease-in-out"], [4.5, 0]]);
+  /* Giới thiệu núi và bùng binh: hai lớp đậm (hill.webp, isle.webp) đè lên đúng chỗ trong tranh. Núi dâng lên từ sau
+     dãy nhà, rồi bùng binh nhô ra; REST: về đúng cỡ. Từ lúc đó cả nhóm tan một lần, trả lại tranh gốc trước khi vẽ TC */
+  var REST = 3.6;
+  var front = el("in-x in-top", art), map = el("in-map", front);
+  track(el("in-mist", map), "opacity", [[.7, 0, "ease-in-out"], [2.3, .34]]); // làm nhạt phần còn lại của tranh
+  var sky = el("in-sky", map);
+  el("in-erase", sky);
+  var sun = el("in-sun", sky), hill = el("in-hill", sky);
+  pic("hill", hill, "in-lay");
+  var RISE = [[.7, "translateY(1.25em) scale(1)", "cubic-bezier(.3,.1,.25,1)"], [2.3, "translateY(0em) scale(1.07)", "linear"], [3, "translateY(0em) scale(1.09)", "ease-in-out"], [REST, "translateY(0em) scale(1)"]];
+  track(hill, "transform", RISE);
+  var lane = tall ? el("in-lane far", map) : null; // điện thoại dọc: xe đi ở làn xa, sau bùng binh
+  track(el(tall ? "in-glow far" : "in-glow", map), "opacity", [[1.4, 0, "ease-in-out"], [2.7, 1], [3, 1, "ease-in-out"], [REST, 0]]);
+  var isle = el("in-isle", map);
+  pic("isle", isle, "in-lay");
   track(isle, "opacity", [[.9, 0, "ease-in-out"], [1.5, 1]]);
-  track(isle, "transform", [[1.4, "translateY(0em) scale(1)", "cubic-bezier(.35,.05,.25,1)"], [2.8, "translateY(0em) scale(1.17)", "linear"], [3.3, "translateY(0em) scale(1.185)", "ease-in-out"], [4.5, "translateY(0em) scale(1)"]]);
+  track(isle, "transform", [[1.4, "scale(1)", "cubic-bezier(.35,.05,.25,1)"], [2.7, "scale(1.175)", "linear"], [3, "scale(1.185)", "ease-in-out"], [REST, "scale(1)"]]);
+  track(front, "opacity", [[REST, 1, "ease-in-out"], [4.25, 0]]);
   track(world, "opacity", [[3.3, 1, "ease-in-out"], [4.2, .5], [8.4, .5], [8.9, 0]]);
 
   var PINK = 'fill="none" stroke="#d4708f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
   function prop(x, y, html) { var j = joint(x, y, world); draw(j, html); return j; }
 
   // 1. Trời: vầng sáng sau đỉnh núi, mây, chim
-  var sun = under("in-sun", hill);
-  track(sun, "opacity", [[.5, 0, "ease-out"], [2.2, 1], [8.3, 1, "ease-in-out"], [9, 0]]);
+  track(sun, "opacity", [[.5, 0, "ease-out"], [2.2, 1]]);
+  track(el("in-sun rest", world), "opacity", [[REST, 0, "ease-in-out"], [4.25, 1]]); // thay chỗ khi nhóm trên tan
   function cloud(x, y, s, from, to) {
     var c = prop(x, y, '<g transform="scale(' + s + ')"><path d="M0 40C4 28 18 25 27 31C25 12 46 2 62 11C71-5 100-6 109 13C125 6 142 17 140 32C152 27 165 31 171 40" fill="#fff" stroke="#d4708f" stroke-width="' + 1.7 / s + '" stroke-linecap="round"/><path d="M-24 46C10 43 40 47 66 45M84 47C120 43 160 48 196 44M30 54C60 51 90 55 122 52M62 11C56 13 53 17 52 22M109 13C102 13 97 16 94 21" ' + PINK.replace('"2"', '"' + 1.4 / s + '"') + "/></g>");
     track(c, "transform", [[-PRE, "translateX(" + from / 100 + "em)"], [END, "translateX(" + to / 100 + "em)"]]);
@@ -270,12 +271,11 @@
     var i = t < .5 ? 0 : 2, u = t < .5 ? t * 2 : t * 2 - 1;
     return [0, 1].map(function (a) { return (1 - u) * (1 - u) * ROPE[i][a] + 2 * u * (1 - u) * ROPE[i + 1][a] + u * u * ROPE[i + 2][a]; });
   }
-  var lift = document.createElement("div"); // dây cáp và cabin dâng lên cùng núi
-  lift.className = "in-x";
-  hill.appendChild(lift);
+  var lift = el("in-hill", el("in-sky", world)); // dây cáp và cabin dâng lên cùng núi, ở lại sau khi lớp núi tan
+  track(lift, "transform", RISE);
   function onHill(html) { var j = joint(0, 0, lift); draw(j, html); return j; }
   var rope = onHill( '<path d="M981 374Q1068 342 1140 297Q1212 286 1281 268M1140 334V295M1133 297H1147M1281 284V266" ' + PINK.replace('"2"', '"1.8"') + "/>");
-  track(rope, "opacity", [[1, 0], [1.6, 1], [7.9, 1], [8.4, 0]]);
+  track(rope, "opacity", [[1, 0], [1.6, 1]]);
   function cabin(t0, t1) {
     var c = onHill( '<g stroke="#b5476c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M0 0V9" fill="none"/><path d="M-13 9H13L16 17V31C16 35 13 36 11 36H-11C-13 36-16 35-16 31V17Z" fill="#fff"/><path d="M-11 15H-2V24H-13V18ZM2 15H11L13 18V24H2Z" fill="#f7cdd8" stroke-width="1.4"/></g><path d="M0 33C-4 30-4 27-2 27C-1 27 0 28 0 28.500C0 28 1 27 2 27C4 27 4 30 0 33Z" fill="#c2496f"/>');
     var f = [], n = 12;
@@ -284,14 +284,13 @@
       f.push([1.1 + 7.4 * i / n, "translate(" + q[0] / 100 + "em," + q[1] / 100 + "em)"]);
     }
     track(c, "transform", f);
-    track(c, "opacity", [[1.1, 0], [1.6, 1], [7.9, 1], [8.4, 0]]);
+    track(c, "opacity", [[1.1, 0], [1.6, 1]]);
   }
   cabin(.12, .86);
   if (!tall) cabin(.95, .3);
 
   // 3. Phố: xe hoa, chạy theo chiều vòng xoay và khuất sau lùm cây hai bên (lane cắt theo mép tán cây)
-  // điện thoại dọc: xe đi ở làn xa, sau bùng binh
-  var lane = tall ? under("in-lane far", shade) : el("in-lane", world);
+  lane = lane || el("in-lane", world);
   var car = joint(0, 0, lane);
   var cans = joint(-56, -12, car);
   draw(cans, '<g stroke="#b5476c" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round"><path d="M0 0C-10 8-14 8-22 9M0 0C-12 4-22 2-34 5" fill="none"/><path d="M-30 5H-22V13H-30ZM-43 0H-35V8H-43Z" fill="#fff"/></g>');
@@ -717,22 +716,19 @@
   ["pointercancel", "click"].forEach(function (t) { root.addEventListener(t, function () { pressed = false; }); });
   function leave() { // bỏ qua: tan nhanh về bìa. Lớp phủ còn nhận chạm tới hết nên chạm đúp không mở phong bì
     if (state === "leaving" || state === "done") return;
+    var early = state === "wait";
     state = "leaving";
     var cs = getComputedStyle(art), from = { transform: cs.transform, opacity: cs.opacity };
     var ss = getComputedStyle(stage), shown = ss.visibility === "hidden" ? 0 : ss.opacity;
     html.classList.add("intro-garden");
     var gs = getComputedStyle(garden), green = gs.visibility === "hidden" ? 0 : +gs.opacity;
     var at = slides.map(function (s) { return green ? getComputedStyle(s.node).transform : slid(s, .4); });
-    var layers = [[hill, "none", 1], [isle, "none", 1], [back, "none", BACK]].map(function (l) {
-      var s = getComputedStyle(l[0]);
-      return [l[0], { transform: s.transform, opacity: s.opacity }, { transform: l[1], opacity: l[2] }];
-    });
-    var extra = Array.prototype.slice.call(art.querySelectorAll(".in-x:not(.in-erase)"));
-    var dims = extra.map(function (n) { return getComputedStyle(n).opacity; });
+    if (early) front.remove(); // cảnh chưa chạy: bìa chỉ cần tranh gốc
+    var shape = [hill, isle].map(function (n) { return getComputedStyle(n).transform; }), deep = getComputedStyle(front).opacity;
     anims.forEach(function (a) {
       var n = a.effect.target;
       a.onfinish = null;
-      if (root.contains(n) || (n.closest && n.closest(".in-x"))) a.pause(); else a.cancel();
+      if (root.contains(n) || front.contains(n)) a.pause(); else a.cancel();
     });
     var opt = { duration: 500, easing: "ease-in-out", fill: "both" };
     var on = html.classList.contains("intro-on");
@@ -744,8 +740,9 @@
       skip.animate([{ opacity: getComputedStyle(skip).opacity }, { opacity: 0 }], { duration: 200, fill: "both" }),
       stage.animate([{ opacity: shown, visibility: "visible" }, { opacity: 1, visibility: "visible" }], { duration: 450, delay: 200, easing: "ease-out", fill: "both" }));
     anims.push(garden.animate([{ opacity: green, visibility: "visible" }, { opacity: 1, visibility: "visible" }], opt));
-    layers.forEach(function (l) { anims.push(l[0].animate([l[1], l[2]], opt)); });
-    extra.forEach(function (n, i) { anims.push(n.animate([{ opacity: dims[i] }, { opacity: 0 }], { duration: 300, fill: "both" })); });
+    // bỏ qua giữa đoạn giới thiệu: núi, bùng binh về đúng cỡ trong lúc tan vào tranh gốc
+    [hill, isle].forEach(function (n, i) { anims.push(n.animate([{ transform: shape[i] }, { transform: "none" }], { duration: 300, easing: "ease-out", fill: "both" })); });
+    anims.push(front.animate([{ opacity: deep }, { opacity: 0 }], opt));
     slides.forEach(function (s, i) { anims.push(s.node.animate([{ transform: at[i] }, { transform: slid(s, 0) }], { duration: 680, easing: OUT, fill: "both" })); });
     leaveAt = Date.now() + 700;
     timers.push(setTimeout(clean, 700));
@@ -797,9 +794,9 @@
   function load(img, src) {
     return new Promise(function (ok, no) { img.onload = ok; img.onerror = no; img.src = src; });
   }
-  var bg = /url\("?([^")]+)"?\)/.exec(getComputedStyle(back).backgroundImage);
+  var bg = /url\("?([^")]+)"?\)/.exec(getComputedStyle(art).backgroundImage);
   var gate = load(new Image(), "assets/img/bg-floral.webp").then(function () { if (state === "wait") html.classList.add("intro-on"); });
-  Promise.all([gate, load(new Image(), bg ? bg[1] : "assets/img/cover.webp"), load(new Image(), "assets/img/hill.webp"), load(new Image(), "assets/img/isle.webp")].concat(pics.map(function (i) { return load(i, i.dataset.src); }))).then(function () {
+  Promise.all([gate, load(new Image(), bg ? bg[1] : "assets/img/cover.webp")].concat(pics.map(function (i) { return load(i, i.dataset.src); }))).then(function () {
     if (state !== "wait") return;
     state = "ready";
     html.classList.add("intro-garden");
