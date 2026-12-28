@@ -124,7 +124,7 @@ section { position: relative; overflow: hidden; }
 @media (max-aspect-ratio: 1/1) {
   .garden { --q: min(1vw, .56svh); }
   .g-tree-a { width: calc(80 * var(--q)); right: calc(-7 * var(--q)); top: calc(-7 * var(--q)); }
-  .g-tree-b { width: calc(80 * var(--q)); left: calc(-14 * var(--q)); bottom: calc(-6 * var(--q)); }
+  .g-tree-b { width: calc(60 * var(--q)); left: calc(-14 * var(--q)); bottom: calc(-6 * var(--q)); }
   .has-guest .g-tree-a { right: calc(-20 * var(--q)); top: calc(-15 * var(--q)); }
   .has-long .g-tree-a { right: calc(-29 * var(--q)); top: calc(-13 * var(--q)); }
   .g-orchid { width: calc(17 * var(--q)); left: calc(1 * var(--q)); top: calc(-5 * var(--q)); }
