@@ -9,8 +9,19 @@
   <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi.">
   <meta property="og:image" content="assets/img/og.jpg">
   <meta name="theme-color" content="#fbeef1">
-  <!-- Mở thẳng một màn (có hash) thì không dựng bìa, để không tải ảnh bìa -->
-  <script>if (location.hash.length > 1) document.documentElement.classList.add("deep");</script>
+  <script src="js/config.js"></script>
+  <!-- Mở thẳng một màn (có hash) thì không dựng bìa, để không tải ảnh bìa. Không có hash thì chạy cảnh mở đầu (js/intro.js);
+       sau 3 giây mà intro.js chưa chạy được thì gỡ class "intro" để hiện bìa phong bì -->
+  <script>
+    (function (root) {
+      if (location.hash.length > 1) { root.classList.add("deep"); return; }
+      if ((window.WEDDING_CONFIG || {}).showIntro === false || !root.animate || !window.Promise || !window.CSS ||
+        !CSS.supports("clip-path", 'path("M0 0H1V1Z")') || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      root.classList.add("intro");
+      window.introStart = Date.now();
+      window.introWait = setTimeout(function () { root.classList.remove("intro"); }, 3000);
+    })(document.documentElement);
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -258,8 +269,8 @@
 </button>
 <audio id="bgMusic" loop preload="none"></audio>
 
-<script src="js/config.js"></script>
 <script src="js/guest.js"></script>
+<script src="js/intro.js"></script>
 <script src="js/dolls.js"></script>
 <script src="js/main.js"></script>
 </body>

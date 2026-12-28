@@ -81,6 +81,60 @@ section { position: relative; overflow: hidden; }
   100% { transform: translateY(-12%) scale(.92); opacity: 0; }
 }
 
+/* ---------- Cảnh mở đầu (js/intro.js) ----------
+   .intro trên <html>: cảnh đang chạy, phong bì chưa hiện. .intro-on: nền cổng đã tải xong.
+   Mọi thứ trong .intro nằm đè lên tranh bìa và bị gỡ khỏi trang khi cảnh xong. */
+.intro #cover { background: #faf6ec; }
+.intro-on #cover { background: #fff; }
+.intro .cover-stage { visibility: hidden; }
+.intro .cover-art { transform-origin: 50% 60%; }
+@media (max-aspect-ratio: 1/1) { .intro .cover-art { transform-origin: 50% 100%; } }
+.intro:not(.intro-on) .cover-art { visibility: hidden; }
+.in-root { position: absolute; inset: 0; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.in-scene { position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease; }
+.intro-on .in-scene { opacity: 1; }
+.in-scene > *, .in-j, .in-svg { position: absolute; }
+.in-j { width: 0; height: 0; }
+.in-svg { left: 0; top: 0; width: .01em; height: .01em; overflow: visible; }
+.in-world { width: 16.72em; height: 9.41em; }
+.in-sun {
+  position: absolute; left: 9.6em; top: .2em; width: 6.4em; height: 5.2em;
+  background: radial-gradient(closest-side, rgba(255, 205, 140, .8), rgba(255, 214, 170, .42) 45%, transparent);
+  /* mép dưới đi theo sườn núi trong tranh nên vầng sáng nằm sau núi */
+  -webkit-clip-path: polygon(0 0, 100% 0, 100% 76%, 90% 70%, 80% 64%, 69% 58%, 58% 52%, 53% 50.2%, 46% 50.2%, 40% 53%, 30% 58.5%, 15.6% 66.5%, 3% 74%, 0 75%);
+  clip-path: polygon(0 0, 100% 0, 100% 76%, 90% 70%, 80% 64%, 69% 58%, 58% 52%, 53% 50.2%, 46% 50.2%, 40% 53%, 30% 58.5%, 15.6% 66.5%, 3% 74%, 0 75%);
+}
+/* mép trái và phải đi theo tán cây ở tiền cảnh để xe chạy khuất sau cây */
+.in-lane {
+  position: absolute; inset: 0;
+  -webkit-clip-path: polygon(7.7em 8em, 12.9em 8em, 12.95em 8.55em, 12.6em 8.75em, 12.65em 9em, 12.45em 9.41em, 7.7em 9.41em, 7.5em 9.05em, 7.15em 8.85em);
+  clip-path: polygon(7.7em 8em, 12.9em 8em, 12.95em 8.55em, 12.6em 8.75em, 12.65em 9em, 12.45em 9.41em, 7.7em 9.41em, 7.5em 9.05em, 7.15em 8.85em);
+}
+.in-lane.far { -webkit-clip-path: polygon(8em 6em, 14.1em 6em, 14.05em 7em, 13.9em 7.5em, 13.6em 7.8em, 13.6em 8.4em, 8em 8.4em); clip-path: polygon(8em 6em, 14.1em 6em, 14.05em 7em, 13.9em 7.5em, 13.6em 7.8em, 13.6em 8.4em, 8em 8.4em); }
+.in-veil { left: 50%; top: 0; width: 110%; height: 78%; margin-left: -55%; background: radial-gradient(closest-side, rgba(255, 255, 255, .92), rgba(255, 255, 255, .7) 55%, transparent); }
+.in-side, .in-cloth { position: absolute; inset: 0; }
+.in-side > .in-svg, .in-lace > .in-svg { width: 1px; height: 1px; }
+.in-cloth { background: #faf6ec url("../assets/img/bg-floral.webp") center / cover; }
+.in-lace .in-cloth { background-size: 420px auto; }
+.in-pic { pointer-events: none; }
+.in-cats { inset: 0; }
+.in-cat { position: absolute; left: 0; top: 0; width: 1.4em; height: 2.06em; }
+.in-flip { position: absolute; inset: 0; }
+.in-shade { position: absolute; left: .14em; right: .14em; bottom: -.07em; height: .17em; background: radial-gradient(closest-side, rgba(107, 59, 74, .34), transparent); }
+.in-mono svg { display: block; }
+.in-names { left: 0; right: 0; text-align: center; color: var(--rose); transform: translateY(-50%); }
+.in-row { font: 400 1em/1.12 "Pinyon Script", cursive; white-space: nowrap; }
+.in-date { margin-top: .5em; font: 500 max(14px, .3em)/1.4 "Montserrat", Arial, sans-serif; letter-spacing: .14em; color: var(--brown); }
+.in-shine { position: absolute; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 40% 60%, transparent); mask: linear-gradient(90deg, transparent, #000 40% 60%, transparent); }
+.in-names .in-shine { color: #f0a9bc; }
+.in-shine .in-date { color: #d9b48f; }
+.in-skip {
+  position: absolute; right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px;
+  font: 500 14px/1 "Montserrat", Arial, sans-serif; color: var(--brown); background: rgba(255, 252, 247, .82); cursor: pointer;
+}
+.in-skip:hover { background: #fff; }
+.in-skip:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+
 /* ---------- Hiện dần ---------- */
 .screen, .cluster { animation: fadeIn 1s ease both; }
 @keyframes fadeIn { from { opacity: 0; } }

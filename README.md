@@ -17,7 +17,7 @@ Tất cả nằm trong một `index.html`. Đổi màn bằng hash nên nhạc k
 
 | Hash | Màn |
 |---|---|
-| (không có) | Bìa |
+| (không có) | Cảnh mở đầu, rồi tới bìa phong bì |
 | `#trang-chinh`, `#noi-dung` | Trang chính |
 | `#buoi-tiec` | Save the date, timeline, dress code, xác nhận tham dự, lời chúc |
 | `#chuyen-tinh` | Our Love Story (trái tim 21 ảnh) |
@@ -31,8 +31,9 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 |---|---|
 | `index.html` | Toàn bộ nội dung |
 | `css/style.css` | Bố cục, font, hiệu ứng |
-| `js/config.js` | **Ngày cưới**, **URL nhận form**, nhạc, bật/tắt tên khách và lời chúc: chỉnh ở đây |
+| `js/config.js` | **Ngày cưới**, **URL nhận form**, nhạc, bật/tắt cảnh mở đầu, tên khách và lời chúc: chỉnh ở đây |
 | `js/main.js` | Mở thiệp, chuyển màn, nhạc, đếm ngược, xem ảnh lớn, gửi form |
+| `js/intro.js` | Cảnh mở đầu "cổng hoa": hai chú mèo, rèm, tranh, chữ TC, tên |
 | `js/dolls.js` | Hai búp bê ở góc trái dưới: tư thế, động tác, lúc nào ló đầu hoặc ẩn |
 | `js/guest.js` | Đọc tên khách từ `?to=` trong link |
 | `tests/` | Test cho `js/guest.js` và `apps-script/Code.gs` (`node --test tests/`) |
@@ -49,6 +50,29 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 | > 700px | Theo thiết kế Canva |
 | ≤ 700px | Cụm phong bì xếp dọc, hoa và bàn tiệc nằm dưới timeline, album: một ảnh rộng rồi một cặp ảnh nhỏ, lặp lại |
 | Màn hình dọc | Bìa dùng ảnh cắt riêng (`cover-p.webp`): thấy núi và tháp, phong bì nằm ở phần trời |
+
+## Cảnh mở đầu
+
+Tắt hẳn: `showIntro: false` trong `js/config.js`. Khi đó trang mở thẳng vào bìa phong bì.
+
+Giây tính từ lúc mèo bắt đầu kéo rèm:
+
+| Giây | Diễn biến |
+|---|---|
+| trước 0 | Rèm khép, hai chú mèo nắm mép rèm, nhìn nhau và gật đầu (khoảng 0,9 giây sau khi ảnh tải xong) |
+| 0 – 2,3 | Mèo lùi ra hai bên, kéo rèm theo; mây, chim, cáp treo, xe hoa chuyển động |
+| 2,3 – 4,2 | Viền ren, hoa lan, hoa ly hiện ra; mèo cúi chào; tranh nhạt bớt |
+| 3,4 – 5,8 | Chữ TC được vẽ dần |
+| 5,8 – 8,4 | Tên hai bạn và ngày cưới |
+| 8,4 – 9,7 | Tất cả lui đi, bìa phong bì hiện ra và bấm được |
+
+- Chạm, Enter, Space, Esc hoặc nút "Bỏ qua" để vào bìa ngay. Mở bằng hash, bấm Back về bìa, hoặc bật "giảm chuyển động" thì không có cảnh.
+- Quá 3 giây mà ảnh chưa tải xong, hoặc có ảnh lỗi, thì vào thẳng bìa.
+- Đoạn script đầu `index.html` gắn class `intro` lên `<html>`; `js/intro.js` dựng cảnh trong `#cover` rồi gỡ hết khi xong.
+- Sửa nhịp: đổi số giây trong các lệnh `track()` của `js/intro.js`; tổng thời gian là `END`, thời gian kéo rèm là `PULL`.
+- Tay mèo khớp mép rèm vì cả hai cùng tính từ `pullAt()`. Muốn đổi cách kéo thì sửa hàm này, đừng sửa riêng rèm hoặc mèo.
+- Đổi tranh bìa thì phải sửa toạ độ dây cáp (`ROPE`), xe hoa (`CAR`) và hai vùng cắt `.in-sun`, `.in-lane` trong CSS: chúng tính theo px của `cover.webp`.
+- Mèo, rèm, mây, chim, cáp treo, xe hoa, bướm, cánh hoa là SVG vẽ riêng cho thiệp. Chữ TC là đường viền dò từ lớp trong suốt của ảnh dấu sáp trong PDF Canva. Nền rèm, hoa ly, hoa lan dùng ảnh có sẵn.
 
 ## Album
 
@@ -125,7 +149,7 @@ Tắt hẳn: `showDolls: false` trong `js/config.js`.
 2. Đổi đường dẫn hoặc âm lượng (0 → 1) bằng `musicSrc` và `musicVolume` trong `js/config.js`.
 
 Cách hoạt động:
-- Nhạc bắt đầu khi khách bấm con dấu, âm lượng tăng dần trong 1.5s và lặp lại liên tục.
+- Cảnh mở đầu không có nhạc. Nhạc bắt đầu khi khách bấm con dấu, âm lượng tăng dần trong 1.5s và lặp lại liên tục.
 - Nút tròn góc dưới phải dùng để tắt/bật.
 - Nhạc tự dừng khi khách chuyển tab hoặc khoá màn hình, và phát lại khi quay về.
 - Nếu không tìm thấy file nhạc, nút tự ẩn và trang vẫn chạy bình thường.
@@ -140,7 +164,7 @@ Cách hoạt động:
 
 Font Google thay cho font trả phí của Canva: Noto Serif Display (tiêu đề), Noto Serif (đoạn văn), Montserrat, Ysabeau, Space Grotesk, Italianno, Pinyon Script. Tất cả có đủ dấu tiếng Việt.
 
-Người dùng bật "giảm chuyển động" trong hệ điều hành sẽ không thấy animation.
+Người dùng bật "giảm chuyển động" trong hệ điều hành sẽ không thấy animation và cảnh mở đầu.
 
 ## Đăng web
 
