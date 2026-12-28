@@ -51,6 +51,17 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 | ≤ 700px | Cụm phong bì xếp dọc, hoa và bàn tiệc nằm dưới timeline, album: một ảnh rộng rồi một cặp ảnh nhỏ, lặp lại |
 | Màn hình dọc | Bìa dùng ảnh cắt riêng (`cover-p.webp`): thấy núi và tháp, phong bì nằm ở phần trời |
 
+## Cây lá quanh phong bì
+
+Khối `.garden` trong `#cover` (`index.html`), nằm dưới `.cover-stage` và không nhận chạm. Chuyển động viết bằng CSS nên vẫn chạy khi tắt cảnh mở đầu, bấm "Bỏ qua" hoặc Back về bìa.
+
+- `.g` giữ vị trí và cỡ, ảnh bên trong đung đưa (`--a` góc, `--d` thời gian, `--dl` lệch nhịp). Cỡ tính theo `--q`. Cánh hoa rơi: `.fall`.
+- Có tên khách thì `#cover` có class `has-guest`, tên dài hơn 14 ký tự thêm `has-long`: cây lá lùi ra để không chạm chữ. Đổi vị trí cây thì xem lại với tên dài ở điện thoại.
+- `tree-a`, `tree-b`, `sprig-*` tách từ tranh Tây Ninh của bìa (bản lớn trong PDF Canva) rồi nhuộm màu và ghép lại; `raceme`, `blossom` vẽ riêng. Điện thoại tải bản `-s`, tổng khoảng 200KB.
+- Mở bằng hash thì không tải các ảnh này. Khi có cảnh mở đầu, ảnh chỉ tải sau khi cảnh đã đủ ảnh của nó.
+- Dừng khi thẻ bị ẩn (`.still`) hoặc rời bìa; bật "giảm chuyển động" thì đứng yên.
+- Tranh bìa nhạt đi bằng `opacity` của `.cover-art`; `js/intro.js` đọc lại số này để cảnh kết thúc đúng độ nhạt đó.
+
 ## Cảnh mở đầu
 
 Tắt hẳn: `showIntro: false` trong `js/config.js`. Khi đó trang mở thẳng vào bìa phong bì.
@@ -61,15 +72,17 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 |---|---|
 | trước 0 | Rèm khép, hai chú mèo nắm mép rèm, nhìn nhau và gật đầu (khoảng 0,9 giây sau khi ảnh tải xong) |
 | 0 – 2,3 | Mèo lùi ra hai bên, kéo rèm theo; mây, chim, cáp treo, xe hoa chuyển động |
-| 2,3 – 4,2 | Viền ren, hoa lan, hoa ly hiện ra; mèo cúi chào; tranh nhạt bớt |
-| 3,4 – 5,8 | Chữ TC được vẽ dần |
-| 5,8 – 8,4 | Tên hai bạn và ngày cưới |
-| 8,4 – 9,7 | Tất cả lui đi, bìa phong bì hiện ra và bấm được |
+| 2,3 – 3,55 | Mèo quay ra khách, cúi chào, một tay đặt trước ngực; viền ren, hoa lan, hoa ly lớp sau hiện ra |
+| 3,55 – 4,3 | Hai mèo bước ra khỏi mép màn hình phía mình; hoa ly lớp trước nở vào chỗ trống; tranh nhạt bớt |
+| 4,3 – 6,3 | Chữ TC được vẽ dần (mèo đã khuất hẳn) |
+| 6,2 – 8,4 | Tên hai bạn và ngày cưới |
+| 8,35 – 9,7 | Hoa lui đi, cây lá trượt vào từ các góc cùng lúc phong bì hiện ra |
+| 9,7 – 10 | Bìa đã hiện đủ nhưng chưa nhận chạm, để cú chạm "bỏ qua" muộn không mở luôn thiệp (`GUARD`) |
 
 - Chạm, Enter, Space, Esc hoặc nút "Bỏ qua" để vào bìa ngay. Mở bằng hash, bấm Back về bìa, hoặc bật "giảm chuyển động" thì không có cảnh.
 - Quá 3 giây mà ảnh chưa tải xong, hoặc có ảnh lỗi, thì vào thẳng bìa.
 - Đoạn script đầu `index.html` gắn class `intro` lên `<html>`; `js/intro.js` dựng cảnh trong `#cover` rồi gỡ hết khi xong.
-- Sửa nhịp: đổi số giây trong các lệnh `track()` của `js/intro.js`; tổng thời gian là `END`, thời gian kéo rèm là `PULL`.
+- Sửa nhịp: đổi số giây trong các lệnh `track()` của `js/intro.js`; tổng thời gian là `END`, thời gian kéo rèm là `PULL`, lúc mèo chào, bước đi và khuất hẳn là `BOW`, `EXIT`, `GONE`.
 - Tay mèo khớp mép rèm vì cả hai cùng tính từ `pullAt()`. Muốn đổi cách kéo thì sửa hàm này, đừng sửa riêng rèm hoặc mèo.
 - Đổi tranh bìa thì phải sửa toạ độ dây cáp (`ROPE`), xe hoa (`CAR`) và hai vùng cắt `.in-sun`, `.in-lane` trong CSS: chúng tính theo px của `cover.webp`.
 - Mèo, rèm, mây, chim, cáp treo, xe hoa, bướm, cánh hoa là SVG vẽ riêng cho thiệp. Chữ TC là đường viền dò từ lớp trong suốt của ảnh dấu sáp trong PDF Canva. Nền rèm, hoa ly, hoa lan dùng ảnh có sẵn.

@@ -16,18 +16,21 @@
     anims.forEach(function (a) { a.cancel(); });
     var left = document.querySelector(".in-root");
     if (left) left.remove();
-    html.classList.remove("intro", "intro-on");
+    html.classList.remove("intro", "intro-on", "intro-garden");
   }
 
   function run() {
+  var GUARD = 300;          // ms sau khi cảnh tự hết: bỏ qua cú chạm vốn định bấm "bỏ qua"
   var WAIT = 3000;          // chờ ảnh tối đa, tính từ lúc mở trang (ms)
   var PRE = 0.9, END = 9.7; // giây: đứng chờ trước khi kéo, và từ lúc kéo tới lúc bấm được phong bì
   var PULL = 2.3;           // giây: thời gian mèo kéo rèm
+  var BOW = 2.65, EXIT = 3.55, GONE = 4.3; // giây: mèo cúi chào, bắt đầu bước đi, đã khuất hẳn (chữ TC vẽ từ lúc này)
   var TOTAL = (PRE + END) * 1000;
 
   var cover = document.getElementById("cover");
   var art = cover.querySelector(".cover-art");
   var stage = cover.querySelector(".cover-stage");
+  var garden = cover.querySelector(".garden");
   var openBtn = document.getElementById("openBtn");
   var W = cover.clientWidth, H = cover.clientHeight;
   var tall = window.matchMedia("(max-aspect-ratio: 1/1)").matches; // cùng điều kiện đổi tranh trong style.css
@@ -211,11 +214,12 @@
   world.style.fontSize = 100 * k + "px"; // 100px của tranh = 1em
   world.style.transformOrigin = tall ? px(W / 2 - (W - 1672 * k)) + " " + px(941 * k)
     : px(836 * k) + " " + px(H * .6 - (H - 941 * k) / 2);
+  var ART = +getComputedStyle(art).opacity; // độ nhạt của tranh ở bìa, lấy từ style.css
   var zoom = [[0, "scale(1)", INOUT], [4.4, "scale(1.06)"], [8.3, "scale(1.06)", INOUT], [9.5, "scale(1)"]];
-  var pale = [[2.7, 1, "ease-in-out"], [3.7, .44], [8.4, .44, "ease-in-out"], [9.4, 1]];
+  var pale = [[3.3, 1, "ease-in-out"], [4.2, .44], [8.4, .44, "ease-in-out"], [9.4, ART]];
   [art, world].forEach(function (n) { track(n, "transform", zoom); });
   track(art, "opacity", pale);
-  track(world, "opacity", [[2.7, 1, "ease-in-out"], [3.7, .5], [8.4, .5], [8.9, 0]]);
+  track(world, "opacity", [[3.3, 1, "ease-in-out"], [4.2, .5], [8.4, .5], [8.9, 0]]);
 
   var PINK = 'fill="none" stroke="#d4708f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
   function prop(x, y, html) { var j = joint(x, y, world); draw(j, html); return j; }
@@ -278,7 +282,7 @@
 
   // Quầng trắng sau chữ
   var veil = el("in-veil", scene);
-  track(veil, "opacity", [[2.9, 0, "ease-in-out"], [3.8, 1], [8.4, 1, "ease-in-out"], [9.1, 0]]);
+  track(veil, "opacity", [[3.4, 0, "ease-in-out"], [4.3, 1], [8.4, 1, "ease-in-out"], [9.1, 0]]);
 
   /* ---------------- Cổng hoa ----------------
      Hai cánh cùng một đường viền (cánh phải lật ngang). Đường viền lồi ra khỏi trục giữa ít nhất 2px ở mọi
@@ -370,8 +374,8 @@
   }
   function lilies(list, near) {
     list.forEach(function (l, i) {
-      lily(l[0] * S + CX, H - l[1] * S, l[2], l[3], (near ? 2.7 : 2.4) + i * .12, near);
-      lily(W - l[0] * S - CX, H - l[1] * S, l[2], -l[3] + 14, (near ? 2.78 : 2.48) + i * .12, near);
+      lily(l[0] * S + CX, H - l[1] * S, l[2], l[3], (near ? EXIT - .05 : 2.4) + i * .1, near);
+      lily(W - l[0] * S - CX, H - l[1] * S, l[2], -l[3] + 14, (near ? EXIT : 2.48) + i * .1, near);
     });
   }
   lilies([[-.62, 1.3, .95, -34], [.72, .78, 1, 24]].concat(tall ? [] : [[1.4, .42, .85, -10]]), false);
@@ -379,7 +383,7 @@
   /* ---------------- Mèo kéo rèm ---------------- */
   var cats = el("in-cats", scene);
   cats.style.fontSize = S + "px";
-  track(cats, "transform", [[8.35, move(0, 0), "ease-in"], [9.2, move(0, catH * 1.25)]]);
+  track(cats, "visibility", [[GONE, "visible"], [GONE + .02, "hidden"]]);
 
   function smooth(x) { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }
   var HOLD = [.52, .37];                              // mép rèm cách tâm mèo: lúc đầu, lúc cuối
@@ -430,32 +434,42 @@
     P.push([PULL + .55, "translateX(" + px(side ? off : -off) + ") skewX(0deg)"]);
     track(panels[side], "transform", P);
     track(panels[side], "visibility", [[0, "visible"], [PULL + .6, "visible"], [PULL + .62, "hidden"]]);
-    // Thả rèm rồi bước về giữa khóm hoa
+    // Thả rèm, bước lại chỗ đứng chào
     var home = CX - .7 * S, top = ground - 2.06 * S;
     X[STEPS][2] = INOUT;
     X.push([PULL + .55, move(side ? W - home - 1.4 * S : home, top)]);
-    [1, -1].forEach(function (d, n) { G[n].push([PULL + .14, rot(14 * d)], [PULL + .28, rot(0)], [PULL + .42, rot(-14 * d)], [PULL + .55, rot(0)]); });
+    X[STEPS + 1][0] = BOW;
+    [1, -1].forEach(function (d, n) { G[n].push([PULL + .1, rot(14 * d)], [PULL + .2, rot(0)], [PULL + .28, rot(-14 * d)], [BOW, rot(0)]); });
+    // Chào xong, bước ra khỏi mép màn hình phía mình
+    var away = home + 1.75 * S;
+    for (i = 0; i <= 24; i++) {
+      var u = i / 24, gone = away * Math.pow(u, 1.35), step = gone / (.36 * S) * Math.PI, when = EXIT + (GONE - EXIT) * u;
+      var at = home - gone;
+      X.push([when, move(side ? W - at - 1.4 * S : at, top - .03 * S * Math.abs(Math.sin(step)))]);
+      G[0].push([when, rot(20 * Math.sin(step))]);
+      G[1].push([when, rot(-20 * Math.sin(step))]);
+    }
     track(c.root, "transform", X);
     track(c.legs[0], "transform", G[0]);
     track(c.legs[1], "transform", G[1]);
-    // Cúi chào lúc 3,1 giây, rồi đứng nhìn chữ
-    L.push([3.05, "rotate(0deg)", INOUT], [3.4, "rotate(0deg) scale(1.03,.93)"], [3.75, "rotate(0deg) scale(1.03,.93)", INOUT], [4.15, "rotate(0deg)", "ease-in-out"], [6, "rotate(1.5deg)", "ease-in-out"], [8.2, "rotate(0deg)"]);
+    // Cúi chào, một tay đặt trước ngực
+    L.push([BOW, "rotate(0deg)", INOUT], [BOW + .3, "rotate(0deg) scale(1.03,.92)"], [BOW + .7, "rotate(0deg) scale(1.03,.92)", INOUT], [EXIT, "rotate(0deg)", "ease-in-out"], [EXIT + .2, "rotate(-4deg)"]);
     track(c.lean, "transform", L);
     U[STEPS][2] = OUT; F[STEPS][2] = OUT;
-    U.push([PULL + .4, rot(-104), "ease-in-out"], [PULL + .7, rot(-98), INOUT], [3.15, rot(-10), INOUT], [3.4, rot(38)], [3.75, rot(38), INOUT], [4.2, rot(-14)]);
-    F.push([PULL + .4, rot(-22), "ease-in-out"], [PULL + .7, rot(-34), INOUT], [3.15, rot(-6), INOUT], [3.4, rot(62)], [3.75, rot(62), INOUT], [4.2, rot(-8)]);
+    U.push([PULL + .35, rot(-10), INOUT], [BOW + .15, rot(38)], [BOW + .7, rot(38), INOUT], [EXIT + .05, rot(-14)], [GONE, rot(16)]);
+    F.push([PULL + .35, rot(-6), INOUT], [BOW + .15, rot(62)], [BOW + .7, rot(62), INOUT], [EXIT + .05, rot(-8)]);
     track(c.arm, "transform", U);
     track(c.fore, "transform", F);
     track(c.outer, "transform", [[-PRE, rot(12)], [0, rot(12), INOUT], [.5, rot(38), "ease-in-out"], [1.7, rot(30), INOUT], [2.5, rot(12)]]);
     track(c.outerFore, "transform", [[-PRE, rot(-8)], [0, rot(-8), INOUT], [.5, rot(-34)], [1.7, rot(-28), INOUT], [2.5, rot(-8)]]);
-    // Đầu: nhìn nhau, gật, kéo, cúi chào, nhìn lên chữ
+    // Đầu: nhìn nhau, gật, kéo, cúi chào, quay ra ngoài bước đi
     function head(x, y, a) { return "translate(" + x / 100 + "em," + y / 100 + "em) rotate(" + a + "deg)"; }
     var heads = [[-PRE, head(0, 0, 0), INOUT], [-.62, head(1, 0, 5), INOUT], [-.42, head(1, 5, 9), INOUT], [-.2, head(1, -1, 4), INOUT], [.15, head(0, 0, 6), INOUT], [PULL * .8, head(0, 0, 5), INOUT],
-      [3.05, head(0, 0, 0), INOUT], [3.4, head(1, 13, 4)], [3.75, head(1, 13, 4), INOUT], [4.2, head(1, -1, 9), "ease-in-out"], [6, head(1, 0, 6), "ease-in-out"], [8.2, head(1, -1, 9)]];
+      [BOW, head(0, 0, 0), INOUT], [BOW + .3, head(1, 14, 4)], [BOW + .7, head(1, 14, 4), INOUT], [EXIT, head(0, -1, 0), "ease-in-out"], [EXIT + .2, head(-1, 0, -5)]];
     track(c.head, "transform", heads);
     track(c.headBack, "transform", heads);
-    track(c.face, "transform", [[-PRE, "translate(0,0)", INOUT], [-.62, "translate(.055em,0)"], [PULL, "translate(.045em,0)", INOUT], [3.3, "translate(0,.04em)"], [3.75, "translate(0,.04em)", INOUT], [4.2, "translate(.05em,-.045em)"]]);
-    var SHUT = [[-PRE, 0], [-.5, 0], [-.44, 1], [-.22, 1], [-.16, 0], [1.2, 0], [1.26, 1], [2.3, 1], [2.36, 0], [3.2, 0], [3.26, 1], [4, 1], [4.06, 0], [6.4, 0], [6.46, 1], [8.3, 1]];
+    track(c.face, "transform", [[-PRE, "translate(0,0)", INOUT], [-.62, "translate(.055em,0)"], [PULL, "translate(.045em,0)", INOUT], [BOW, "translate(0,0)"], [BOW + .3, "translate(0,.04em)"], [BOW + .7, "translate(0,.04em)", INOUT], [EXIT, "translate(0,0)"], [EXIT + .2, "translate(-.055em,0)"]]);
+    var SHUT = [[-PRE, 0], [-.5, 0], [-.44, 1], [-.22, 1], [-.16, 0], [1.2, 0], [1.26, 1], [2.3, 1], [2.36, 0], [BOW + .15, 0], [BOW + .21, 1], [BOW + .7, 1], [BOW + .76, 0]];
     track(c.shut, "opacity", SHUT);
     track(c.open, "opacity", SHUT.map(function (f) { return [f[0], 1 - f[1]]; }));
     loop(c.tail, [{ transform: "rotate(-7deg)" }, { transform: "rotate(11deg)" }], 620 + side * 90, { direction: "alternate" });
@@ -464,7 +478,7 @@
     loop(c.open, [{ transform: "scaleY(1)" }, { transform: "scaleY(1)", offset: .9 }, { transform: "scaleY(.08)", offset: .94 }, { transform: "scaleY(1)", offset: .98 }, { transform: "scaleY(1)" }], 1900, { delay: side * 260 - 900 });
   });
 
-  lilies([[-.72, .16, 1.05, 12], [.5, .1, .85, -22], [1.12, .2, .95, 30]].concat(tall ? [[1.75, .02, .8, -8]] : [[1.9, .1, 1.05, -16], [2.7, -.02, .8, 20]]), true);
+  lilies([[-.05, .66, 1.05, 6], [-.72, .16, 1.05, 12], [.5, .1, .85, -22], [1.12, .2, .95, 30]].concat(tall ? [[1.75, .02, .8, -8]] : [[1.9, .1, 1.05, -16], [2.7, -.02, .8, 20]]), true);
 
   /* ---------------- Cánh hoa, bướm: chỉ ở hai dải bên, không qua vùng chữ ---------------- */
   var F6 = [[.05, 2.9, 1], [.9, 3.2, .8], [.09, 4.1, .75], [.95, 4.6, 1], [.02, 5.4, .85], [.94, 5.8, .7]];
@@ -509,14 +523,14 @@
   mono.innerHTML = '<svg viewBox="0 0 220 285" width="100%" height="100%"><mask id="inMask" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="285"><g fill="none" stroke="#fff">' +
     '<path d="M4 33H200" stroke-width="56"/><path d="M97 6V212" stroke-width="25"/><path d="M58 217H134" stroke-width="24"/><path d="' + LINE + '" stroke-width="27"/></g></mask><path d="' + TC + '" fill="#8f3a55" fill-rule="evenodd" mask="url(#inMask)"/></svg>';
   var ink = mono.querySelectorAll("mask path");
-  [[3.4, 3.85], [3.7, 4.15], [4.05, 4.25], [3.95, 5.15]].forEach(function (s, i) {
+  [[GONE, 4.66], [4.54, 4.9], [4.82, 4.98], [4.74, 5.7]].forEach(function (s, i) {
     ink[i].setAttribute("pathLength", 1);
     ink[i].style.strokeDasharray = "1 2";
     track(ink[i], "strokeDashoffset", [[s[0], 1.02, "ease-in-out"], [s[1], 0]]);
   });
-  shine(mono, 0, mw, mh, function (n) { n.innerHTML = '<svg viewBox="0 0 220 285" width="' + mw + '" height="' + mh + '"><path d="' + TC + '" fill="#f6b9c8" fill-rule="evenodd"/></svg>'; }, 5.05, 5.65);
-  track(mono, "transform", [[5.45, "scale(1)", "ease-in"], [5.85, "scale(1.05)"]]);
-  track(mono, "opacity", [[3.35, 0], [3.4, 1], [5.45, 1], [5.85, 0]]);
+  shine(mono, 0, mw, mh, function (n) { n.innerHTML = '<svg viewBox="0 0 220 285" width="' + mw + '" height="' + mh + '"><path d="' + TC + '" fill="#f6b9c8" fill-rule="evenodd"/></svg>'; }, 5.6, 6.1);
+  track(mono, "transform", [[5.95, "scale(1)", "ease-in"], [6.3, "scale(1.05)"]]);
+  track(mono, "opacity", [[GONE - .02, 0], [GONE, 1], [5.95, 1], [6.3, 0]]);
 
   var fs = tall ? Math.min(.135 * W, .07 * H) : Math.min(.062 * W, .135 * H);
   var names = el("in-names", scene);
@@ -529,17 +543,39 @@
   }
   words(names);
   Array.prototype.slice.call(names.children).forEach(function (r, i, all) {
-    var t = i === all.length - 1 ? 6 : 5.8 + i * .1;
+    var t = i === all.length - 1 ? 6.4 : 6.2 + i * .1;
     track(r, "transform", [[t, move(0, 14), OUT], [t + .5, move(0, 0)]]);
     track(r, "opacity", [[t, 0], [t + .4, 1]]);
   });
   var nw = Math.min(W, fs * (tall ? 5.5 : 11));
-  shine(names, (W - nw) / 2, nw, names.offsetHeight, words, 6.9, 7.7);
+  shine(names, (W - nw) / 2, nw, names.offsetHeight, words, 7.1, 7.8);
   track(names, "opacity", [[8.35, 1, "ease-in"], [8.75, 0]]);
 
   // Bìa phong bì hiện vào khi cảnh lui
-  track(skip, "opacity", [[8.6, 1], [9.3, 0]]);
+  track(skip, "opacity", [[8.3, 1], [8.75, 0]]);
+  // Nút nằm bên trái hoa lan, dưới viền ren
+  skip.style.right = px(ow * .74 + 20);
+  skip.style.top = px(Math.max(20, .035 * H) + 14);
   track(stage, "show", [[8.75, 0, "ease-out"], [9.55, 1]]);
+
+  /* Cây lá quanh phong bì trượt vào từ góc gần nhất, cùng lúc phong bì hiện ra.
+     Lớp .garden chỉ hiện (và chỉ tải ảnh) từ khi có class intro-garden, để không giành mạng với ảnh của cảnh */
+  html.classList.add("intro-garden");
+  var c0 = cover.getBoundingClientRect();
+  var slides = Array.prototype.map.call(garden.querySelectorAll(".g"), function (n, i) {
+    var r = n.getBoundingClientRect(), base = getComputedStyle(n).transform;
+    var left = r.left + r.width / 2 - c0.left < W / 2, y = (r.top + r.height / 2 - c0.top) / H;
+    return { node: n, base: base === "none" ? "" : " " + base, i: i,
+      x: left ? c0.left - r.right : c0.left + W - r.left, y: (y - .5) * r.height * .8 };
+  });
+  html.classList.remove("intro-garden");
+  function slid(s, k) { return move(s.x * k, s.y * k, s.base); }
+  slides.forEach(function (s) {
+    var t = 8.35 + s.i % 4 * .06;
+    s.anim = track(s.node, "transform", [[t, slid(s, 1), OUT], [t + 1.15, slid(s, 0)]]);
+  });
+  track(garden, "show", [[8.35, 0], [8.45, 1]]);
+  Array.prototype.forEach.call(garden.querySelectorAll(".bl"), function (n) { track(n, "opacity", [[9.2, 0], [9.7, 1]]); });
 
   /* ---------------- Vòng đời ---------------- */
   function clean() { // trả bìa về đúng như khi không có cảnh
@@ -551,27 +587,52 @@
     document.removeEventListener("visibilitychange", play);
     document.removeEventListener("keydown", onKey, true);
     var focus = root.contains(document.activeElement);
-    html.classList.remove("intro", "intro-on");
+    html.classList.remove("intro", "intro-on", "intro-garden");
     anims.forEach(function (a) { a.onfinish = null; a.cancel(); });
     anims = [];
     root.remove();
     if (focus && !cover.hidden) openBtn.focus({ preventScroll: true });
   }
+  // Cảnh tự hết: cú chạm hoặc phím bấm từ trước đó, hoặc ngay sau đó, không được mở luôn phong bì
+  function finish() {
+    var end = Date.now() + GUARD, held = pressed;
+    var types = ["pointerdown", "click", "keydown", "keyup"];
+    function guard(e) {
+      var late = Date.now() > end;
+      if (e.type === "pointerdown") { held = !late; return; }
+      if (e.type !== "click" && e.key !== "Enter" && e.key !== " ") return;
+      if (late && !held && !e.repeat) { off(); return; }
+      e.preventDefault();
+      e.stopPropagation();
+      if (late && e.type !== "keydown") off();
+    }
+    function off() { types.forEach(function (t) { window.removeEventListener(t, guard, true); }); }
+    types.forEach(function (t) { window.addEventListener(t, guard, true); });
+    clean();
+  }
+  var pressed = false; // ngón tay đang đặt trên lớp phủ
+  root.addEventListener("pointerdown", function () { pressed = true; });
+  ["pointercancel", "click"].forEach(function (t) { root.addEventListener(t, function () { pressed = false; }); });
   function leave() { // bỏ qua: tan nhanh về bìa. Lớp phủ còn nhận chạm tới hết nên chạm đúp không mở phong bì
     if (state === "leaving" || state === "done") return;
     state = "leaving";
     var cs = getComputedStyle(art), from = { transform: cs.transform, opacity: cs.opacity };
     var ss = getComputedStyle(stage), shown = ss.visibility === "hidden" ? 0 : ss.opacity;
-    anims.forEach(function (a) { a.onfinish = null; if (a.effect.target === art || a.effect.target === stage) a.cancel(); else a.pause(); });
+    html.classList.add("intro-garden");
+    var gs = getComputedStyle(garden), green = gs.visibility === "hidden" ? 0 : +gs.opacity;
+    var at = slides.map(function (s) { return green ? getComputedStyle(s.node).transform : slid(s, .4); });
+    anims.forEach(function (a) { a.onfinish = null; if (cover.querySelector(".in-root").contains(a.effect.target)) a.pause(); else a.cancel(); });
     var opt = { duration: 500, easing: "ease-in-out", fill: "both" };
     var on = html.classList.contains("intro-on");
     if (!on) from.opacity = 0; // nền cổng chưa tải xong: tranh bìa hiện dần từ nền kem
     var dim = getComputedStyle(scene).opacity;
     html.classList.add("intro-on");
-    anims.push(art.animate([from, { transform: "none", opacity: 1 }], opt),
+    anims.push(art.animate([from, { transform: "none", opacity: ART }], opt),
       scene.animate([{ opacity: dim }, { opacity: 0 }], opt),
       skip.animate([{ opacity: getComputedStyle(skip).opacity }, { opacity: 0 }], { duration: 200, fill: "both" }),
       stage.animate([{ opacity: shown, visibility: "visible" }, { opacity: 1, visibility: "visible" }], { duration: 450, delay: 200, easing: "ease-out", fill: "both" }));
+    anims.push(garden.animate([{ opacity: green, visibility: "visible" }, { opacity: 1, visibility: "visible" }], opt));
+    slides.forEach(function (s, i) { anims.push(s.node.animate([{ transform: at[i] }, { transform: slid(s, 0) }], { duration: 680, easing: OUT, fill: "both" })); });
     leaveAt = Date.now() + 700;
     timers.push(setTimeout(clean, 700));
   }
@@ -588,7 +649,7 @@
     state = "play";
     var now = document.timeline.currentTime;
     anims.forEach(function (a) { a.play(); a.startTime = now; });
-    anims[0].onfinish = clean;
+    anims[0].onfinish = finish;
   }
 
   // Phím bỏ qua. Nuốt cả phần giữ phím và nhả phím để không bấm luôn vào phong bì
@@ -627,6 +688,7 @@
   Promise.all([gate, load(new Image(), bg ? bg[1] : "assets/img/cover.webp")].concat(pics.map(function (i) { return load(i, i.dataset.src); }))).then(function () {
     if (state !== "wait") return;
     state = "ready";
+    html.classList.add("intro-garden");
     play();
   }).catch(leave);
   }

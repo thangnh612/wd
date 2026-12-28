@@ -17,6 +17,8 @@
     coverGuest.classList.toggle("is-long", guest.length > 28);
     inviteGuest.textContent = guest;
     coverGuest.hidden = false;
+    document.getElementById("cover").classList.add("has-guest"); // cây lá nhường chỗ cho tên
+    document.getElementById("cover").classList.toggle("has-long", guest.length > 14);
     inviteGuest.hidden = false;
   }
 
@@ -86,6 +88,9 @@
     if (document.hidden) audio.pause();
     else audio.play().then(function () { setPlayingUI(true); }).catch(function () {});
   });
+
+  // Thẻ bị ẩn: cây lá ở bìa đứng yên
+  document.addEventListener("visibilitychange", function () { cover.classList.toggle("still", document.hidden); });
 
   function showMusicBtn(delay) {
     if (!cfg.musicSrc || !musicBtn.hidden) return;

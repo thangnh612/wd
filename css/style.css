@@ -32,7 +32,7 @@ section { position: relative; overflow: hidden; }
 #cover { height: 100vh; height: 100svh; background: #fff; transition: opacity .9s ease; }
 .deep #cover { display: none; }
 #cover.leaving { opacity: 0; pointer-events: none; }
-.cover-art { position: absolute; inset: 0; background: url("../assets/img/cover.webp") center / cover no-repeat; }
+.cover-art { position: absolute; inset: 0; opacity: .8; background: url("../assets/img/cover.webp") center / cover no-repeat; }
 .cover-stage {
   position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%);
   width: min(80vw, 72svh, max(34vw, 300px));
@@ -73,6 +73,95 @@ section { position: relative; overflow: hidden; }
 .cg-name { display: block; font: 400 clamp(21px, 5svh, 46px)/1.15 "Pinyon Script", cursive; overflow-wrap: anywhere; text-wrap: balance; }
 .cover-guest.is-long .cg-name { font-size: clamp(20px, min(4svh, 7vw), 36px); }
 
+/* ---------- Cây lá quanh phong bì ----------
+   .g giữ vị trí (cảnh mở đầu trượt lớp này vào), ảnh bên trong đung đưa. Lớp này nằm dưới .cover-stage.
+   --q: đơn vị cỡ cây. Tán cây tràn ra ngoài mép vài đơn vị để khi đung đưa không hở. */
+.garden { --q: min(1vw, 1.75svh); position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.g { position: absolute; display: block; }
+.g img { display: block; width: 100%; height: auto; will-change: transform; animation: sway var(--d, 9s) ease-in-out var(--dl, 0s) infinite alternate; }
+@keyframes sway { from { transform: rotate(calc(var(--a, 1deg) * -1)); } to { transform: rotate(var(--a, 1deg)); } }
+.g-tree-a { width: calc(42 * var(--q)); right: calc(-3 * var(--q)); top: calc(-2 * var(--q)); }
+.has-long .g-tree-a { right: calc(-8 * var(--q)); top: calc(-6 * var(--q)); }
+.g-tree-a img { transform-origin: 100% 30%; --a: .7deg; --d: 7.5s; }
+.g-tree-b { width: calc(43 * var(--q)); left: calc(-2 * var(--q)); bottom: calc(-2 * var(--q)); }
+.g-tree-b img { transform-origin: 10% 100%; --a: .7deg; --d: 9s; --dl: -4s; }
+.g-orchid { width: calc(8.5 * var(--q)); left: calc(7 * var(--q)); top: calc(-3 * var(--q)); }
+.g-orchid img { transform-origin: 60% 0; --a: 1.8deg; --d: 5.5s; --dl: -2s; }
+.g-race1 { width: calc(8 * var(--q)); left: calc(-.5 * var(--q)); top: calc(1 * var(--q)); }
+.g-race1 img { transform-origin: 50% 0; --a: 2.2deg; --d: 6.2s; --dl: -3s; }
+.g-race2 { width: calc(8 * var(--q)); right: calc(1.5 * var(--q)); top: calc(24 * var(--q)); }
+.g-race2 img { transform-origin: 50% 0; --a: 2deg; --d: 5.8s; --dl: -1s; }
+.g-green1 { width: calc(17 * var(--q)); left: calc(-3 * var(--q)); top: calc(-7 * var(--q)); transform: rotate(150deg); }
+.g-green1 img { transform-origin: 45% 100%; --a: 1.4deg; --d: 6.8s; --dl: -5s; }
+.g-green2 { width: calc(18 * var(--q)); right: calc(-3 * var(--q)); bottom: calc(-4 * var(--q)); transform: rotate(-18deg); }
+.g-green2 img { transform-origin: 45% 100%; --a: 1.3deg; --d: 7.2s; --dl: -2s; }
+.g-red1 { width: calc(14 * var(--q)); right: calc(9 * var(--q)); bottom: calc(-5 * var(--q)); }
+.g-red1 img { transform-origin: 100% 100%; --a: 1.5deg; --d: 6.4s; --dl: -4s; }
+.g-red2 { width: calc(13 * var(--q)); left: calc(-6 * var(--q)); top: calc(22 * var(--q)); transform: scaleX(-1) rotate(8deg); }
+.g-red2 img { transform-origin: 100% 100%; --a: 1.6deg; --d: 7.8s; --dl: -1s; }
+.bl { position: absolute; width: calc(var(--s, 2) * var(--q)); aspect-ratio: 1; background: url("../assets/img/blossom.webp") 0 0 / 205% auto no-repeat; transform: rotate(var(--r, 0deg)); }
+.b2, .b4, .b6 { background-position: 100% 0; }
+.b1 { left: 24%; top: 13%; --s: 2.2; --r: 20deg; }
+.b2 { left: 29%; top: 30%; --s: 1.5; }
+.b3 { left: 21%; top: 41%; --s: 1.7; --r: 50deg; }
+.b4 { left: 71%; top: 68%; --s: 1.8; --r: 30deg; }
+.b5 { left: 63%; top: 86%; --s: 2.3; --r: 10deg; }
+.b6 { left: 54%; top: 6%; --s: 1.6; }
+/* Cánh hoa rơi: phần lớn chu kỳ là đứng chờ nên chỉ thỉnh thoảng mới thấy */
+.fall { position: absolute; top: 0; width: calc(1.5 * var(--q)); height: calc(1.15 * var(--q)); min-width: 9px; min-height: 7px; opacity: 0; background: radial-gradient(circle at 30% 30%, #f6c3cf, #cf5f80); border-radius: 90% 10% 80% 25%; animation: fall var(--d) linear var(--dl) infinite; }
+.f1 { left: 85%; --d: 17s; --dl: 1.5s; --x: -5vw; }
+.f2 { left: 5%; --d: 23s; --dl: 8s; --x: 6vw; }
+.f3 { left: 93%; --d: 29s; --dl: 14s; --x: -7vw; }
+@keyframes fall {
+  0% { opacity: 0; transform: translate(0, 12vh) rotate(0); }
+  3% { opacity: .95; }
+  14% { transform: translate(var(--x), 38vh) rotate(130deg); }
+  28% { transform: translate(calc(var(--x) * .35), 66vh) rotate(260deg); }
+  38% { opacity: .95; }
+  42%, 100% { opacity: 0; transform: translate(var(--x), 96vh) rotate(420deg); }
+}
+.intro .garden *, .still .garden * { animation-play-state: paused; }
+@media (max-aspect-ratio: 1/1) {
+  .garden { --q: min(1vw, .56svh); }
+  .g-tree-a { width: calc(80 * var(--q)); right: calc(-7 * var(--q)); top: calc(-7 * var(--q)); }
+  .g-tree-b { width: calc(80 * var(--q)); left: calc(-14 * var(--q)); bottom: calc(-6 * var(--q)); }
+  .has-guest .g-tree-a { right: calc(-20 * var(--q)); top: calc(-15 * var(--q)); }
+  .has-long .g-tree-a { right: calc(-29 * var(--q)); top: calc(-13 * var(--q)); }
+  .g-orchid { width: calc(17 * var(--q)); left: calc(1 * var(--q)); top: calc(-5 * var(--q)); }
+  .g-race1 { width: calc(15 * var(--q)); left: calc(-5 * var(--q)); top: calc(10 * var(--q)); }
+  .g-race2 { width: calc(15 * var(--q)); right: calc(-4 * var(--q)); top: calc(43 * var(--q)); }
+  .g-green1 { width: calc(34 * var(--q)); left: calc(-12 * var(--q)); top: calc(-16 * var(--q)); }
+  .g-green2 { width: calc(36 * var(--q)); right: calc(-9 * var(--q)); bottom: calc(-8 * var(--q)); }
+  .g-red1 { width: calc(26 * var(--q)); right: calc(14 * var(--q)); bottom: calc(-9 * var(--q)); }
+  .g-red2 { width: calc(25 * var(--q)); left: calc(-13 * var(--q)); top: calc(90 * var(--q)); }
+  .f1 { left: 91%; --x: -4vw; }
+  .f2 { left: 3%; --x: 5vw; }
+  .bl { width: calc(var(--s, 2) * 2 * var(--q)); }
+  .b1 { left: 27%; top: 3%; }
+  .b2 { left: 5%; top: 55%; }
+  .b3 { left: 30%; top: 57%; }
+  .b4 { left: 84%; top: 73%; }
+  .b5 { left: 58%; top: 82%; }
+  .b6 { left: 74%; top: 52.5%; }
+}
+/* Tên khách chiếm chỗ: cây lá và bông hoa gần chữ lùi ra */
+.has-guest .b6, .has-long .b1 { display: none; }
+@media (max-aspect-ratio: 1/1) { .has-guest .b6 { display: block; } }
+@media (max-aspect-ratio: 1/1) and (max-width: 500px) {
+  .has-long .g-orchid { left: calc(-5 * var(--q)); top: calc(-14 * var(--q)); }
+  .has-long .g-race1 { left: calc(-8 * var(--q)); }
+  .has-long .g-green1 { left: calc(-14 * var(--q)); top: calc(-19 * var(--q)); }
+  .has-long .b1 { display: none; }
+}
+@media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 1/2) and (max-width: 500px) {
+  .has-guest .g-tree-a { right: calc(-25 * var(--q)); top: calc(-20 * var(--q)); }
+  .has-long .g-tree-a { right: calc(-37 * var(--q)); top: calc(-27 * var(--q)); }
+  .has-guest .g-race2 { top: calc(30 * var(--q)); }
+  .has-long .g-race2 { top: calc(-3 * var(--q)); }
+  .has-long .g-orchid { left: calc(-9 * var(--q)); top: calc(-26 * var(--q)); }
+  .has-guest .b1 { display: none; }
+}
+
 /* Phong bì "nhấc lên" rồi mờ đi khi mở thiệp */
 .opening .cover-guest { opacity: 0; }
 .opening .env-btn { animation: envOut .9s var(--ease-out) forwards; }
@@ -87,6 +176,8 @@ section { position: relative; overflow: hidden; }
 .intro #cover { background: #faf6ec; }
 .intro-on #cover { background: #fff; }
 .intro .cover-stage { visibility: hidden; }
+.intro .garden { visibility: hidden; }
+.intro:not(.intro-garden) .garden { display: none; }
 .intro .cover-art { transform-origin: 50% 60%; }
 @media (max-aspect-ratio: 1/1) { .intro .cover-art { transform-origin: 50% 100%; } }
 .intro:not(.intro-on) .cover-art { visibility: hidden; }
