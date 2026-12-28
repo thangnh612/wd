@@ -32,7 +32,17 @@ section { position: relative; overflow: hidden; }
 #cover { height: 100vh; height: 100svh; background: #fff; transition: opacity .9s ease; }
 .deep #cover { display: none; }
 #cover.leaving { opacity: 0; pointer-events: none; }
-.cover-art { position: absolute; inset: 0; opacity: .8; background: url("../assets/img/cover.webp") center / cover no-repeat; }
+.cover-art { position: absolute; inset: 0; overflow: hidden; }
+.ca-bg { position: absolute; inset: 0; opacity: .66; background: url("../assets/img/cover.webp") center / cover no-repeat; }
+/* Lớp đè lên tranh: 1em = 100px của cover.webp (1672 x 941), cùng cách phủ như background-size: cover */
+.ca-in { position: absolute; left: 50%; top: 50%; width: 16.72em; height: 9.41em; transform: translate(-50%, -50%); font-size: max(5.98086vw, 10.627vh); font-size: max(5.98086vw, 10.627svh); }
+.ca-sky, .ca-hill { position: absolute; inset: 0; }
+/* phần trời phía trên mái nhà và cây: núi chỉ hiện trong vùng này nên luôn nằm sau dãy nhà và tháp */
+.ca-sky { clip-path: polygon(9.77em 0em, 15.62em 0em, 15.48em 2.4em, 15.34em 3.71em, 15.25em 4.14em, 15.21em 4.13em, 14.97em 4.14em, 14.95em 4.08em, 14.91em 4.07em, 14.88em 4.16em, 14.76em 4.16em, 14.74em 4.08em, 14.68em 4.08em, 14.66em 4.16em, 14.48em 4.165em, 14.47em 4.11em, 14.38em 4.065em, 14.3em 4.08em, 14.25em 4.035em, 14.18em 4.08em, 13.92em 4.075em, 13.92em 4.13em, 13.84em 4.145em, 13.82em 4.18em, 13.6em 4.14em, 13.53em 4.17em, 13.52em 4.105em, 13.37em 4.11em, 13.31em 4.1em, 13.24em 4.09em, 13.22em 4.15em, 12.98em 4.15em, 12.98em 4.04em, 12.46em 4.04em, 12.46em 4.14em, 12.4em 4.165em, 12.3em 4.13em, 12.22em 4.06em, 12.16em 4.045em, 12.08em 4.11em, 12em 4.14em, 11.88em 4.07em, 11.78em 4.08em, 11.64em 4.18em, 11.55em 4.22em, 11.43em 4.19em, 11.38em 4.135em, 11.3em 4.14em, 11.24em 4.185em, 11.07em 4.18em, 11.06em 4.05em, 11.03em 4.025em, 11.01em 4.05em, 10.99em 4.18em, 10.95em 4.14em, 10.88em 4.11em, 10.8em 4.15em, 10.66em 4.185em, 10.6em 4.15em, 10.57em 4.07em, 10.48em 4em, 10.36em 3.97em, 10.2em 4.01em, 10.12em 4.07em, 10.08em 4.13em, 9.92em 4.13em, 9.83em 4.1em, 9.77em 4.04em); }
+.ca-hill { transform-origin: 12.55em 4.12em; }
+.ca-hill img { position: absolute; left: 9.74em; top: 2.56em; width: 5.62em; height: 1.66em; }
+.ca-isle { position: absolute; left: 4.34em; top: 5.45em; width: 5.51em; height: 2.72em; transform-origin: 50% 97%; }
+.ca-isle img { width: 100%; height: 100%; }
 .cover-stage {
   position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%);
   width: min(80vw, 72svh, max(34vw, 300px));
@@ -54,9 +64,12 @@ section { position: relative; overflow: hidden; }
 @media (max-aspect-ratio: 1/1) {
   .cover-art {
     top: auto; height: 58vh; height: 58svh;
-    background-image: url("../assets/img/cover-p.webp"); background-position: right bottom;
     -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%);
   }
+  /* cover-p.webp là phần x từ 560 của tranh, bùng binh được dời về ngay dưới núi */
+  .ca-bg { background-image: url("../assets/img/cover-p.webp"); background-position: right bottom; }
+  .ca-in { left: auto; right: 0; top: auto; bottom: 0; transform: none; font-size: max(8.99281vw, 6.16366vh); font-size: max(8.99281vw, 6.16366svh); }
+  .ca-isle { left: 10.7em; top: 5.74em; width: 4.408em; height: 2.176em; }
   .cover-stage { top: 36%; width: min(80vw, 44svh); }
   .cg-name { font-size: clamp(21px, min(5svh, 9vw), 46px); }
 }
@@ -188,12 +201,13 @@ section { position: relative; overflow: hidden; }
 .in-j { width: 0; height: 0; }
 .in-svg { left: 0; top: 0; width: .01em; height: .01em; overflow: visible; }
 .in-world { width: 16.72em; height: 9.41em; }
+/* xoá núi gốc trong tranh lúc lớp núi còn đang dâng lên */
+.in-erase { position: absolute; inset: 0; background: #fff; clip-path: polygon(9.77em 3.865em, 10em 3.81em, 10.2em 3.745em, 10.4em 3.685em, 10.62em 3.605em, 10.8em 3.515em, 11em 3.445em, 11.1em 3.385em, 11.3em 3.335em, 11.4em 3.265em, 11.58em 3.215em, 11.75em 3.135em, 12em 3.025em, 12.15em 2.955em, 12.26em 2.935em, 12.35em 2.885em, 12.5em 2.835em, 12.62em 2.795em, 12.64em 2.715em, 12.69em 2.715em, 12.7em 2.555em, 12.73em 2.555em, 12.74em 2.715em, 12.84em 2.695em, 12.86em 2.595em, 12.9em 2.595em, 12.91em 2.725em, 12.96em 2.685em, 13em 2.685em, 13.01em 2.755em, 13.05em 2.755em, 13.06em 2.795em, 13.14em 2.815em, 13.22em 2.885em, 13.4em 2.935em, 13.52em 2.975em, 13.62em 3.025em, 13.78em 3.05em, 13.84em 3.105em, 14em 3.165em, 14.1em 3.21em, 14.22em 3.255em, 14.4em 3.34em, 14.6em 3.425em, 14.85em 3.495em, 14.98em 3.56em, 15.2em 3.635em, 15.34em 3.685em, 15.3em 4.14em, 15.21em 4.18em, 15.21em 4.13em, 14.97em 4.14em, 14.95em 4.08em, 14.91em 4.07em, 14.88em 4.16em, 14.76em 4.16em, 14.74em 4.08em, 14.68em 4.08em, 14.66em 4.16em, 14.48em 4.165em, 14.47em 4.11em, 14.38em 4.065em, 14.3em 4.08em, 14.25em 4.035em, 14.18em 4.08em, 13.92em 4.075em, 13.92em 4.13em, 13.84em 4.145em, 13.82em 4.18em, 13.6em 4.14em, 13.53em 4.17em, 13.52em 4.105em, 13.37em 4.11em, 13.31em 4.1em, 13.24em 4.09em, 13.22em 4.15em, 12.98em 4.15em, 12.98em 4.04em, 12.46em 4.04em, 12.46em 4.14em, 12.4em 4.165em, 12.3em 4.13em, 12.22em 4.06em, 12.16em 4.045em, 12.08em 4.11em, 12em 4.14em, 11.88em 4.07em, 11.78em 4.08em, 11.64em 4.18em, 11.55em 4.22em, 11.43em 4.19em, 11.38em 4.135em, 11.3em 4.14em, 11.24em 4.185em, 11.07em 4.18em, 11.06em 4.05em, 11.03em 4.025em, 11.01em 4.05em, 10.99em 4.18em, 10.95em 4.14em, 10.88em 4.11em, 10.8em 4.15em, 10.66em 4.185em, 10.6em 4.15em, 10.57em 4.07em, 10.48em 4em, 10.36em 3.97em, 10.2em 4.01em, 10.12em 4.07em, 10.08em 4.13em, 9.92em 4.13em, 9.83em 4.1em, 9.77em 4.04em, 9.76em 4.04em); }
+.in-glow { position: absolute; left: 3.7em; top: 7.1em; width: 6.8em; height: 1.35em; background: radial-gradient(closest-side, rgba(101, 15, 49, .42), rgba(101, 15, 49, .16) 62%, transparent); }
+.in-glow.far { left: 10.2em; top: 7.05em; width: 5.4em; height: 1.1em; }
 .in-sun {
   position: absolute; left: 9.6em; top: .2em; width: 6.4em; height: 5.2em;
-  background: radial-gradient(closest-side, rgba(255, 205, 140, .8), rgba(255, 214, 170, .42) 45%, transparent);
-  /* mép dưới đi theo sườn núi trong tranh nên vầng sáng nằm sau núi */
-  -webkit-clip-path: polygon(0 0, 100% 0, 100% 76%, 90% 70%, 80% 64%, 69% 58%, 58% 52%, 53% 50.2%, 46% 50.2%, 40% 53%, 30% 58.5%, 15.6% 66.5%, 3% 74%, 0 75%);
-  clip-path: polygon(0 0, 100% 0, 100% 76%, 90% 70%, 80% 64%, 69% 58%, 58% 52%, 53% 50.2%, 46% 50.2%, 40% 53%, 30% 58.5%, 15.6% 66.5%, 3% 74%, 0 75%);
+  background: radial-gradient(closest-side, rgba(255, 205, 140, .8), rgba(255, 214, 170, .42) 45%, rgba(255, 220, 185, .12) 76%, transparent 96%);
 }
 /* mép trái và phải đi theo tán cây ở tiền cảnh để xe chạy khuất sau cây */
 .in-lane {
@@ -201,7 +215,7 @@ section { position: relative; overflow: hidden; }
   -webkit-clip-path: polygon(7.7em 8em, 12.9em 8em, 12.95em 8.55em, 12.6em 8.75em, 12.65em 9em, 12.45em 9.41em, 7.7em 9.41em, 7.5em 9.05em, 7.15em 8.85em);
   clip-path: polygon(7.7em 8em, 12.9em 8em, 12.95em 8.55em, 12.6em 8.75em, 12.65em 9em, 12.45em 9.41em, 7.7em 9.41em, 7.5em 9.05em, 7.15em 8.85em);
 }
-.in-lane.far { -webkit-clip-path: polygon(8em 6em, 14.1em 6em, 14.05em 7em, 13.9em 7.5em, 13.6em 7.8em, 13.6em 8.4em, 8em 8.4em); clip-path: polygon(8em 6em, 14.1em 6em, 14.05em 7em, 13.9em 7.5em, 13.6em 7.8em, 13.6em 8.4em, 8em 8.4em); }
+.in-lane.far { -webkit-clip-path: polygon(8em 6em, 14.1em 6em, 14.05em 7em, 13.9em 7.5em, 8em 7.5em); clip-path: polygon(8em 6em, 14.1em 6em, 14.05em 7em, 13.9em 7.5em, 8em 7.5em); }
 .in-veil { left: 50%; top: 0; width: 110%; height: 78%; margin-left: -55%; background: radial-gradient(closest-side, rgba(255, 255, 255, .92), rgba(255, 255, 255, .7) 55%, transparent); }
 .in-side, .in-cloth { position: absolute; inset: 0; }
 .in-side > .in-svg, .in-lace > .in-svg { width: 1px; height: 1px; }

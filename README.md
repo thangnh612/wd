@@ -49,7 +49,7 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 |---|---|
 | > 700px | Theo thiết kế Canva |
 | ≤ 700px | Cụm phong bì xếp dọc, hoa và bàn tiệc nằm dưới timeline, album: một ảnh rộng rồi một cặp ảnh nhỏ, lặp lại |
-| Màn hình dọc | Bìa dùng ảnh cắt riêng (`cover-p.webp`): thấy núi và tháp, phong bì nằm ở phần trời |
+| Màn hình dọc | Bìa dùng ảnh cắt riêng (`cover-p.webp`): thấy núi, tháp và bùng binh (dời về dưới núi, thu còn 80%), phong bì nằm ở phần trời |
 
 ## Cây lá quanh phong bì
 
@@ -60,7 +60,14 @@ Khối `.garden` trong `#cover` (`index.html`), nằm dưới `.cover-stage` và
 - `tree-a`, `tree-b`, `sprig-*` tách từ tranh Tây Ninh của bìa (bản lớn trong PDF Canva) rồi nhuộm màu và ghép lại; `raceme`, `blossom` vẽ riêng. Điện thoại tải bản `-s`, tổng khoảng 200KB.
 - Mở bằng hash thì không tải các ảnh này. Khi có cảnh mở đầu, ảnh chỉ tải sau khi cảnh đã đủ ảnh của nó.
 - Dừng khi thẻ bị ẩn (`.still`) hoặc rời bìa; bật "giảm chuyển động" thì đứng yên.
-- Tranh bìa nhạt đi bằng `opacity` của `.cover-art`; `js/intro.js` đọc lại số này để cảnh kết thúc đúng độ nhạt đó.
+
+## Tranh bìa: ba lớp
+
+`.cover-art` gồm tranh nền `.ca-bg` (`cover.webp`, màn dọc `cover-p.webp`), núi `.ca-hill` (`hill.webp`) và bùng binh `.ca-isle` (`isle.webp`). Hai lớp trên tách từ chính tranh nền rồi nhuộm đậm hơn, đặt trùng khít lên chỗ cũ; ảnh lớp nào lỗi thì tranh nền vẫn đủ hình.
+
+- Độ nhạt của nền là `opacity` của `.ca-bg`; `js/intro.js` đọc lại số này để cảnh kết thúc đúng độ nhạt đó.
+- Trong `.ca-in`, 1em = 100px của `cover.webp` (1672×941). `.ca-sky` cắt theo đường mái nhà để núi luôn nằm sau nhà.
+- Đổi tranh nền thì phải tách lại hai lớp, sửa vị trí `.ca-hill img`, `.ca-isle` và hai đường cắt `.ca-sky`, `.in-erase`.
 
 ## Cảnh mở đầu
 
@@ -71,9 +78,9 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 | Giây | Diễn biến |
 |---|---|
 | trước 0 | Rèm khép, hai chú mèo nắm mép rèm, nhìn nhau và gật đầu (khoảng 0,9 giây sau khi ảnh tải xong) |
-| 0 – 2,3 | Mèo lùi ra hai bên, kéo rèm theo; mây, chim, cáp treo, xe hoa chuyển động |
+| 0 – 2,3 | Mèo lùi ra hai bên, kéo rèm theo; núi nhô lên sau dãy nhà, rồi bùng binh đậm lên và tiến ra trước; mây, chim, cáp treo, xe hoa chuyển động |
 | 2,3 – 3,55 | Mèo quay ra khách, cúi chào, một tay đặt trước ngực; viền ren, hoa lan, hoa ly lớp sau hiện ra |
-| 3,55 – 4,3 | Hai mèo bước ra khỏi mép màn hình phía mình; hoa ly lớp trước nở vào chỗ trống; tranh nhạt bớt |
+| 3,55 – 4,3 | Hai mèo bước ra khỏi mép màn hình phía mình; hoa ly lớp trước nở vào chỗ trống; cả ba lớp tranh dịu xuống |
 | 4,3 – 6,3 | Chữ TC được vẽ dần (mèo đã khuất hẳn) |
 | 6,2 – 8,4 | Tên hai bạn và ngày cưới |
 | 8,35 – 9,7 | Hoa lui đi, cây lá trượt vào từ các góc cùng lúc phong bì hiện ra |
@@ -84,8 +91,8 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 - Đoạn script đầu `index.html` gắn class `intro` lên `<html>`; `js/intro.js` dựng cảnh trong `#cover` rồi gỡ hết khi xong.
 - Sửa nhịp: đổi số giây trong các lệnh `track()` của `js/intro.js`; tổng thời gian là `END`, thời gian kéo rèm là `PULL`, lúc mèo chào, bước đi và khuất hẳn là `BOW`, `EXIT`, `GONE`.
 - Tay mèo khớp mép rèm vì cả hai cùng tính từ `pullAt()`. Muốn đổi cách kéo thì sửa hàm này, đừng sửa riêng rèm hoặc mèo.
-- Đổi tranh bìa thì phải sửa toạ độ dây cáp (`ROPE`), xe hoa (`CAR`) và hai vùng cắt `.in-sun`, `.in-lane` trong CSS: chúng tính theo px của `cover.webp`.
-- Mèo, rèm, mây, chim, cáp treo, xe hoa, bướm, cánh hoa là SVG vẽ riêng cho thiệp. Chữ TC là đường viền dò từ lớp trong suốt của ảnh dấu sáp trong PDF Canva. Nền rèm, hoa ly, hoa lan dùng ảnh có sẵn.
+- Đổi tranh bìa thì phải sửa thêm toạ độ dây cáp (`ROPE`), xe hoa (`CAR`), quầng nắng `.in-sun` và vùng cắt `.in-lane`: chúng tính theo px của `cover.webp`.
+- Mèo, rèm, mây, chim, cáp treo, xe hoa, bướm, cánh hoa là SVG vẽ riêng cho thiệp. Chữ TC vẽ lại theo logo: T và C là hai hình riêng, mỗi hình một mặt nạ, các nét bút chung một nhịp `stroke-dashoffset` (`monogram()`, `PEN`). Nền rèm, hoa ly, hoa lan dùng ảnh có sẵn.
 
 ## Album
 
