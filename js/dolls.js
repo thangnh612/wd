@@ -625,6 +625,7 @@
   }
   function wake() {
     asleep = false;
+    quietSince = Date.now(); // trình đọc màn hình đánh thức qua tap(), không qua stir()
     clear();
     fx.textContent = "";
     later(play(MOVES.wake), done);
