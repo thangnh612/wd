@@ -244,8 +244,20 @@ section { position: relative; overflow: hidden; }
 .js .rv { opacity: 0; transition: opacity 1.1s ease; }
 .js .rv.in { opacity: 1; }
 
+/* ---------- Nền chạy liền xuống cụm phong bì ----------
+   Nền nằm ở khối bọc chung của màn và .cluster nên hoa văn tự nối, không cần biết chiều cao.
+   data-at: tên màn đang mở, js/main.js đổi cùng lúc với màn. */
+#content[data-at="trang-chinh"] { background: #fbf7ea url("../assets/img/nen-hoa-dao.webp") center top / calc(734 * var(--u)) auto; }
+#content[data-at="chuyen-tinh"] { background: linear-gradient(rgba(251, 246, 236, .25), rgba(251, 246, 236, .25)), #fbf6ec url("../assets/img/bg-floral.webp") center top / max(736px, 710 * var(--u)) auto; }
+/* Album: nền chương 2 bắt đầu giữa trang. Các phần của màn thành hàng của lưới, .bouquets trải từ chương 2 (hàng 3) tới hết cụm phong bì (hàng 4) */
+#content[data-at="album"] { display: grid; grid-template-columns: minmax(0, 1fr); background: #fbf4e6; } /* màu của dải "Thang & Chi" */
+.screen[data-screen="album"] { display: contents; }
+.bouquets { grid-area: 3 / 1 / 5 / 2; background: #fbeae6 url("../assets/img/nen-bo-hoa.webp") center top / var(--chintz) auto; }
+.chap-2 { grid-area: 3 / 1; }
+#content[data-at="album"] .cluster { grid-area: 4 / 1; }
+
 /* ---------- Màn 1: Trang chính ---------- */
-.home { padding: calc(30 * var(--u)) 20px calc(70 * var(--u)); background: #fbf7ea url("../assets/img/nen-hoa-dao.webp") center top / calc(734 * var(--u)) auto; }
+.home { padding: calc(30 * var(--u)) 20px calc(70 * var(--u)); }
 .name-frame { position: relative; isolation: isolate; --f: max(290px, calc(400 * var(--u))); width: var(--f); margin: 0 auto; }
 .name-frame img { width: 100%; }
 /* 56.6% là tâm phần hồng của khung; dịch cả khung để tên nằm giữa trang */
@@ -307,11 +319,8 @@ section { position: relative; overflow: hidden; }
 
 /* ---------- Cụm phong bì (dùng chung) ----------
    Toạ độ px của trang 2 trong Canva, gốc (58, 861); --k: tỉ lệ thu nhỏ. */
-.cluster { padding: calc(40 * var(--u)) 0 calc(80 * var(--u)); overflow: hidden; background: #fbf7ea; }
-/* Nền cuối trang đổi theo màn đang mở */
-.screen[data-screen="buoi-tiec"]:not([hidden]) ~ .cluster { background: linear-gradient(#f1efe9, rgba(241, 239, 233, 0) 90px), #f1efe9 url("../assets/img/bg-paper.webp") center / cover; }
-.screen[data-screen="chuyen-tinh"]:not([hidden]) ~ .cluster { background: #fdf3f1; }
-.screen[data-screen="album"]:not([hidden]) ~ .cluster { background: linear-gradient(rgba(255, 246, 247, .5), rgba(255, 246, 247, .5)), #fbeae6 var(--bouquets) center top / var(--chintz) auto; }
+.cluster { padding: calc(40 * var(--u)) 0 calc(80 * var(--u)); overflow: hidden; }
+#content[data-at="buoi-tiec"] .cluster { background: linear-gradient(#f1efe9, rgba(241, 239, 233, 0) 90px), #f1efe9 url("../assets/img/bg-paper.webp") center / cover; }
 .cl-cv { --k: calc(.8 * var(--u)); position: relative; width: calc(1164 * var(--k)); height: calc(970 * var(--k)); margin: 0 auto; }
 .on-home .cl-cv { --k: var(--u); }
 .cl-cv > * { position: absolute; left: calc(var(--x) * var(--k)); top: calc(var(--y) * var(--k)); width: calc(var(--w) * var(--k)); }
@@ -541,7 +550,6 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 /* ---------- Màn 3: Our Love Story ---------- */
 .love {
   padding: calc(44 * var(--u) + 8px) 20px calc(60 * var(--u)); isolation: isolate;
-  background: linear-gradient(rgba(251, 246, 236, .25), rgba(251, 246, 236, .25)), #fbf6ec url("../assets/img/bg-floral.webp") center top / max(736px, 710 * var(--u)) auto;
 }
 .love .letter { margin-top: calc(90 * var(--u)); }
 .love-title { display: flex; flex-direction: column; align-items: center; }
@@ -566,8 +574,7 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 /* ---------- Màn 4: Album ----------
    Hai chương, mỗi chương ba cụm .trio. Ô ảnh giữ tỉ lệ cố định nên trang không nhảy khi ảnh tải xong. */
 /* Hai nền vải in chỉ lặp liền theo chiều dọc, nên luôn rộng ít nhất bằng trang */
-.page { --chintz: max(1000px, 100%); --bouquets: url("../assets/img/nen-bo-hoa.webp"); }
-.screen[data-screen="album"] { background: #fbf4e6; } /* màu của dải "Thang & Chi" */
+.page { --chintz: max(1000px, 100%); }
 .roses { background: #f3e2c8 url("../assets/img/nen-hoa-hong.webp") center top / var(--chintz) auto; }
 .album { padding: calc(44 * var(--u) + 10px) 12px calc(48 * var(--u) + 12px); }
 .album h1 { position: relative; width: fit-content; margin: 0 auto; padding: .02em calc(27 * var(--u) + 21.5px) .15em; font-size: clamp(42px, calc(68 * var(--u)), 80px); text-align: center; color: var(--brown); background: rgba(255, 252, 244, .94); border: 1px solid #d8b98f; border-radius: 4px; }
@@ -580,7 +587,6 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 @media (hover: hover) { .shot:hover img { transform: scale(1.04); } }
 
 .chap { padding: calc(56 * var(--u) + 14px) 12px calc(64 * var(--u) + 12px); }
-.chap-2 { background: #fbeae6 var(--bouquets) center top / var(--chintz) auto; }
 .chap-2 .shot { background: #dcdbdc; }
 /* Viền ren: lấy từ thẻ hồng của cụm phong bì (card-pink) */
 .lace { border: var(--lace) solid transparent; border-image: url("../assets/img/card-pink-s.webp") 46 fill / var(--lace) stretch; }
@@ -723,7 +729,8 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
    ĐIỆN THOẠI
    ========================================================= */
 @media (max-width: 700px) {
-  .home { padding: 24px 12px 36px; background-image: url("../assets/img/nen-hoa-dao-s.webp"); background-size: 470px auto; }
+  #content[data-at="trang-chinh"] { background-image: url("../assets/img/nen-hoa-dao-s.webp"); background-size: 470px auto; }
+  .home { padding: 24px 12px 36px; }
   .letter { margin-top: 34px; padding: 30px 22px; }
 
   .d-sprig { left: calc(var(--f) * -.16); top: calc(var(--f) * .186); width: calc(var(--f) * .4034); transform: rotate(-60deg); background-image: url("../assets/img/sprig-green-s.webp"); }
@@ -791,7 +798,8 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
   .heart { --h: calc((100vw - 20px) / 1226); --s: 1.22; margin-top: 26px; }
   @supports (width: 1cqw) { .heart { --h: calc((100cqw - 20px) / 1226); } }
 
-  .page { --chintz: max(640px, 100%); --bouquets: url("../assets/img/nen-bo-hoa-s.webp"); }
+  .page { --chintz: max(640px, 100%); }
+  .bouquets { background-image: url("../assets/img/nen-bo-hoa-s.webp"); }
   .roses { background-image: url("../assets/img/nen-hoa-hong-s.webp"); }
   /* Album: một ảnh rộng hết khung, rồi một cặp ảnh nhỏ, lặp lại */
   .hero .shot, .t-wide .shot:first-child { aspect-ratio: 4 / 3; }

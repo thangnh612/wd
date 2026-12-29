@@ -152,6 +152,7 @@
 
     Object.keys(screens).forEach(function (k) { screens[k].hidden = k !== name; });
     content.classList.toggle("on-home", name === HOME);
+    content.dataset.at = name; // css/style.css: nền chung của màn và cụm phong bì
     if (canEnter) {
       if (seen[name]) window.showSettled(screens[name]);
       else entering = name;

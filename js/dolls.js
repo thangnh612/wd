@@ -406,7 +406,7 @@
   function covers(r, photos, noText) {
     function over(q) { return q.width > 0 && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }
     var found = false;
-    document.querySelectorAll(".screen:not([hidden]), .cluster").forEach(function (part) {
+    document.querySelectorAll(".screen:not([hidden]) > *, .cluster").forEach(function (part) {
       if (found || !over(part.getBoundingClientRect())) return;
       found = Array.prototype.some.call(part.querySelectorAll("a, button, input, textarea, label"), function (e) {
         return (photos || !e.hasAttribute("data-full")) && over(e.getBoundingClientRect());
