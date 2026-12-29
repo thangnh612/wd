@@ -693,6 +693,9 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 .dl-j, .dl-in { position: absolute; width: 0; height: 0; }
 .dl-doll, .dl-doll .dl-j, .dl-in .dl-s { transition: transform var(--t, .4s) ease-in-out; }
 .dl-s { position: absolute; background: url("../assets/img/dolls.webp") no-repeat; background-size: 6em 5.54em; }
+.dl-mirror { transform-origin: .48em .6em; transform: scaleX(-1); }
+/* Nốt nhạc, chữ z: đặt tâm vào điểm bay */
+.dl-ch { position: absolute; font: 700 .46em/1 Georgia, serif; color: #8d5b67; transform: translate(-50%, -50%); }
 .dl-flash { position: absolute; left: -.75em; top: -.8em; width: 4.8em; height: 4.6em; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, #fffdf2 25%, rgba(255, 240, 180, .75) 55%, rgba(255, 236, 170, 0)); }
 .dl-hit { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
 .dl-hit:focus-visible { outline: none; }

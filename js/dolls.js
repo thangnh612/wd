@@ -1,6 +1,7 @@
 /* Búp bê cô dâu, chú rể ở góc trái dưới. Bật/tắt bằng showDolls trong js/config.js.
-   Chỉ nghe sự kiện do main.js phát trên document, lỗi ở đây không ảnh hưởng phần còn lại:
-   wd:opening (bấm phong bì) · wd:screen {name, greet, entering} · wd:entered {name} · wd:rsvp {attend} · wd:lightbox {open} */
+   Nghe sự kiện do main.js phát trên document, lỗi ở đây không ảnh hưởng phần còn lại:
+   wd:opening (bấm phong bì) · wd:screen {name, greet, entering} · wd:entered {name} · wd:rsvp {attend} · wd:lightbox {open}
+   Ngoài ra đọc trạng thái phát của #bgMusic, và nghe thao tác của khách khi búp bê đứng nghỉ. */
 (function () {
   "use strict";
 
@@ -81,7 +82,7 @@
     box = el("dl-box", root);
     hit = el("dl-hit", box, "button");
     hit.type = "button";
-    hit.setAttribute("aria-label", "Nhận nụ hôn gió từ cô dâu chú rể");
+    hit.setAttribute("aria-label", "Chạm để cô dâu chú rể diễn");
     var shape = "polygon(" + OUTLINE.map(function (p) {
       return (p[0] / BOX_W * 100).toFixed(1) + "% " + (p[1] / BOX_H * 100).toFixed(1) + "%";
     }).join(",") + ")";
@@ -152,24 +153,65 @@
   /* ---------------- Tư thế ----------------
      d: [x, y, xoay, co dọc, lật ngang (-1)] cả người · h: [xoay, y] đầu · f: [x, y] mắt miệng lệch theo hướng nhìn
      l, r: [vai, khuỷu, bàn tay] tay bên trái/phải màn hình; bàn tay 0: khép, 1: xoè, 2: chỉ (chỉ có ở r của chú rể);
-     r của cô dâu cầm hoa, số thứ ba là góc bó hoa · e: mắt · m: miệng */
+     r của cô dâu cầm hoa, số thứ ba là góc bó hoa · e: mắt · m: miệng · no: 1 khi bó hoa đã rời tay, đang bay */
   var REST = {
     b: { d: [0, 0, 0, 1], h: [0, 0], f: [0, 0], l: [17, -6, 0], r: [-22, 110, -88], e: "Eyes", m: "Smile" },
     g: { d: [0, 0, 0, 1], h: [0, 0], f: [0, 0], l: [9, -2, 0], r: [-9, 2, 0], e: "Eyes", m: "Smile" },
   };
 
-  function set(o, p) {
+  function body(d, sx) {
+    return "translate(" + em(d[0]) + "," + em(d[1]) + ") rotate(" + d[2] + "deg) scale(" + sx + "," + d[3] + ")";
+  }
+  // Đổi chiều lật ngang mà bề ngang không về 0: thu còn THIN, đổi chiều tức thì, rồi mở ra.
+  // Tư thế đích đã nằm trong style, nên huỷ animation lúc nào cũng về đúng chỗ
+  var THIN = .3;
+  function turn(o, from, d, ms) {
+    var old = o.at, sx = d[4] || 1;
+    o.d.style.transition = "none";
+    o.d.style.transform = body(d, sx);
+    o.turning = o.d.animate([
+      { transform: from, easing: "ease-in" },
+      { transform: body(old, -sx * THIN), offset: .5 },
+      { transform: body(d, sx * THIN), offset: .5, easing: "ease-out" },
+      { transform: body(d, sx) },
+    ], { duration: ms });
+  }
+  function place(o, d, ms, smooth) {
+    smooth = smooth || o.turning; // đang xoay dở mà bị cắt ngang thì cũng xoay về
+    var from = smooth ? getComputedStyle(o.d).transform : "", sx = d[4] || 1;
+    var mirrored = from.indexOf("matrix(-") === 0; // chiều đang thấy, kể cả khi đang xoay dở
+    if (o.turning) {
+      o.turning.cancel();
+      o.turning = null;
+      o.d.style.transform = from;
+      void o.d.offsetWidth; // chốt vị trí đang xoay dở rồi mới chuyển tiếp từ đó
+    }
+    if (smooth && o.d.animate && mirrored !== sx < 0) turn(o, from, d, ms);
+    else {
+      o.d.style.transition = "";
+      o.d.style.transform = body(d, sx);
+    }
+    o.at = d;
+  }
+
+  // smooth: lật ngang thì xoay qua THIN thay vì dẹp về 0
+  function set(o, p, ms, smooth) {
     var rest = REST[o.k];
     function v(key) { return p && p[key] || rest[key]; }
-    var d = v("d"), h = v("h"), f = v("f");
-    o.d.style.transform = "translate(" + em(d[0]) + "," + em(d[1]) + ") rotate(" + d[2] + "deg) scale(" + (d[4] || 1) + "," + d[3] + ")";
+    var h = v("h"), f = v("f");
+    o.d.style.setProperty("--t", ms + "ms");
+    place(o, v("d"), ms, smooth);
     Object.keys(o.face).forEach(function (n) { o.face[n].style.transform = "translate(" + em(f[0]) + "," + em(f[1]) + ")"; });
     o.heads.forEach(function (e) { e.style.transform = "translateY(" + em(h[1]) + ") rotate(" + h[0] + "deg)"; });
     [v("l"), v("r")].forEach(function (a, i) {
       var arm = o.arms[i];
       arm.up.style.transform = "rotate(" + a[0] + "deg)";
       arm.fore.style.transform = "rotate(" + a[1] + "deg)";
-      if (arm.flowers) { arm.flowers.style.transform = "rotate(" + a[2] + "deg)"; return; }
+      if (arm.flowers) {
+        arm.flowers.style.transform = "rotate(" + a[2] + "deg)";
+        hold(o, arm.flowers, !(p && p.no));
+        return;
+      }
       arm.open.style.opacity = a[2] === 1 ? 1 : 0;
       if (arm.point) arm.point.style.opacity = a[2] === 2 ? 1 : 0;
       arm.mitt.style.opacity = a[2] ? 0 : 1;
@@ -179,10 +221,24 @@
   function face(o, eyes, mouth) {
     Object.keys(o.face).forEach(function (f) { o.face[f].style.opacity = f === eyes || f === mouth ? 1 : 0; });
   }
-  function pose(b, g, ms) {
-    box.style.setProperty("--t", (ms || 400) + "ms");
-    set(B, b);
-    set(G, g);
+  function pose(b, g, ms, smooth) {
+    set(B, b, ms || 400, smooth);
+    set(G, g, ms || 400, smooth);
+  }
+
+  // Bó hoa ở trên tay, hoặc đang bay. Rời tay và về tay đều ở đây để không lúc nào thấy hai bó hay mất bó
+  function hold(o, flowers, inHand) {
+    if (inHand === !o.tossed) return;
+    flowers.style.opacity = inHand ? 1 : 0;
+    if (inHand) { o.tossed.remove(); o.tossed = null; return; }
+    // Cô dâu đang lật ngang nên bó hoa bay cũng soi gương, khớp với bó trên tay
+    var w = o.tossed = joint(TOSS.x, TOSS.y, fx), frames = [];
+    sprite("flowers", w).classList.add("dl-mirror");
+    for (var i = 0; i <= 10; i++) {
+      var t = i / 10;
+      frames.push({ transform: "translate(" + em(TOSS.side * Math.sin(Math.PI * t)) + "," + em(-TOSS.up * 4 * t * (1 - t)) + ") rotate(" + -360 * t + "deg)" });
+    }
+    if (w.animate) w.animate(frames, { duration: TOSS.ms, fill: "forwards" }); // đứng ở cuối đường bay tới khi tay bắt lại
   }
 
   /* ---------------- Hạt bay: trái tim, cánh hoa ---------------- */
@@ -190,7 +246,8 @@
     if (!fx.animate || fx.childElementCount >= 40) return;
     // Búp bê nhỏ thì hạt phải to và bay xa hơn tương đối mới thấy
     var k = phone.matches ? 2.1 : 1.35, far = phone.matches ? 2.1 : 1.4;
-    var w = joint(x, y, fx), s = sprite(name, w);
+    var w = joint(x, y, fx), s = ART[name] ? sprite(name, w) : el("dl-ch", w);
+    if (!ART[name]) s.textContent = name; // nốt nhạc, chữ z
     w.style.opacity = 0;
     s.style.pointerEvents = "none";
     var a = w.animate(frames.map(function (f) {
@@ -229,17 +286,139 @@
     return isNaN(d) ? "" : d.toISOString().slice(5, 10).split("-").reverse().join(".");
   }
 
+  /* ---------------- Động tác theo bảng nhịp ----------------
+     b: cô dâu, g: chú rể, mỗi dòng [bắt đầu (ms), kéo dài (ms), tư thế]; null: về tư thế nghỉ.
+     fx: hạt bay [hình hoặc chữ, x, y, bắt đầu, kéo dài, các mốc [dx, dy, xoay, cỡ, độ rõ]]. */
+  // Đường bay của bó hoa: rời và về đúng bàn tay (x, y trên khung vẽ) ở tư thế tung trong MOVES.toss
+  var TOSS = { x: 68, y: 123.1, up: 190, side: 14, ms: 1300 };
+
+  function rise(name, x, y, at, dx, size) {
+    return [name, x, y, at, 1900, [[0, 0, 0, .3 * size, 0, "ease-out"], [dx * .3, -45, 10, size, 1], [dx, -170, -10, .9 * size, 0]]];
+  }
+  function petal(name, at, dx) {
+    return [name, 70, -20, at, 1700, [[0, 0, 0, .5, 0, "ease-out"], [dx / 2, -24, 60, 1.1, 1, "ease-in"], [dx, 230, 200, 1, 0]]];
+  }
+  function note(name, x, y, at) {
+    return [name, x, y, at, 1900, [[0, 0, -10, .5, 0, "ease-out"], [-8, -50, 10, 1, 1], [12, -140, -8, .9, 0]]];
+  }
+  function snore(name, x, y, at, ms) {
+    return [name, x, y, at, ms, [[0, 0, -8, .5, 0, "ease-out"], [18, -45, 6, .9, 1], [40, -110, -6, 1.25, 0]]];
+  }
+
+  var MOVES = {
+    dance: (function () {
+      function hers(way) { return { d: [-4, -4, 0, 1.01, way], h: [-4, 0], l: [150, 8, 1], m: "Laugh", e: "Shut" }; }
+      function his(tilt, eyes) { return { d: [8, 0, 1.5, 1], h: [tilt, 0], f: [-5, 0], l: [146, 12, 1], m: "Laugh", e: eyes }; }
+      return {
+        b: [[500, 420, { d: [-4, 0, 0, 1, -1], h: [-5, 0], l: [146, 10, 1], m: "Laugh" }],
+          [1150, 230, hers(1)], [1390, 230, hers(-1)], [1630, 230, hers(1)], [1870, 230, hers(-1)],
+          [2250, 350, { d: [-4, 0, 0, 1, -1], h: [-5, 0], l: [146, 10, 1], m: "Laugh", e: "Shut" }], [3700, 500, null]],
+        g: [[500, 420, his(-6)], [1150, 460, his(-3, "Shut")], [1630, 460, his(-6)], [2250, 350, his(-6, "Shut")], [3700, 500, null]],
+        fx: [rise("heartA", 120, 50, 2300, -50, 1.2), rise("heartB", 230, 40, 2450, 10, 1), rise("heartA", 300, 50, 2600, 60, 1.2)],
+      };
+    })(),
+    toss: (function () {
+      function hers(squash, h, f, more) {
+        return Object.assign({ d: [6, 0, 0, squash, -1], h: [h, 0], f: f, l: [17, -6, 0], r: [-150, -10, 160], m: "Laugh" }, more);
+      }
+      function cheer(out) { return { h: [out ? 4 : -4, 0], r: out ? [-142, -30, 1] : [-128, -60, 1], m: "Laugh", e: "Shut" }; }
+      var near = [4, -3], high = [6, -8], air = 1160;
+      return {
+        b: [[400, 400, { d: [6, 0, 0, .97, -1], h: [3, 4], r: [-40, 30, 20] }], [950, 200, hers(1, -3, near)],
+          [air, 60, hers(1, -3, near, { no: 1 })], [1300, 300, hers(1, -6, high, { no: 1 })], [air + TOSS.ms, 40, hers(1, -6, high)],
+          [2520, 130, hers(.96, -3, near, { e: "Shut" })], [2700, 250, hers(1, -3, near, { e: "Shut" })], [4000, 500, null]],
+        g: [[1200, 300, { h: [-7, 0], f: [-7, -8], m: "Laugh" }], [2560, 240, cheer(0)], [2850, 200, cheer(1)], [3100, 200, cheer(0)], [3350, 200, cheer(1)], [4000, 500, null]],
+        fx: [petal("petalA", 1750, -60), petal("petalB", 1840, 50), petal("petalA", 1930, 10)],
+      };
+    })(),
+    cheek: {
+      b: [[500, 400, { h: [-2, 0], f: [6, 0] }], [1500, 160, { d: [-2, 0, -1.5, 1], h: [-7, 0], e: "Shut" }],
+        [2350, 350, { d: [-2, 0, -1, 1], h: [-9, 3], l: [150, 96, 0], e: "Shut", m: "Laugh" }], [3700, 500, null]],
+      g: [[500, 400, { h: [-3, 0], f: [-8, 0] }], [1050, 420, { d: [-20, 0, -5, 1], h: [-9, 0], f: [-13, 0], e: "Shut", m: "Kiss" }],
+        [2250, 380, { h: [4, 0], f: [-6, 0], m: "Laugh" }], [3700, 500, null]],
+      fx: [rise("heartA", 196, 60, 1520, -20, 1.1), rise("heartB", 200, 50, 1750, 30, 1.3), rise("heartA", 205, 60, 1980, -50, 1)],
+    },
+    music: (function () {
+      var right = { d: [4, -3, 3.2, 1], h: [-4, 0], m: "Laugh", e: "Shut" }, left = { d: [-4, 0, -3.2, 1], h: [4, 0], m: "Laugh" };
+      var rightG = { d: [4, -3, 3, 1], h: [-5, 0], l: [20, -4, 0], r: [-8, 4, 0], m: "Laugh" };
+      var leftG = { d: [-4, 0, -3, 1], h: [5, 0], l: [8, -4, 0], r: [-20, 4, 0], m: "Laugh", e: "Shut" };
+      function sway(a, b) {
+        return [0, 1, 2, 3, 4, 5, 6].map(function (i) { return [300 + i * 600, 560, i % 2 ? b : a]; }).concat([[4500, 600, null]]);
+      }
+      return {
+        b: sway(right, left), g: sway(rightG, leftG),
+        fx: [note("♪", 60, 20, 600), note("♫", 330, 10, 1500), note("♪", 200, -10, 2400), note("♫", 40, 20, 3200)],
+      };
+    })(),
+    look: {
+      b: [[500, 450, { h: [5, 0], f: [10, 0] }], [1500, 120, { h: [5, 0], f: [10, 0], e: "Shut" }], [1680, 120, { h: [5, 0], f: [10, 0] }],
+        [2000, 400, { h: [8, 3], f: [8, 2], e: "Shut", m: "Laugh" }], [3500, 500, null]],
+      g: [[900, 450, { h: [-5, 0], f: [-10, 0] }], [2000, 400, { h: [-8, 0], f: [-9, 0], m: "Laugh" }], [3500, 500, null]],
+      fx: [rise("heartA", 210, 50, 2150, 0, 1.2)],
+    },
+    // Ngủ: chạy tới DOZE_LOOP[1] rồi lặp lại đoạn DOZE_LOOP (một nhịp thở) cho tới khi khách thao tác
+    doze: {
+      b: [[400, 900, { h: [5, 8], e: "Shut" }], [1500, 900, { d: [4, 0, 2, 1], h: [11, 12], e: "Shut" }],
+        [2600, 800, { d: [4, 0, 2, .99], h: [12, 16], e: "Shut" }], [3500, 800, { d: [4, 0, 2, 1], h: [11, 12], e: "Shut" }]],
+      g: [[700, 900, { h: [-4, 8], e: "Shut" }], [1700, 900, { d: [-10, 0, -2, 1], h: [-10, 12], e: "Shut" }],
+        [2800, 800, { d: [-10, 0, -2, .99], h: [-11, 16], e: "Shut" }], [3700, 800, { d: [-10, 0, -2, 1], h: [-10, 12], e: "Shut" }]],
+      fx: [snore("z", 215, -6, 1900, 1700), snore("z", 225, -10, 2700, 1700), snore("Z", 218, -8, 3400, 1450)],
+    },
+    // Giật mình tỉnh dậy: mốc 4900 trong số đo là 0 ở đây
+    wake: {
+      b: [[0, 160, { d: [0, -22, 0, 1.02], h: [-3, -4], l: [52, 16, 1] }], [180, 180, { d: [0, 0, 0, .97], l: [36, 10, 1] }],
+        [600, 250, { h: [4, 0], f: [6, 0], m: "Laugh" }], [1600, 450, null]],
+      g: [[0, 160, { d: [0, -22, 0, 1.02], h: [3, -4], l: [28, 8, 1], r: [-48, -14, 1] }], [180, 180, { d: [0, 0, 0, .97], l: [20, 6, 1], r: [-34, -10, 1] }],
+        [600, 250, { h: [-4, 0], f: [-6, 0], m: "Laugh", r: [-160, -78, 0] }], [1600, 450, null]],
+      fx: [],
+    },
+  };
+  var DOZE_LOOP = [2600, 4400];
+
+  // Diễn các dòng bắt đầu trong khoảng [from, to). Trả về lúc mọi thứ, kể cả hạt bay, đã xong
+  function play(move, from, to) {
+    var end = 0;
+    from = from || 0;
+    function row(o) {
+      return function (r) {
+        if (r[0] < from || r[0] >= to) return;
+        later(r[0] - from, function () { set(o, r[2], r[1], true); });
+        end = Math.max(end, r[0] - from + r[1]);
+      };
+    }
+    move.b.forEach(row(B));
+    move.g.forEach(row(G));
+    move.fx.forEach(function (f) {
+      if (f[3] < from || f[3] >= to) return;
+      fly(f[0], f[1], f[2], f[5], f[4], f[3] - from);
+      end = Math.max(end, f[3] - from + f[4]);
+    });
+    return end;
+  }
+  function moving(name) {
+    return function (still) { return still ? 0 : play(MOVES[name]); };
+  }
+
   /* ---------------- Các động tác ---------------- */
   var cur = null, timers = [], bubbleTimer;
 
-  function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
-  function stop() {
+  function later(ms, fn) {
+    var id = setTimeout(function () { timers.splice(timers.indexOf(id), 1); fn(); }, ms);
+    timers.push(id);
+  }
+  function clear() {
     timers.forEach(clearTimeout);
     timers = [];
+  }
+  function stop() {
+    var was = cur;
+    clear();
     cur = null;
+    asleep = false;
+    if (was) rested(was);
     if (!root) return;
+    pose(null, null, 350, !!MOVES[was]);
     fx.textContent = ""; // gỡ phần tử thì animation dừng theo
-    pose(null, null, 350);
   }
   function hush() {
     clearTimeout(bubbleTimer);
@@ -336,6 +515,17 @@
       later(2300, function () { pose(null, null, 500); });
       return 2900;
     },
+    dance: moving("dance"),
+    toss: moving("toss"),
+    cheek: moving("cheek"),
+    music: moving("music"),
+    look: moving("look"),
+    doze: function () {
+      asleep = true;
+      play(MOVES.doze, 0, DOZE_LOOP[1]);
+      later(DOZE_LOOP[1], breathe);
+      return 0; // không tự xong: chờ wake()
+    },
   };
   function wave(out) {
     return function () {
@@ -359,12 +549,93 @@
     cur = name;
     baseY = window.scrollY;
     update();
-    later(ACTS[name](reduce.matches), function () { stop(); update(); });
+    later(ACTS[name](reduce.matches), done);
   }
+  function done() { stop(); update(); }
+
+  // Khách chạm: lần lượt từng động tác
+  var TAPS = ["kiss", "dance", "toss", "cheek"], nextTap = 0;
   function tap() {
-    if (cur === "kiss" || cur === "party" || cur === "bow") return; // chạm liên tục: diễn cho xong đã
-    act("kiss");
+    if (asleep) { wake(); return; } // trình đọc màn hình bấm thẳng, không có pointerdown hay keydown
+    // Chạm liên tục: diễn cho xong đã. Lần chạm vừa đánh thức búp bê cũng dừng ở đây, không tính vào vòng
+    if (TAPS.indexOf(cur) >= 0 || cur === "party" || cur === "bow" || cur === "doze") return;
+    if (reduce.matches) { act("kiss"); return; } // chỉ có bóng thoại
+    var name = TAPS[nextTap];
+    act(name);
+    if (cur === name) nextTap = (nextTap + 1) % TAPS.length;
   }
+
+  /* ---------------- Động tác nghỉ ----------------
+     Chỉ chạy khi búp bê đang đứng cả người và không diễn gì; bị cắt ngang bởi mọi động tác khác.
+     Mỗi số là [ít nhất, nhiều nhất] mili giây tính từ lúc diễn xong lượt trước. */
+  var IDLE = { look: [20000, 30000], music: [15000, 20000], doze: [0, 0] };
+  var DOZE_AFTER = 60000; // khách để yên bao lâu thì búp bê ngủ
+  var IDLE_GAP = 4000;    // nghỉ tối thiểu trước mỗi động tác nghỉ
+  var due = { look: 0, music: 0 }, quietSince = 0, freeAt = 0, idleTimer, watching = false, asleep = false;
+  var music = document.getElementById("bgMusic");
+  var STIRS = ["scroll", "keydown", "pointerdown", "pointermove"];
+
+  function musicOn() { return !!music && !music.paused && !music.ended && music.readyState > 2; }
+  function rested(name) {
+    freeAt = Date.now() + IDLE_GAP;
+    if (name in due) due[name] = Date.now() + rnd(IDLE[name][0], IDLE[name][1]);
+  }
+  // Khách còn đang thao tác. Chỉ nghe khi búp bê đứng nghỉ, xem plan()
+  function stir(e) {
+    // Trình duyệt có thể tự phát pointermove khi hình chuyển động dưới con trỏ đứng yên
+    if (e.type === "pointermove" && e.movementX === 0 && e.movementY === 0) return;
+    quietSince = Date.now();
+    if (asleep) wake();
+  }
+  function watch(on) {
+    if (on === watching) return;
+    watching = on;
+    STIRS.forEach(function (type) {
+      if (on) window.addEventListener(type, stir, { passive: true });
+      else window.removeEventListener(type, stir, { passive: true });
+    });
+    if (!on) return;
+    quietSince = Date.now();
+    rested("look");
+  }
+  // Hẹn động tác nghỉ kế tiếp, hoặc thôi hẹn khi không còn đứng nghỉ
+  function plan() {
+    clearTimeout(idleTimer);
+    var on = !!root && !document.hidden && !reduce.matches && root.dataset.level === "up" && (!cur || cur in IDLE);
+    watch(on);
+    if (!on || cur) return;
+    var at = Math.min(due.look, quietSince + DOZE_AFTER, musicOn() ? due.music : Infinity);
+    idleTimer = setTimeout(idle, Math.max(at, freeAt) - Date.now());
+  }
+  function idle() {
+    update(); // trang có thể đã đổi dưới chân búp bê mà không cuộn
+    if (!watching || cur) return;
+    var now = Date.now();
+    var name = quietSince + DOZE_AFTER <= now ? "doze" : musicOn() && due.music <= now ? "music" : due.look <= now ? "look" : "";
+    if (!name || freeAt > now) return;
+    stop();
+    cur = name;
+    clearTimeout(idleTimer);
+    var ms = ACTS[name](false);
+    if (ms) later(ms, done);
+  }
+  function breathe() {
+    play(MOVES.doze, DOZE_LOOP[0], DOZE_LOOP[1]);
+    later(DOZE_LOOP[1] - DOZE_LOOP[0], breathe);
+  }
+  function wake() {
+    asleep = false;
+    clear();
+    fx.textContent = "";
+    later(play(MOVES.wake), done);
+  }
+  if (music) {
+    music.addEventListener("playing", plan);
+    ["pause", "ended", "emptied", "error"].forEach(function (type) {
+      music.addEventListener(type, function () { if (cur === "music") done(); else plan(); });
+    });
+  }
+  if (reduce.addEventListener) reduce.addEventListener("change", function () { if (cur in IDLE) stop(); update(); });
 
   /* ---------------- Chớp mắt lúc nghỉ ---------------- */
   var blinkTimer;
@@ -426,7 +697,7 @@
     if (blocked()) return "gone";
     if (cur === "party" || cur === "bow") return "up";
     if (typing() || keyboardOpen()) return "gone";
-    if (cur || keyFocus()) return "up";
+    if (cur && !(cur in IDLE) || keyFocus()) return "up"; // động tác nghỉ không giữ búp bê đứng lại
     if (!(phone.matches && scrolled) && !covers(area(1, closeBtn.offsetWidth), true)) return "up";
     return covers(area(PEEK, 0), false) ? "away" : "peek";
   }
@@ -438,11 +709,12 @@
   function update() {
     if (!root) return;
     var l = level();
-    if (l === "gone" && cur) stop();
+    if (cur && (l === "gone" || l !== "up" && cur in IDLE)) stop();
     if (l === "gone" && !dismissed) hush();
     root.dataset.level = l;
-    // Tự trồi lên diễn ngay trên nút hay liên kết thì để chạm xuyên qua. Hôn gió là do khách vừa chạm nên không cần
-    root.classList.toggle("pass", !!cur && cur !== "kiss" && covers(area(1, closeBtn.offsetWidth), true, true));
+    // Tự trồi lên diễn ngay trên nút hay liên kết thì để chạm xuyên qua. Động tác do khách vừa chạm, hay lúc đứng nghỉ thì không cần
+    root.classList.toggle("pass", !!cur && TAPS.indexOf(cur) < 0 && !(cur in IDLE) && covers(area(1, closeBtn.offsetWidth), true, true));
+    plan();
   }
 
   var settleTimer;
@@ -476,6 +748,7 @@
     if (document.hidden) {
       clearTimeout(blinkTimer);
       if (cur) { stop(); hush(); }
+      plan();
       return;
     }
     update();

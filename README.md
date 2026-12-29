@@ -197,8 +197,14 @@ Tắt hẳn: `showDolls: false` trong `js/config.js`.
 | Vào Our Love Story | Nghiêng đầu vào nhau, trái tim bay |
 | Vào Album | Tạo dáng, đèn flash nháy một lần, "Cười lên nào!" |
 | Gửi form xong | Tham dự: nhảy và tung hoa. Không tham dự: cúi chào cảm ơn. Gửi lỗi: không làm gì |
-| Khách chạm vào | Hôn gió |
+| Khách chạm vào | Mỗi lần một động tác, lần lượt: hôn gió, xoay một vòng (`dance`), tung bó hoa (`toss`), thơm má (`cheek`), rồi quay lại từ đầu. Đang diễn thì bỏ qua lần chạm tiếp |
+| Đứng nghỉ, nhạc đang phát | Lắc lư, nốt nhạc bay (`music`). Diễn một lượt rồi nghỉ 15 – 20 giây; nhạc dừng thì dừng |
+| Đứng nghỉ | Nhìn nhau cười (`look`), cách nhau 20 – 30 giây |
+| Khách để yên 60 giây | Gục đầu vào nhau ngủ (`doze`) tới khi khách chạm, cuộn, gõ phím hoặc rê chuột, rồi giật mình tỉnh dậy. Chạm lúc đang ngủ chỉ đánh thức |
 
+- Ba động tác nghỉ (`music`, `look`, `doze`) chỉ chạy khi búp bê đang đứng cả người, không tự trồi lên từ tư thế ló đầu. Mọi động tác khác đều cắt ngang được. Trên điện thoại búp bê thường chỉ ló đầu, nên ít thấy ba động tác này.
+- Bật "giảm chuyển động": không có động tác nghỉ; chạm vào chỉ hiện bóng thoại.
+- Chỉnh nhịp trong `js/dolls.js`: tư thế và mốc thời gian ở bảng `MOVES`, đường bay của bó hoa ở `TOSS` (đổi tư thế tung thì phải đo lại `x`, `y`), thứ tự khi chạm ở `TAPS`, khoảng nghỉ ở `IDLE`, `IDLE_GAP`, `DOZE_AFTER`.
 - Điện thoại: cuộn trang thì chỉ ló đầu; chỗ dừng có chữ hay liên kết bên dưới thì lặn hẳn. Đang nhập form hoặc xem ảnh lớn thì ẩn.
 - Nút × ẩn búp bê, trình duyệt nhớ lựa chọn này (`dolls-hidden` trong localStorage). Nút "Hiện lại búp bê" khi đó nằm cuối trang.
 - `assets/img/dolls.webp` gộp mọi lớp ảnh (đầu, thân, tay, hoa, trái tim). Vị trí từng lớp nằm trong bảng `ART`; đổi ảnh thì phải sửa bảng này. Ảnh chỉ tải sau khi khách mở thiệp.
