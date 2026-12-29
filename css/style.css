@@ -579,16 +579,9 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 .chap-2 { background: #fbeae6 var(--bouquets) center top / var(--chintz) auto; }
 .chap-2 .shot { background: #dcdbdc; }
 /* Viền ren: lấy từ thẻ hồng của cụm phong bì (card-pink) */
-.chap-t, .lace { border: var(--lace) solid transparent; border-image: url("../assets/img/card-pink-s.webp") 46 fill / var(--lace) stretch; }
-.chap-t {
-  --lace: clamp(16px, calc(22 * var(--u)), 26px);
-  position: relative; width: fit-content; max-width: 100%; margin: 0 auto calc(36 * var(--u) + 12px);
-  padding: calc(10 * var(--u) + 4px) calc(44 * var(--u) + 14px) calc(14 * var(--u) + 6px);
-  font-size: clamp(25px, calc(42 * var(--u)), 50px); line-height: 1.25; text-align: center; text-wrap: balance; color: var(--brown);
-}
+.lace { border: var(--lace) solid transparent; border-image: url("../assets/img/card-pink-s.webp") 46 fill / var(--lace) stretch; }
 .lily { width: clamp(44px, calc(84 * var(--u)), 100px); pointer-events: none; }
-.chap-t .lily, .lace .lily { position: absolute; z-index: 1; }
-.chap-t .lily { left: calc(-30 * var(--u) - 10px); top: calc(-34 * var(--u) - 12px); }
+.lace .lily { position: absolute; z-index: 1; }
 
 .trio { --gap: clamp(8px, calc(14 * var(--u)), 17px); display: grid; gap: var(--gap); width: min(100%, max(920 * var(--u), 700px)); margin: 0 auto; }
 .trio + .trio, .end { margin-top: clamp(8px, calc(14 * var(--u)), 17px); }
@@ -765,8 +758,6 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
   .roses { background-image: url("../assets/img/nen-hoa-hong-s.webp"); }
   /* Album: một ảnh rộng hết khung, rồi một cặp ảnh nhỏ, lặp lại */
   .hero .shot, .t-wide .shot:first-child { aspect-ratio: 4 / 3; }
-  .chap-t { padding-left: 10px; padding-right: 10px; font-size: clamp(20px, 6vw, 26px); }
-  .chap-t .lily { left: -26px; top: -28px; }
   .trio { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trio > :first-child, .t-big.right .lace { grid-area: 1 / 1 / 2 / 3; }
   .t-big .lace { aspect-ratio: 3 / 4; }

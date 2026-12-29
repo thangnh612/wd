@@ -116,14 +116,14 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 | Phần | Ảnh (`album-NN`) | Bố cục trên máy tính |
 |---|---|---|
 | Mở đầu | 01 | Ảnh ngang |
-| Chương 1 "Áo dài và nắng cũ" | 02–10 | 02 lớn bên trái cạnh 03, 04 · hàng 05–07 · 08 ngang cạnh 09, 10 |
+| Chương 1 (áo dài) | 02–10 | 02 lớn bên trái cạnh 03, 04 · hàng 05–07 · 08 ngang cạnh 09, 10 |
 | Dải nghỉ | | Thang & Chi · 14.03.2027 |
-| Chương 2 "Váy và hoa" | 11–19 | 11 lớn bên phải cạnh 12, 13 · hàng 14–16 · 17 lớn bên phải cạnh 18, 19 |
+| Chương 2 (váy cưới) | 11–19 | 11 lớn bên phải cạnh 12, 13 · hàng 14–16 · 17 lớn bên phải cạnh 18, 19 |
 | Ảnh kết | 20 | Ảnh ngang |
 
 - Mỗi cụm `.trio` trong `index.html` có đúng 3 ảnh; ảnh đầu là ảnh rộng trên điện thoại. Xem ảnh lớn đi theo thứ tự nhìn thấy trên trang, qua cả hai chương.
 - Bề rộng các cỡ: ô thường `-s` 400, không hậu tố 720, `-m` 1120, `-x` 1600. Ảnh ngang 08, 20: 640, 1120, `-x` 1600; ảnh 01: 800, 1400, `-x` 2400. `-l` là ảnh đủ khung, cạnh dài 1600.
-- Tên chương sửa ở `.chap-t`. Chữ ă, đ, ĩ, ũ, ơ, ư viết thẳng ở đây làm trang tải thêm khoảng 170KB font; chữ "cũ" đang viết là `cu&#771;` để tránh việc này.
+- Hai chương không có tiêu đề trên trang, chỉ phân biệt bằng nền hoa và dải nghỉ. Tên cho trình đọc màn hình nằm ở `aria-label` của `.chap-1`, `.chap-2`.
 
 ## Form lời chúc
 
