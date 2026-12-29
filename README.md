@@ -102,9 +102,9 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 | Trang chính | `nen-hoa-dao` | trơn `#fbf7ea` | Hai cành `sprig-green` sau khung tên |
 | Buổi tiệc | `nen-tulip`, chữ nằm trên tấm thiệp; từ lịch tiệc trở xuống là nền giấy `bg-paper` | nền giấy `bg-paper` | `bouquet` cạnh bàn tiệc (chỉ máy tính) |
 | Our Love Story | `bg-floral` | trơn `#fdf3f1` | `raceme` ở hai góc trên, `blossom` quanh trái tim, `lily` ở góc khung thư, `orchid` hai bên khung (chỉ máy tính) |
-| Album | `nen-hoa-hong` cho phần đầu và chương 1, `nen-bo-hoa` cho chương 2 | `nen-bo-hoa` phủ lớp trắng hồng | |
+| Album | `nen-hoa-hong` cho phần đầu và chương 1, `nen-bo-hoa` cho chương 2 | `nen-bo-hoa` phủ lớp trắng hồng | Ở mép ảnh lớn: `bouquet` (02), `orchid` (11), `lily` (17, 20), `sprig-green` sau khung (20) |
 
-- Hoa trang trí là các thẻ `<i class="d-*">`, ảnh và vị trí nằm ở nhóm `.d-*` trong `css/style.css`. Tất cả đứng yên, không nhận chạm, nằm sau nội dung; riêng `.d-lily` nằm trên góc khung thư.
+- Hoa trang trí là các thẻ `<i class="d-*">`, ảnh và vị trí nằm ở nhóm `.d-*` trong `css/style.css`. Tất cả đứng yên, không nhận chạm, nằm sau nội dung; riêng `.d-lily` nằm trên góc khung thư và `.d-a02`, `.d-a11`, `.d-a17`, `.d-a20` nằm trên mép ảnh Album.
 - Ảnh đều là nền CSS nên chỉ tải khi mở màn chứa nó. Đổi sang thẻ `<img>` thì phải có `loading="lazy"`, nếu không ảnh sẽ tải ngay từ cảnh mở đầu.
 - `nen-hoa-dao` và `bg-floral` lặp liền cả hai chiều. `nen-hoa-hong` và `nen-bo-hoa` chỉ lặp liền theo chiều dọc, nên `--chintz` phải luôn rộng ít nhất bằng trang, kể cả trên 1640px.
 - Phần đầu Album và chương 1 nằm chung trong `.roses` để nền chạy liền. Đừng đặt nền riêng cho từng phần.
@@ -124,6 +124,9 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 
 - Mỗi cụm `.trio` trong `index.html` có đúng 3 ảnh; ảnh đầu là ảnh rộng trên điện thoại. Xem ảnh lớn đi theo thứ tự nhìn thấy trên trang, qua cả hai chương.
 - Bề rộng các cỡ: ô thường `-s` 400, không hậu tố 720, `-m` 1120, `-x` 1600. Ảnh ngang 08, 20: 640, 1120, `-x` 1600; ảnh 01: 800, 1400, `-x` 2400. `-l` là ảnh đủ khung, cạnh dài 1600.
+- Kiểu sổ ảnh: ảnh thường có viền trắng (`border` của `.shot`), ảnh trong `.lace` giữ khung ren. Hai hàng `.t-row` là ảnh dán nghiêng: góc là `--r`, độ thấp là `--dy`, băng giấy là `::before`.
+- Băng giấy nằm ngoài mép nên `.shot` trong `.t-row` không cắt phần thừa; ảnh phải nằm trong `<span class="cut">` để lúc rê chuột vẫn phóng to bên trong viền trắng. Thêm ảnh vào hàng này thì giữ thẻ đó.
+- Ảnh cầu thang (05) canh theo đáy để không cắt đuôi váy.
 - Hai chương không có tiêu đề trên trang, chỉ phân biệt bằng nền hoa và dải nghỉ. Tên cho trình đọc màn hình nằm ở `aria-label` của `.chap-1`, `.chap-2`.
 
 ## Form lời chúc
