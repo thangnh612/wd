@@ -240,8 +240,7 @@ section { position: relative; overflow: hidden; }
 .in-skip:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
 
 /* ---------- Hiện dần ---------- */
-.screen, .cluster { animation: fadeIn 1s ease both; }
-@keyframes fadeIn { from { opacity: 0; } }
+/* Lúc mở màn lần đầu, js/entrance.js lo phần trong khung nhìn; .rv lo phần khách cuộn tới sau */
 .js .rv { opacity: 0; transition: opacity 1.1s ease; }
 .js .rv.in { opacity: 1; }
 
@@ -277,6 +276,8 @@ section { position: relative; overflow: hidden; }
 /* Hai cành sau khung tên: tính theo cỡ khung (--f) để luôn ôm sát khung */
 .d-sprig { z-index: -1; left: calc(var(--f) * -.4065); top: calc(var(--f) * .106); width: calc(var(--f) * .598); aspect-ratio: 420 / 453; transform: rotate(-62deg); background-image: url("../assets/img/sprig-green.webp"); }
 .d-sprig.r { left: auto; right: calc(var(--f) * -.505); transform: rotate(62deg) scaleX(-1); }
+/* Khung vô hình trùng khung tên, để cành lá vươn ra từ tâm khung (js/entrance.js) */
+.d-fan { z-index: -1; inset: 0; }
 .d-back { z-index: -1; inset: 0; }
 .d-hang { left: 0; top: 0; width: 100%; height: 0; }
 .d-hang.r { transform: scaleX(-1); }

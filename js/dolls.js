@@ -1,6 +1,6 @@
 /* Búp bê cô dâu, chú rể ở góc trái dưới. Bật/tắt bằng showDolls trong js/config.js.
    Chỉ nghe sự kiện do main.js phát trên document, lỗi ở đây không ảnh hưởng phần còn lại:
-   wd:opening (bấm phong bì) · wd:screen {name, greet} · wd:rsvp {attend} · wd:lightbox {open} */
+   wd:opening (bấm phong bì) · wd:screen {name, greet, entering} · wd:entered {name} · wd:rsvp {attend} · wd:lightbox {open} */
 (function () {
   "use strict";
 
@@ -385,8 +385,9 @@
   /* ---------------- Đứng, ló đầu, hay trốn hẳn ----------------
      up: cả người · peek: chỉ ló đầu · away: lặn xuống vì bên dưới có chữ hoặc liên kết · gone: ẩn hẳn */
   var screenName = "", lightbox = false, dismissed = false, scrolled = false, baseY = null, pending = null;
+  var held = ""; // màn đang chạy hiệu ứng mở đầu: ẩn, chờ xong mới ló ra
 
-  function blocked() { return !screenName || lightbox || dismissed; }
+  function blocked() { return !screenName || held || lightbox || dismissed; }
   function typing() {
     var a = document.activeElement;
     if (!a || !a.closest || !a.closest(".form") || a.tagName === "BUTTON") return false;
@@ -529,11 +530,13 @@
 
   /* ---------------- Sự kiện từ main.js ---------------- */
   var ON_ENTER = { "buoi-tiec": "invite", "chuyen-tinh": "love", album: "photo" };
+  var HOLD = { "buoi-tiec": true, album: true };
   document.addEventListener("wd:opening", load);
   document.addEventListener("wd:screen", function (e) {
     screenName = e.detail.name;
     pending = null;
     scrolled = false;
+    held = e.detail.entering && HOLD[screenName] ? screenName : "";
     baseY = null; // bỏ qua lần cuộn do chính trang tạo ra khi đổi màn
     setTimeout(function () { baseY = window.scrollY; }, 350);
     stop();
@@ -541,9 +544,16 @@
     update();
     if (!screenName) return;
     if (e.detail.greet) act("greet");
-    else if (ON_ENTER[screenName]) act(ON_ENTER[screenName]);
+    else if (ON_ENTER[screenName] && !held) act(ON_ENTER[screenName]);
     if (document.readyState === "complete") load();
     else window.addEventListener("load", load, { once: true }); // mở thẳng một màn: nhường nội dung tải trước
+  });
+  document.addEventListener("wd:entered", function () {
+    if (!held) return;
+    held = "";
+    // Khách trên điện thoại đã cuộn xuống đọc thì chỉ ló đầu, không diễn
+    if (phone.matches && scrolled) update();
+    else act(ON_ENTER[screenName]);
   });
   document.addEventListener("wd:lightbox", function (e) { lightbox = e.detail.open; update(); });
   document.addEventListener("wd:rsvp", function (e) {

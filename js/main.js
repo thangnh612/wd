@@ -116,6 +116,16 @@
   var opening = false;
   var greet = false; // true: vừa mở phong bì, búp bê sẽ chào
   var openTimers = [];
+  var seen = {}; // màn đã mở trong lượt xem này: không chạy lại hiệu ứng mở đầu
+  var entering = ""; // màn vừa mở lần đầu, chờ startEntrance()
+  var canEnter = cfg.showEntrance !== false && !reduceMotion && !!window.playEntrance && !!document.body.animate;
+
+  // Gọi sau khi đặt vị trí cuộn, trong cùng lượt với render() nên màn chưa kịp hiện trước hiệu ứng
+  function startEntrance() {
+    var name = entering;
+    entering = "";
+    if (name) window.playEntrance(screens[name], name, function () { fire("entered", { name: name }); });
+  }
 
   function wanted() {
     var h = location.hash.slice(1);
@@ -129,6 +139,8 @@
     if (name === current) return;
     openTimers.forEach(clearTimeout);
     opening = false;
+    entering = "";
+    if (window.stopEntrance) window.stopEntrance();
     var first = current === undefined;
     current = name;
     document.documentElement.classList.remove("deep");
@@ -140,6 +152,11 @@
 
     Object.keys(screens).forEach(function (k) { screens[k].hidden = k !== name; });
     content.classList.toggle("on-home", name === HOME);
+    if (canEnter) {
+      if (seen[name]) window.showSettled(screens[name]);
+      else entering = name;
+      seen[name] = true;
+    }
     links.forEach(function (a) {
       if (a.getAttribute("href") === "#" + name) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
@@ -148,7 +165,7 @@
     opened = true;
     showMusicBtn(first ? 0 : 1200);
     if (!first) screens[name].querySelector("h1").focus({ preventScroll: true });
-    fire("screen", { name: name, greet: greet });
+    fire("screen", { name: name, greet: greet, entering: !!entering });
     greet = false;
   }
 
@@ -172,7 +189,7 @@
     if (e.target.closest && e.target.closest('a[href^="#"]')) saveScroll();
   }, true);
   // popstate chạy cho cả bấm liên kết #..., Back và Forward
-  window.addEventListener("popstate", function () { render(); restoreScroll(); });
+  window.addEventListener("popstate", function () { render(); restoreScroll(); startEntrance(); });
 
   openBtn.addEventListener("click", function () {
     if (opening) return;
@@ -187,6 +204,7 @@
         greet = true;
         render();
         window.scrollTo(0, 0);
+        startEntrance();
       }, reduceMotion ? 0 : 1250),
     ];
   });
@@ -269,6 +287,7 @@
 
   render();
   restoreScroll();
+  startEntrance();
 
   /* ---------------- Đếm ngược ---------------- */
   var target = new Date(cfg.weddingDate || "2027-03-14T11:00:00+07:00").getTime();

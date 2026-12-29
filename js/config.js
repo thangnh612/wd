@@ -18,6 +18,9 @@ window.WEDDING_CONFIG = {
   // Cảnh mở đầu: hai chú mèo kéo cổng hoa trước khi hiện bìa phong bì. Đổi thành false để vào thẳng bìa.
   showIntro: true,
 
+  // Hiệu ứng mở đầu của 4 màn bên trong (js/entrance.js). Đổi thành false để các màn hiện ngay.
+  showEntrance: true,
+
   // Hai búp bê cô dâu, chú rể ở góc trái dưới. Đổi thành false để tắt hẳn.
   showDolls: true,
 

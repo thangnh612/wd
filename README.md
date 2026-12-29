@@ -31,9 +31,10 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 |---|---|
 | `index.html` | Toàn bộ nội dung |
 | `css/style.css` | Bố cục, font, hiệu ứng |
-| `js/config.js` | **Ngày cưới**, **URL nhận form**, nhạc, bật/tắt cảnh mở đầu, tên khách và lời chúc: chỉnh ở đây |
+| `js/config.js` | **Ngày cưới**, **URL nhận form**, nhạc, bật/tắt cảnh mở đầu, hiệu ứng mở đầu các màn, tên khách và lời chúc: chỉnh ở đây |
 | `js/main.js` | Mở thiệp, chuyển màn, nhạc, đếm ngược, xem ảnh lớn, gửi form |
 | `js/intro.js` | Cảnh mở đầu "cổng hoa": hai chú mèo, rèm, tranh, chữ TC, tên |
+| `js/entrance.js` | Hiệu ứng mở đầu của 4 màn bên trong |
 | `js/dolls.js` | Hai búp bê ở góc trái dưới: tư thế, động tác, lúc nào ló đầu hoặc ẩn |
 | `js/guest.js` | Đọc tên khách từ `?to=` trong link |
 | `tests/` | Test cho `js/guest.js` và `apps-script/Code.gs` (`node --test tests/`) |
@@ -111,6 +112,30 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 - Tấm thiệp Save the date là `.save::before` và `.save::after`, tự cao theo chữ nên tên khách dài vẫn nằm gọn.
 - Buổi tiệc: hoa tulip nối sang giấy bằng viền ren vòng cung (lớp nền đầu tiên của `.save`). `.info`, `.rsvp-sec` và `.cluster` mỗi phần trải `bg-paper` riêng, chỗ giáp có dải chuyển 90px về `#f1efe9`; đổi màu giấy thì sửa cả các dải này. Chân gạch hoa mờ dần bằng `--fade` trong nền của `.tiles`, đừng dùng `mask` vì sẽ cắt mất hai chú mèo.
 - Điện thoại (≤ 700px) tải bản `-s` của các nền `nen-*`.
+
+## Hiệu ứng mở đầu của bốn màn
+
+Tắt hẳn: `showEntrance: false` trong `js/config.js`.
+
+| Màn | Phần tử | Chuyển động | Bắt đầu, kéo dài |
+|---|---|---|---|
+| Trang chính | Khung tên | Hiện dần | 0s, 0,45s |
+| | Hai cành lá | Vươn từ sau khung tên ra ngoài, lắc nhẹ | 0,15s, 1,3s |
+| | Lá thư | Trượt lên từ dưới, hiện dần | 0,2s, 0,85s |
+| Buổi tiệc | Tấm thiệp | Mở ngang từ giữa ra hai bên | 0,1s, 0,8s |
+| | Chữ trên thiệp | Hiện dần | 0,45s, 0,45s |
+| Our Love Story | Tiêu đề và ảnh | Hiện dần | 0s, 0,45s |
+| | Rèm hoa | Thả từ mép trên, đung đưa rồi đứng yên; mỗi nhánh trễ 0,09s từ mép ngoài vào giữa | 0,1s, 2,6s |
+| Album | Nhãn "Album" | Hiện dần, hơi phóng to | 0s, 0,55s |
+| | Ảnh đầu tiên | Nhạt màu rồi rõ dần | 0,15s, 1,5s |
+| | Ảnh còn lại trong khung nhìn | Hiện dần | 0s, 0,45s |
+
+- Chỉnh nhịp: bảng `PLAN` trong `js/entrance.js` (bắt đầu, kéo dài, đường cong); khung hình nằm ngay phía trên bảng đó.
+- Mỗi màn chạy một lần trong một lượt xem; tải lại trang thì tính là lượt mới. Quay lại màn đã xem, hoặc bật "giảm chuyển động" thì hiện ngay.
+- Trạng thái ẩn chỉ nằm trong animation, không nằm trong CSS, nên animation xong hoặc bị huỷ là phần tử về đúng hình tĩnh. Đừng thêm `opacity: 0` vào CSS cho các phần này.
+- Khung tên, cành lá, rèm hoa và ảnh đầu Album chờ ảnh tải xong, tối đa 1,2 giây (`IMG_WAIT`). Quá 5,5 giây (`LIMIT`), khách chuyển màn hoặc chuyển tab thì về thẳng trạng thái cuối.
+- Cành lá nằm trong `.d-fan` để vươn ra từ tâm khung tên mà không đụng vào `transform` đang giữ vị trí.
+- Búp bê ở Buổi tiệc và Album chờ sự kiện `wd:entered` rồi mới ló ra.
 
 ## Album
 
@@ -203,7 +228,7 @@ Cách hoạt động:
 ## Hiệu ứng
 
 - Chữ lồng TC trên dấu sáp "đập" nhẹ; bấm phong bì thì phong bì nhấc lên và bìa mờ dần.
-- Chữ và khối hiện dần khi cuộn tới; đổi màn thì mờ → rõ.
+- Chữ và khối hiện dần khi cuộn tới. Màn mở lần đầu có hiệu ứng riêng, xem mục "Hiệu ứng mở đầu của bốn màn".
 - Số đếm ngược "rơi" nhẹ khi đổi giá trị.
 - Rê chuột hoặc Tab tới một thẻ trong cụm phong bì: thẻ phóng to, nhấc lên (thẻ "Thông tin buổi tiệc" rút lên khỏi phong bì), hoa đung đưa, phần còn lại nhạt đi. Độ nhấc, nghiêng, phóng là `--lift`, `--tilt`, `--grow` ở `.c-env`, `.c-pink`, `.c-green` trong `css/style.css`. Màn cảm ứng: thẻ lún xuống khi chạm.
 
