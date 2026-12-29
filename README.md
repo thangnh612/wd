@@ -100,7 +100,7 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 | Màn | Nền phần đầu | Nền cuối trang (cụm phong bì) | Hoa trang trí |
 |---|---|---|---|
 | Trang chính | `nen-hoa-dao` | trơn `#fbf7ea` | Hai cành `sprig-green` sau khung tên |
-| Buổi tiệc | `nen-tulip`, chữ nằm trên tấm thiệp | trơn `#f1f6e8` | `bouquet` cạnh bàn tiệc (chỉ máy tính) |
+| Buổi tiệc | `nen-tulip`, chữ nằm trên tấm thiệp; từ lịch tiệc trở xuống là nền giấy `bg-paper` | nền giấy `bg-paper` | `bouquet` cạnh bàn tiệc (chỉ máy tính) |
 | Our Love Story | `bg-floral` | trơn `#fdf3f1` | `raceme` ở hai góc trên, `blossom` quanh trái tim, `lily` ở góc khung thư, `orchid` hai bên khung (chỉ máy tính) |
 | Album | `nen-hoa-hong` cho phần đầu và chương 1, `nen-bo-hoa` cho chương 2 | `nen-bo-hoa` phủ lớp trắng hồng | |
 
@@ -109,6 +109,7 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 - `nen-hoa-dao` và `bg-floral` lặp liền cả hai chiều. `nen-hoa-hong` và `nen-bo-hoa` chỉ lặp liền theo chiều dọc, nên `--chintz` phải luôn rộng ít nhất bằng trang, kể cả trên 1640px.
 - Phần đầu Album và chương 1 nằm chung trong `.roses` để nền chạy liền. Đừng đặt nền riêng cho từng phần.
 - Tấm thiệp Save the date là `.save::before` và `.save::after`, tự cao theo chữ nên tên khách dài vẫn nằm gọn.
+- Buổi tiệc: hoa tulip nối sang giấy bằng viền ren vòng cung (lớp nền đầu tiên của `.save`). `.info`, `.rsvp-sec` và `.cluster` mỗi phần trải `bg-paper` riêng, chỗ giáp có dải chuyển 90px về `#f1efe9`; đổi màu giấy thì sửa cả các dải này. Chân gạch hoa mờ dần bằng `--fade` trong nền của `.tiles`, đừng dùng `mask` vì sẽ cắt mất hai chú mèo.
 - Điện thoại (≤ 700px) tải bản `-s` của các nền `nen-*`.
 
 ## Album
