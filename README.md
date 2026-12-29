@@ -55,7 +55,7 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 
 Khối `.garden` trong `#cover` (`index.html`), nằm dưới `.cover-stage` và không nhận chạm. Chuyển động viết bằng CSS nên vẫn chạy khi tắt cảnh mở đầu, bấm "Bỏ qua" hoặc Back về bìa.
 
-- `.g` giữ vị trí và cỡ, ảnh bên trong đung đưa (`--a` góc, `--d` thời gian, `--dl` lệch nhịp). Cỡ tính theo `--q`. Cánh hoa rơi: `.fall`.
+- `.g` giữ vị trí và cỡ, ảnh bên trong đung đưa (`--a` góc, `--d` thời gian, `--dl` lệch nhịp). Cỡ tính theo `--q`. Cánh hoa rơi: `.fall`. Thêm hoặc bớt cành thì sửa dãy độ trễ trượt vào trong `js/intro.js` (`slides`).
 - Có tên khách thì `#cover` có class `has-guest`, tên dài hơn 14 ký tự thêm `has-long`: cây lá lùi ra để không chạm chữ. Đổi vị trí cây thì xem lại với tên dài ở điện thoại.
 - `tree-a`, `tree-b`, `sprig-*` tách từ tranh Tây Ninh của bìa (bản lớn trong PDF Canva) rồi nhuộm màu và ghép lại; `raceme`, `blossom` vẽ riêng. Điện thoại tải bản `-s`, tổng khoảng 200KB.
 - Mở bằng hash thì không tải các ảnh này. Khi có cảnh mở đầu, ảnh chỉ tải sau khi cảnh đã đủ ảnh của nó.

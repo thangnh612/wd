@@ -671,7 +671,7 @@
   html.classList.remove("intro-garden");
   function slid(s, k) { return move(s.x * k, s.y * k, s.base); }
   slides.forEach(function (s) {
-    var t = 8.35 + s.i % 4 * .06;
+    var t = 8.35 + ([0, 1, 2, 1, 2, 3, 0][s.i] || 0) * .06; // độ trễ theo thứ tự cành trong .garden
     track(s.node, "transform", [[t, slid(s, 1), OUT], [t + 1.15, slid(s, 0)]]);
   });
   track(garden, "show", [[8.35, 0], [8.45, 1]]);

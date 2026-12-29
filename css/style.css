@@ -85,13 +85,9 @@ section { position: relative; overflow: hidden; }
 .g-tree-a img { transform-origin: 100% 30%; --a: .7deg; --d: 7.5s; }
 .g-tree-b { width: calc(34.4 * var(--q)); left: calc(-2 * var(--q)); bottom: calc(-2 * var(--q)); }
 .g-tree-b img { transform-origin: 10% 100%; --a: .7deg; --d: 9s; --dl: -4s; }
-.g-orchid { width: calc(8.5 * var(--q)); left: calc(7 * var(--q)); top: calc(-3 * var(--q)); }
-.g-orchid img { transform-origin: 60% 0; --a: 1.8deg; --d: 5.5s; --dl: -2s; }
-.g-race1 { width: calc(8 * var(--q)); left: calc(-.5 * var(--q)); top: calc(1 * var(--q)); }
-.g-race1 img { transform-origin: 50% 0; --a: 2.2deg; --d: 6.2s; --dl: -3s; }
 .g-race2 { width: calc(8 * var(--q)); right: calc(1.5 * var(--q)); top: calc(24 * var(--q)); }
 .g-race2 img { transform-origin: 50% 0; --a: 2deg; --d: 5.8s; --dl: -1s; }
-.g-green1 { width: calc(17 * var(--q)); left: calc(-3 * var(--q)); top: calc(-7 * var(--q)); transform: rotate(150deg); }
+.g-green1 { width: calc(17 * var(--q)); left: calc(-5 * var(--q)); top: calc(-7 * var(--q)); transform: rotate(225deg); } /* góc xoay này để gốc và các cụm lá bị cắt nằm ngoài mép */
 .g-green1 img { transform-origin: 45% 100%; --a: 1.4deg; --d: 6.8s; --dl: -5s; }
 .g-green2 { width: calc(18 * var(--q)); right: calc(-3 * var(--q)); bottom: calc(-4 * var(--q)); transform: rotate(-18deg); }
 .g-green2 img { transform-origin: 45% 100%; --a: 1.3deg; --d: 7.2s; --dl: -2s; }
@@ -127,10 +123,8 @@ section { position: relative; overflow: hidden; }
   .g-tree-b { width: calc(60 * var(--q)); left: calc(-14 * var(--q)); bottom: calc(-6 * var(--q)); }
   .has-guest .g-tree-a { right: calc(-20 * var(--q)); top: calc(-15 * var(--q)); }
   .has-long .g-tree-a { right: calc(-29 * var(--q)); top: calc(-13 * var(--q)); }
-  .g-orchid { width: calc(17 * var(--q)); left: calc(1 * var(--q)); top: calc(-5 * var(--q)); }
-  .g-race1 { width: calc(15 * var(--q)); left: calc(-5 * var(--q)); top: calc(10 * var(--q)); }
   .g-race2 { width: calc(15 * var(--q)); right: calc(-4 * var(--q)); top: calc(43 * var(--q)); }
-  .g-green1 { width: calc(34 * var(--q)); left: calc(-12 * var(--q)); top: calc(-16 * var(--q)); }
+  .g-green1 { width: calc(34 * var(--q)); left: calc(-10 * var(--q)); top: calc(-14 * var(--q)); }
   .g-green2 { width: calc(36 * var(--q)); right: calc(-9 * var(--q)); bottom: calc(-8 * var(--q)); }
   .g-red1 { width: calc(26 * var(--q)); right: calc(14 * var(--q)); bottom: calc(-9 * var(--q)); }
   .g-red2 { width: calc(25 * var(--q)); left: calc(-13 * var(--q)); top: calc(90 * var(--q)); }
@@ -148,8 +142,6 @@ section { position: relative; overflow: hidden; }
 .has-guest .b6, .has-long .b1 { display: none; }
 @media (max-aspect-ratio: 1/1) { .has-guest .b6 { display: block; } }
 @media (max-aspect-ratio: 1/1) and (max-width: 500px) {
-  .has-long .g-orchid { left: calc(-5 * var(--q)); top: calc(-14 * var(--q)); }
-  .has-long .g-race1 { left: calc(-8 * var(--q)); }
   .has-long .g-green1 { left: calc(-14 * var(--q)); top: calc(-19 * var(--q)); }
   .has-long .b1 { display: none; }
 }
@@ -158,7 +150,6 @@ section { position: relative; overflow: hidden; }
   .has-long .g-tree-a { right: calc(-30 * var(--q)); top: calc(-6 * var(--q)); transform: rotate(42deg); } /* xoay cho tán chạy dọc mép phải */
   .has-guest .g-race2 { top: calc(30 * var(--q)); }
   .has-long .g-race2 { top: calc(46 * var(--q)); z-index: 1; }
-  .has-long .g-orchid { left: calc(-9 * var(--q)); top: calc(-26 * var(--q)); }
   .has-guest .b1 { display: none; }
 }
 
