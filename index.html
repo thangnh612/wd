@@ -63,6 +63,7 @@
     <div class="screen" data-screen="trang-chinh" data-title="Thiệp cưới" hidden>
       <section class="home">
         <h1 class="name-frame rv" tabindex="-1">
+          <i class="d-sprig" aria-hidden="true"></i><i class="d-sprig r" aria-hidden="true"></i>
           <img src="assets/img/name-frame-s.webp" srcset="assets/img/name-frame-s.webp 420w, assets/img/name-frame.webp 567w" sizes="(max-width: 700px) 300px, 30vw" alt="" width="283" height="301" loading="lazy">
           <span class="nf-text"><span>Hong Thang</span><span class="amp">&amp;</span><span>Phuong Chi</span><time datetime="2027-03-14">14.03.2027</time></span>
         </h1>
@@ -96,6 +97,7 @@
 
       <section class="info">
         <div class="info-cv">
+          <i class="d-bouquet" aria-hidden="true"></i>
           <img class="vine-r" src="assets/img/vine-r-s.webp" srcset="assets/img/vine-r-s.webp 300w, assets/img/vine-r.webp 527w" sizes="(max-width: 700px) 24vw, 20vw" alt="" width="264" height="831" loading="lazy">
           <div class="plate">
             <h2 class="disp up rv">Thông tin<br>buổi tiệc</h2>
@@ -160,9 +162,16 @@
     <!-- MÀN 3: #chuyen-tinh -->
     <div class="screen" data-screen="chuyen-tinh" data-title="Our Love Story" hidden>
       <section class="love">
+        <!-- Hoa trang trí: vị trí và ảnh nằm trong css/style.css, nhóm .d-* -->
+        <div class="d-back" aria-hidden="true">
+          <div class="d-hang"><i></i><i></i><i></i><i></i></div>
+          <div class="d-hang r"><i></i><i></i><i></i><i></i></div>
+          <i class="d-orchid"></i><i class="d-orchid r"></i>
+        </div>
         <h1 class="love-title rv" tabindex="-1"><span class="our">Our</span> <span class="ls">Love Story</span></h1>
         <!-- --x, --y: tâm ảnh theo toạ độ Canva (px); --r: góc nghiêng -->
         <div class="heart rv">
+          <div class="d-bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <button class="pola" type="button" style="--x:1058.0;--y:329.0;--r:12.1deg" data-full="assets/img/love-01-l.webp"><img src="assets/img/love-01-s.webp" srcset="assets/img/love-01-s.webp 190w, assets/img/love-01.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Hai đứa dưới gốc cây cổ thụ" width="190" height="183" loading="lazy"></button>
         <button class="pola" type="button" style="--x:876.5;--y:390.2;--r:0.0deg" data-full="assets/img/love-02-l.webp"><img src="assets/img/love-02-s.webp" srcset="assets/img/love-02-s.webp 190w, assets/img/love-02.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Hôn nhau bên bánh sinh nhật" width="190" height="183" loading="lazy"></button>
         <button class="pola" type="button" style="--x:1176.3;--y:514.2;--r:-11.2deg" data-full="assets/img/love-03-l.webp"><img src="assets/img/love-03-s.webp" srcset="assets/img/love-03-s.webp 190w, assets/img/love-03.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Chở nhau trên xe máy" width="190" height="183" loading="lazy"></button>
@@ -186,6 +195,7 @@
         <button class="pola" type="button" style="--x:716.5;--y:734.5;--r:2.2deg" data-full="assets/img/love-21-l.webp"><img src="assets/img/love-21-s.webp" srcset="assets/img/love-21-s.webp 190w, assets/img/love-21.webp 360w" sizes="(max-width: 700px) 17vw, 12vw" alt="Bàn tay đeo nhẫn cầu hôn" width="190" height="183" loading="lazy"></button>
         </div>
         <div class="letter rv">
+          <i class="d-lily" aria-hidden="true"></i><i class="d-lily r" aria-hidden="true"></i>
           <p>Chúng mình từng là hai người bạn trong những năm tháng thanh xuân, cùng đi qua một quãng đời mà khi ấy, chẳng ai nghĩ rằng một ngày nào đó, hai đứa sẽ nắm tay nhau bước chung một con đường. Tháng 8 năm 2018, một chương mới bắt đầu. Từ những ngày tháng bình dị bên nhau đến những chặng đường xa cách, từ những niềm vui nhỏ bé đến những lần chẳng dễ dàng để thấu hiểu và sẻ chia, chúng mình đã cùng nhau đi qua những năm tháng đẹp nhất, cũng không ít lần thử thách lòng kiên nhẫn và sự bao dung. Thời gian đã đưa chúng mình qua nhiều phiên bản của chính mình. Có những điều đổi thay, có những ước mơ lớn dần, nhưng thật may, sau tất cả, chúng mình vẫn ở đây, vẫn nắm tay nhau và cùng hướng về một mái nhà chung. Có lẽ, điều đẹp đẽ nhất không phải là đã gặp nhau từ khi nào, mà là sau ngần ấy năm tháng, chúng mình vẫn muốn chọn nhau cho những năm tháng còn lại.</p>
         </div>
       </section>
@@ -193,6 +203,8 @@
 
     <!-- MÀN 4: #album. Mỗi .trio có 3 ảnh: ảnh đầu rộng hết khung trên điện thoại, hai ảnh sau thành một cặp -->
     <div class="screen" data-screen="album" data-title="Album" hidden>
+      <!-- Phần đầu và chương 1 dùng chung một nền hoa hồng chạy liền -->
+      <div class="roses">
       <section class="album">
         <h1 class="disp rv" tabindex="-1">Album</h1>
         <div class="hero"><button class="shot rv" type="button" data-full="assets/img/album-01-l.webp"><img src="assets/img/album-01-s.webp" srcset="assets/img/album-01-s.webp 800w, assets/img/album-01.webp 1400w, assets/img/album-01-x.webp 2400w" sizes="(max-width: 700px) 106vw, clamp(676px, 73vw, 1200px)" alt="Cô dâu chú rể nắm tay đi trước khung cửa cao" width="800" height="533" loading="lazy"></button></div>
@@ -217,6 +229,7 @@
           <button class="shot rv" type="button" data-full="assets/img/album-10-l.webp"><img src="assets/img/album-10-s.webp" srcset="assets/img/album-10-s.webp 400w, assets/img/album-10.webp 720w" sizes="(max-width: 700px) 47vw, clamp(169px, 17vw, 276px)" alt="Cô dâu giơ bó hoa, nắm tay chú rể trước khung cửa" width="400" height="533" loading="lazy"></button>
         </div>
       </section>
+      </div>
 
       <p class="day rv"><img class="lily" src="assets/img/lily-s.webp" srcset="assets/img/lily-s.webp 160w, assets/img/lily.webp 274w" sizes="(max-width: 700px) 14vw, 7vw" alt="" width="137" height="121" loading="lazy"><b>Thang &amp; Chi</b><i aria-hidden="true">·</i><time datetime="2027-03-14">14.03.2027</time><img class="lily flip" src="assets/img/lily-s.webp" srcset="assets/img/lily-s.webp 160w, assets/img/lily.webp 274w" sizes="(max-width: 700px) 14vw, 7vw" alt="" width="137" height="121" loading="lazy"></p>
 

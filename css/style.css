@@ -246,8 +246,8 @@ section { position: relative; overflow: hidden; }
 .js .rv.in { opacity: 1; }
 
 /* ---------- Màn 1: Trang chính ---------- */
-.home { padding: calc(30 * var(--u)) 20px calc(70 * var(--u)); }
-.name-frame { position: relative; --f: max(290px, calc(400 * var(--u))); width: var(--f); margin: 0 auto; }
+.home { padding: calc(30 * var(--u)) 20px calc(70 * var(--u)); background: #fbf7ea url("../assets/img/nen-hoa-dao.webp") center top / calc(734 * var(--u)) auto; }
+.name-frame { position: relative; isolation: isolate; --f: max(290px, calc(400 * var(--u))); width: var(--f); margin: 0 auto; }
 .name-frame img { width: 100%; }
 /* 56.6% là tâm phần hồng của khung; dịch cả khung để tên nằm giữa trang */
 .name-frame { left: calc(var(--f) * -.066); }
@@ -259,16 +259,58 @@ section { position: relative; overflow: hidden; }
 .nf-text .amp { font-size: .85em; }
 .nf-text time { margin: .5em 0 0 3.4em; font: 500 max(12px, .5em)/1.4 "Montserrat", sans-serif; letter-spacing: .06em; }
 
+/* Khung thư: bề rộng chữ + đệm 44px và viền 1px mỗi bên */
 .letter {
-  width: min(100%, max(610 * var(--u), 560px)); margin: calc(90 * var(--u)) auto 0;
+  --lw: calc(max(610 * var(--u), 560px) + 90px);
+  position: relative; width: min(100%, var(--lw)); margin: calc(52 * var(--u)) auto 0; padding: 38px 44px;
+  background: rgba(255, 253, 248, .95); border: 1px solid #dba9b3; border-radius: 4px;
   font: 400 max(16px, calc(17 * var(--u)))/1.85 "Noto Serif", Georgia, serif;
   color: #4c443c; text-align: center; text-wrap: pretty;
 }
+.letter::before { content: ""; position: absolute; inset: 7px; border: 1px solid #e9cbd0; pointer-events: none; }
 .letter p + p { margin-top: .9em; }
+
+/* ---------- Hoa trang trí của các màn (.d-*) ----------
+   Đứng yên, không nhận chạm, nằm sau nội dung; riêng .d-lily nằm trên góc khung thư.
+   Đều là ảnh nền CSS nên chỉ tải khi màn chứa nó được mở. */
+:where([class^="d-"], [class^="d-"] i) { position: absolute; display: block; pointer-events: none; background: center / 100% 100% no-repeat; }
+/* Hai cành sau khung tên: tính theo cỡ khung (--f) để luôn ôm sát khung */
+.d-sprig { z-index: -1; left: calc(var(--f) * -.4065); top: calc(var(--f) * .106); width: calc(var(--f) * .598); aspect-ratio: 420 / 453; transform: rotate(-62deg); background-image: url("../assets/img/sprig-green.webp"); }
+.d-sprig.r { left: auto; right: calc(var(--f) * -.505); transform: rotate(62deg) scaleX(-1); }
+.d-back { z-index: -1; inset: 0; }
+.d-hang { left: 0; top: 0; width: 100%; height: 0; }
+.d-hang.r { transform: scaleX(-1); }
+.d-hang i { left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); aspect-ratio: 200 / 530; background-image: url("../assets/img/raceme.webp"); }
+.d-hang i:nth-child(1) { --x: 0;   --y: -27; --w: 87.5; }
+.d-hang i:nth-child(2) { --x: 74;  --y: -96; --w: 71; }
+.d-hang i:nth-child(3) { --x: 137; --y: -61; --w: 76.5; }
+.d-hang i:nth-child(4) { --x: 205; --y: -123; --w: 65.5; }
+/* Màn hẹp thì đứng sát mép khung thư, để không khuất sau khung */
+.d-orchid { --o: max(560 * var(--u), max(305 * var(--u), 280px) + 45px + 150 * var(--u)); left: calc(50% - var(--o)); bottom: calc(14 * var(--u)); width: calc(164 * var(--u)); aspect-ratio: 260 / 923; background-image: url("../assets/img/orchid.webp"); }
+.d-orchid.r { left: auto; right: calc(50% - var(--o)); transform: scaleX(-1); }
+/* Bông nhỏ quanh trái tim: toạ độ tâm tính từ góc trên trái của .heart */
+.d-bl { left: 0; top: 0; }
+.d-bl i { left: calc(var(--x) * var(--h)); top: calc(var(--y) * var(--h)); width: calc(var(--w) * var(--h)); aspect-ratio: 1; transform: translate(-50%, -50%) rotate(var(--r, 0deg)); background: url("../assets/img/blossom.webp") 0 0 / 205% auto no-repeat; }
+.d-bl i:nth-child(even) { background-position: 100% 0; }
+.d-bl i:nth-child(1) { --x: 288; --y: -93; --w: 36; --r: 0deg; }
+.d-bl i:nth-child(2) { --x: 932; --y: -109; --w: 36; --r: 20deg; }
+.d-bl i:nth-child(3) { --x: 27; --y: 213; --w: 30; --r: 40deg; }
+.d-bl i:nth-child(4) { --x: 1204; --y: 197; --w: 30; --r: 0deg; }
+.d-bl i:nth-child(5) { --x: 52; --y: 698; --w: 32; --r: 15deg; }
+.d-bl i:nth-child(6) { --x: 1176; --y: 719; --w: 30; --r: 30deg; }
+.d-bl i:nth-child(7) { --x: 243; --y: 911; --w: 28; --r: 0deg; }
+.d-bl i:nth-child(8) { --x: 958; --y: 912; --w: 30; --r: 20deg; }
+.d-lily { z-index: 1; left: calc(-57 * var(--u)); top: calc(-55 * var(--u)); width: calc(116 * var(--u)); aspect-ratio: 274 / 242; transform: rotate(-15deg); background-image: url("../assets/img/lily.webp"); }
+.d-lily.r { left: auto; right: calc(-55 * var(--u)); top: calc(-49 * var(--u)); width: calc(104 * var(--u)); transform: rotate(70deg); }
+.d-bouquet { right: calc(96 * var(--u)); bottom: calc(55 * var(--u)); width: calc(341.5 * var(--u)); aspect-ratio: 617 / 1265; background-image: url("../assets/img/bouquet.webp"); }
 
 /* ---------- Cụm phong bì (dùng chung) ----------
    Toạ độ px của trang 2 trong Canva, gốc (58, 861); --k: tỉ lệ thu nhỏ. */
-.cluster { padding: calc(40 * var(--u)) 0 calc(80 * var(--u)); overflow: hidden; }
+.cluster { padding: calc(40 * var(--u)) 0 calc(80 * var(--u)); overflow: hidden; background: #fbf7ea; }
+/* Nền cuối trang đổi theo màn đang mở */
+.screen[data-screen="buoi-tiec"]:not([hidden]) ~ .cluster { background: #f1f6e8; }
+.screen[data-screen="chuyen-tinh"]:not([hidden]) ~ .cluster { background: #fdf3f1; }
+.screen[data-screen="album"]:not([hidden]) ~ .cluster { background: linear-gradient(rgba(255, 246, 247, .5), rgba(255, 246, 247, .5)), #fbeae6 var(--bouquets) center top / var(--chintz) auto; }
 .cl-cv { --k: calc(.8 * var(--u)); position: relative; width: calc(1164 * var(--k)); height: calc(970 * var(--k)); margin: 0 auto; }
 .on-home .cl-cv { --k: var(--u); }
 .cl-cv > * { position: absolute; left: calc(var(--x) * var(--k)); top: calc(var(--y) * var(--k)); width: calc(var(--w) * var(--k)); }
@@ -374,17 +416,21 @@ section { position: relative; overflow: hidden; }
   --hit: polygon(0 32%, 14% 8%, 33% 22%, 50% 12%, 85% 0, 100% 8%, 100% 70%, 60% 88%, 22% 100%, 14% 62%); }
 .c-green .word { left: 57%; top: 48.5%; --rot: -14deg; }
 .home-link {
-  display: block; width: max-content; margin: calc(24 * var(--u)) auto 0; padding: 12px 16px;
+  display: block; width: max-content; margin: calc(24 * var(--u)) auto 0; padding: 8px 18px; border-radius: 999px; background: rgba(255, 253, 248, .92);
   font: 500 15px/1.4 "Montserrat", Arial, sans-serif; color: var(--brown); text-underline-offset: .25em;
 }
 .on-home a.home-link { display: none; }
-.dolls-show { margin-top: 4px; min-height: 44px; border: 0; background: none; text-decoration: underline; cursor: pointer; }
+.dolls-show { margin-top: 10px; min-height: 44px; border: 0; text-decoration: underline; cursor: pointer; }
 
 /* ---------- Màn 2: Save the date ---------- */
 .save {
-  padding: calc(60 * var(--u) + 14px) 20px calc(64 * var(--u) + 10px); text-align: center; color: #2c2117;
-  background: linear-gradient(rgba(207, 229, 193, .5), rgba(207, 229, 193, .5)), #a9cf96 url("../assets/img/bg-green.webp") center / cover;
+  padding: calc(60 * var(--u) + 14px) 20px calc(64 * var(--u) + 10px); text-align: center; color: #2c2117; isolation: isolate;
+  background: #c3d6ae url("../assets/img/nen-tulip.webp") center / cover;
 }
+/* Tấm thiệp dưới chữ: cao theo .save nên tên khách dài vẫn nằm gọn bên trong */
+.save::before, .save::after { content: ""; position: absolute; z-index: -1; left: 50%; transform: translateX(-50%); top: var(--in); bottom: var(--in); width: calc(min(760px, 100% - 20px) - 2 * (var(--in) - var(--gap))); border: 1px solid #7f9f6b; border-radius: 6px; }
+.save::before { --gap: 18px; --in: 18px; background: rgba(243, 249, 236, .93); }
+.save::after { --gap: 18px; --in: 27px; border-color: #a9c397; border-radius: 0; }
 .save-title { font-size: clamp(38px, calc(58 * var(--u)), 66px); letter-spacing: .02em; }
 .save-date { margin-top: .5em; font-size: clamp(27px, calc(36 * var(--u)), 42px); }
 .cap { margin-top: 18px; font: italic 500 clamp(14px, calc(16 * var(--u)), 18px)/1.65 "Montserrat", Arial, sans-serif; text-transform: uppercase; }
@@ -489,7 +535,11 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 .wish-card .msg.bad { color: #9c241c; }
 
 /* ---------- Màn 3: Our Love Story ---------- */
-.love { padding: calc(44 * var(--u) + 8px) 20px calc(60 * var(--u)); }
+.love {
+  padding: calc(44 * var(--u) + 8px) 20px calc(60 * var(--u)); isolation: isolate;
+  background: linear-gradient(rgba(251, 246, 236, .25), rgba(251, 246, 236, .25)), #fbf6ec url("../assets/img/bg-floral.webp") center top / max(736px, 710 * var(--u)) auto;
+}
+.love .letter { margin-top: calc(90 * var(--u)); }
 .love-title { display: flex; flex-direction: column; align-items: center; }
 .our { font: 600 clamp(44px, calc(80 * var(--u)), 92px)/1 "Noto Serif Display", serif; color: #6b1231; }
 .ls  { font: 400 clamp(58px, calc(128 * var(--u)), 150px)/1 "Pinyon Script", cursive; color: #75853a; margin-top: .04em; }
@@ -511,8 +561,13 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 
 /* ---------- Màn 4: Album ----------
    Hai chương, mỗi chương ba cụm .trio. Ô ảnh giữ tỉ lệ cố định nên trang không nhảy khi ảnh tải xong. */
+/* Hai nền vải in chỉ lặp liền theo chiều dọc, nên luôn rộng ít nhất bằng trang */
+.page { --chintz: max(1000px, 100%); --bouquets: url("../assets/img/nen-bo-hoa.webp"); }
+.screen[data-screen="album"] { background: #fbf4e6; } /* màu của dải "Thang & Chi" */
+.roses { background: #f3e2c8 url("../assets/img/nen-hoa-hong.webp") center top / var(--chintz) auto; }
 .album { padding: calc(44 * var(--u) + 10px) 12px calc(48 * var(--u) + 12px); }
-.album h1 { font-size: clamp(42px, calc(68 * var(--u)), 80px); text-align: center; color: var(--brown); }
+.album h1 { position: relative; width: fit-content; margin: 0 auto; padding: .02em calc(27 * var(--u) + 21.5px) .15em; font-size: clamp(42px, calc(68 * var(--u)), 80px); text-align: center; color: var(--brown); background: rgba(255, 252, 244, .94); border: 1px solid #d8b98f; border-radius: 4px; }
+.album h1::before { content: ""; position: absolute; inset: 5px; border: 1px solid #ead8bd; pointer-events: none; }
 .hero { width: min(100%, max(1000 * var(--u), 700px)); margin: calc(20 * var(--u) + 6px) auto 0; }
 .hero .shot { aspect-ratio: 16 / 9; }
 .hero img { object-position: 50% 100%; }
@@ -521,8 +576,7 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 @media (hover: hover) { .shot:hover img { transform: scale(1.04); } }
 
 .chap { padding: calc(56 * var(--u) + 14px) 12px calc(64 * var(--u) + 12px); }
-.chap-1 { background: #faf5ec; }
-.chap-2 { background: #fdf4f6; }
+.chap-2 { background: #fbeae6 var(--bouquets) center top / var(--chintz) auto; }
 .chap-2 .shot { background: #dcdbdc; }
 /* Viền ren: lấy từ thẻ hồng của cụm phong bì (card-pink) */
 .chap-t, .lace { border: var(--lace) solid transparent; border-image: url("../assets/img/card-pink-s.webp") 46 fill / var(--lace) stretch; }
@@ -639,11 +693,22 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
    ĐIỆN THOẠI
    ========================================================= */
 @media (max-width: 700px) {
-  .home { padding-top: 24px; padding-bottom: 20px; }
-  .letter { margin-top: 36px; }
+  .home { padding: 24px 12px 36px; background-image: url("../assets/img/nen-hoa-dao-s.webp"); background-size: 470px auto; }
+  .letter { margin-top: 34px; padding: 30px 22px; }
+
+  .d-sprig { left: calc(var(--f) * -.16); top: calc(var(--f) * .186); width: calc(var(--f) * .4034); transform: rotate(-60deg); background-image: url("../assets/img/sprig-green-s.webp"); }
+  .d-sprig.r { right: calc(var(--f) * -.3326); top: calc(var(--f) * .428); transform: rotate(75deg) scaleX(-1); }
+  .d-hang i { background-image: url("../assets/img/raceme-s.webp"); }
+  .d-hang i:nth-child(1) { --x: -14; --y: -137; --w: 150; }
+  .d-hang i:nth-child(2) { --x: 123; --y: -260; --w: 123; }
+  .d-hang i:nth-child(n+3), .d-orchid, .d-bouquet, .d-bl i:nth-child(n+3) { display: none; }
+  .d-bl i:nth-child(1) { --x: 288; --y: 859; --w: 78; }
+  .d-bl i:nth-child(2) { --x: 935; --y: 895; --w: 64; }
+  .d-lily { left: calc(-41 * var(--u)); top: calc(-109 * var(--u)); width: calc(232 * var(--u)); background-image: url("../assets/img/lily-s.webp"); }
+  .d-lily.r { right: calc(-41 * var(--u)); top: calc(-96 * var(--u)); width: calc(205 * var(--u)); }
 
   /* Cụm phong bì xếp dọc, toạ độ riêng trên khung rộng 390 */
-  .cluster { padding: 24px 0 36px; }
+  .cluster { padding: 24px 0 48px; }
   .cl-cv, .on-home .cl-cv { --k: calc(100vw / 390); width: calc(390 * var(--k)); height: calc(790 * var(--k)); }
   @supports (width: 1cqw) { .cl-cv, .on-home .cl-cv { --k: calc(100cqw / 390); } }
   .c-env     { --x: 34;  --y: 0;   --w: 300; --fs: 29; }
@@ -672,7 +737,9 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
   .info-cv > .vine-r { position: absolute; left: auto; right: 1%; top: auto; bottom: 66vw; width: 17vw; }
   .table { width: 90vw; margin: 14px auto 0; }
 
-  .save { background-image: linear-gradient(rgba(207, 229, 193, .5), rgba(207, 229, 193, .5)), url("../assets/img/bg-green-s.webp"); }
+  .save { padding-left: 26px; padding-right: 26px; background-image: url("../assets/img/nen-tulip-s.webp"); }
+  .save::before { --gap: 10px; --in: 10px; }
+  .save::after { --gap: 10px; --in: 16px; }
 
   .rsvp-sec { padding: 104px 12px 48px; }
   .tiles { background-image: url("../assets/img/bg-tiles-s.webp"); background-size: 640px auto; }
@@ -689,11 +756,13 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
   .wish-sec h2 { margin-top: 0; text-align: center; }
   .wish-card { padding: 22px 16px; font-size: 16px; }
 
-  .love { padding-left: 6px; padding-right: 6px; }
-  .love .letter { width: calc(100% - 28px); }
+  .love { padding-left: 6px; padding-right: 6px; padding-bottom: 44px; }
+  .love .letter { width: calc(100% - 16px); margin-top: 36px; }
   .heart { --h: calc((100vw - 20px) / 1226); --s: 1.22; margin-top: 26px; }
   @supports (width: 1cqw) { .heart { --h: calc((100cqw - 20px) / 1226); } }
 
+  .page { --chintz: max(640px, 100%); --bouquets: url("../assets/img/nen-bo-hoa-s.webp"); }
+  .roses { background-image: url("../assets/img/nen-hoa-hong-s.webp"); }
   /* Album: một ảnh rộng hết khung, rồi một cặp ảnh nhỏ, lặp lại */
   .hero .shot, .t-wide .shot:first-child { aspect-ratio: 4 / 3; }
   .chap-t { padding-left: 10px; padding-right: 10px; font-size: clamp(20px, 6vw, 26px); }

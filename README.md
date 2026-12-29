@@ -95,6 +95,22 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 - Đổi tranh bìa thì phải sửa thêm toạ độ dây cáp (`ROPE`), xe hoa (`CAR`), quầng nắng `.in-sun` và vùng cắt `.in-lane`: chúng tính theo px của `cover.webp`.
 - Mèo, rèm, mây, chim, cáp treo, xe hoa, bướm, cánh hoa là SVG vẽ riêng cho thiệp. Chữ TC vẽ lại theo logo: T và C là hai hình riêng, mỗi hình một mặt nạ, các nét bút chung một nhịp `stroke-dashoffset` (`monogram()`, `PEN`). Nền rèm, hoa ly, hoa lan dùng ảnh có sẵn.
 
+## Nền và hoa trang trí của bốn màn bên trong
+
+| Màn | Nền phần đầu | Nền cuối trang (cụm phong bì) | Hoa trang trí |
+|---|---|---|---|
+| Trang chính | `nen-hoa-dao` | trơn `#fbf7ea` | Hai cành `sprig-green` sau khung tên |
+| Buổi tiệc | `nen-tulip`, chữ nằm trên tấm thiệp | trơn `#f1f6e8` | `bouquet` cạnh bàn tiệc (chỉ máy tính) |
+| Our Love Story | `bg-floral` | trơn `#fdf3f1` | `raceme` ở hai góc trên, `blossom` quanh trái tim, `lily` ở góc khung thư, `orchid` hai bên khung (chỉ máy tính) |
+| Album | `nen-hoa-hong` cho phần đầu và chương 1, `nen-bo-hoa` cho chương 2 | `nen-bo-hoa` phủ lớp trắng hồng | |
+
+- Hoa trang trí là các thẻ `<i class="d-*">`, ảnh và vị trí nằm ở nhóm `.d-*` trong `css/style.css`. Tất cả đứng yên, không nhận chạm, nằm sau nội dung; riêng `.d-lily` nằm trên góc khung thư.
+- Ảnh đều là nền CSS nên chỉ tải khi mở màn chứa nó. Đổi sang thẻ `<img>` thì phải có `loading="lazy"`, nếu không ảnh sẽ tải ngay từ cảnh mở đầu.
+- `nen-hoa-dao` và `bg-floral` lặp liền cả hai chiều. `nen-hoa-hong` và `nen-bo-hoa` chỉ lặp liền theo chiều dọc, nên `--chintz` phải luôn rộng ít nhất bằng trang, kể cả trên 1640px.
+- Phần đầu Album và chương 1 nằm chung trong `.roses` để nền chạy liền. Đừng đặt nền riêng cho từng phần.
+- Tấm thiệp Save the date là `.save::before` và `.save::after`, tự cao theo chữ nên tên khách dài vẫn nằm gọn.
+- Điện thoại (≤ 700px) tải bản `-s` của các nền `nen-*`.
+
 ## Album
 
 | Phần | Ảnh (`album-NN`) | Bố cục trên máy tính |
@@ -161,6 +177,10 @@ Tắt hẳn: `showDolls: false` trong `js/config.js`.
 | Ảnh | Nguồn |
 |---|---|
 | Hoa, phong bì, khung, mèo, bàn tiệc, nền, tranh bìa | Xuất từ PDF của Canva kèm lớp trong suốt |
+| `nen-hoa-dao` | Ghép lặp từ một pin Pinterest: https://www.pinterest.com/pin/873909502720991039/. **Chưa xác minh bản quyền** |
+| `nen-tulip` | "Tulip", 1875, Cleveland Museum of Art, CC0: https://clevelandart.org/art/1937.579 |
+| `nen-hoa-hong` | "Glazed Chintz Fragment", khoảng 1830, Cleveland Museum of Art, CC0: https://clevelandart.org/art/1928.210 |
+| `nen-bo-hoa` | "Glazed Chintz Fragment", khoảng 1830, Cleveland Museum of Art, CC0: https://clevelandart.org/art/1928.211 |
 | `love-01` … `love-21` | `resources/Love story imgs`, cắt theo khung Canva |
 | `album-01` … `album-20` | `resources/Ảnh cưới`, theo thứ tự: NHT_8224, 7921, 8157, 8237, 8507, 8143, (giày cưới), 8247, 7932, 8207, 8953, 9303, 9071, 8970, 9171, 9052, 9049, 9258, 8949, 9155. Ảnh giày cưới (07) lấy từ PDF của Canva vì không có ảnh gốc |
 
