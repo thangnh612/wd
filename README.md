@@ -31,13 +31,15 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 |---|---|
 | `index.html` | Toàn bộ nội dung |
 | `css/style.css` | Bố cục, font, hiệu ứng |
-| `js/config.js` | **Ngày cưới**, **URL nhận form**, nhạc, bật/tắt cảnh mở đầu, hiệu ứng mở đầu các màn, tên khách và lời chúc: chỉnh ở đây |
+| `js/config.js` | **Ngày cưới**, **link chỉ đường và sự kiện lịch**, **URL nhận form**, nhạc, bật/tắt cảnh mở đầu, hiệu ứng mở đầu các màn, tên khách và lời chúc: chỉnh ở đây |
 | `js/main.js` | Mở thiệp, chuyển màn, nhạc, đếm ngược, xem ảnh lớn, gửi form |
 | `js/intro.js` | Cảnh mở đầu "cổng hoa": hai chú mèo, rèm, tranh, chữ TC, tên |
 | `js/entrance.js` | Hiệu ứng mở đầu của 4 màn bên trong |
 | `js/dolls.js` | Hai búp bê ở góc trái dưới: tư thế, động tác, lúc nào ló đầu hoặc ẩn |
 | `js/guest.js` | Đọc tên khách từ `?to=` trong link |
-| `tests/` | Test cho `js/guest.js` và `apps-script/Code.gs` (`node --test tests/`) |
+| `js/calendar.js` | Nội dung cho nút "Thêm vào lịch": file `.ics` và link Google Calendar |
+| `scripts/make-ics.js` | Ghi lại `assets/thiep-cuoi.ics` theo `js/config.js` |
+| `tests/` | Test cho `js/guest.js`, `js/calendar.js` và `apps-script/Code.gs` (`node --test tests/`) |
 | `assets/img/` | Ảnh web đã nén. `*-s.webp`: cỡ nhỏ cho điện thoại; `*-l.webp`: cỡ lớn, chỉ tải khi khách bấm xem ảnh; `album-*-m.webp`, `album-*-x.webp`: cỡ cho ô ảnh lớn của Album trên màn nét cao |
 | `apps-script/` | Script Google Sheets nhận form và hướng dẫn cài |
 | `resources/` | Ảnh gốc và file thiết kế, chỉ để trên máy, không đưa lên git hay web |
@@ -138,6 +140,21 @@ Tắt hẳn: `showEntrance: false` trong `js/config.js`.
 - Khung tên, cành lá, rèm hoa và ảnh đầu Album chờ ảnh tải xong, tối đa 1,2 giây (`IMG_WAIT`). Quá 5,5 giây (`LIMIT`), khách chuyển màn hoặc chuyển tab thì về thẳng trạng thái cuối.
 - Cành lá nằm trong `.d-fan` để vươn ra từ tâm khung tên mà không đụng vào `transform` đang giữ vị trí.
 - Búp bê ở Buổi tiệc và Album chờ sự kiện `wd:entered` rồi mới ló ra.
+
+## Ba nút trong thiệp mời
+
+Nằm ở màn Buổi tiệc, cấu hình trong mục `event` của `js/config.js`.
+
+| Nút | Làm gì | Chỉnh ở |
+|---|---|---|
+| Chỉ đường | Mở Google Maps ở tab mới | `mapUrl` (để trống thì ẩn nút) |
+| Thêm vào lịch | iPhone, iPad, Mac: mở `assets/thiep-cuoi.ics`. Máy khác: mở Google Calendar đã điền sẵn | `title`, `start`, `place` |
+| Xác nhận tham dự | Cuộn tới form, không đổi hash | |
+
+- Đổi `title`, `start` hoặc `place` thì chạy `node scripts/make-ics.js` để ghi lại file `.ics`. Quên chạy thì `node --test tests/` báo lỗi.
+- Sự kiện chỉ có giờ bắt đầu. Google Calendar bắt buộc có mốc kết thúc nên link để mốc này bằng mốc bắt đầu.
+- `start` phải có đuôi `+07:00`. Giờ được đổi sang UTC nên điện thoại để múi giờ khác vẫn đúng thời điểm.
+- `.ics` là file thật, không tạo bằng blob, vì trình duyệt trong ứng dụng chat có thể không tải được blob.
 
 ## Album
 

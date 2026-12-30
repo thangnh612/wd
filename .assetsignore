@@ -1,12 +1,14 @@
 # Không đưa các file này lên web (chỉ dùng khi phát triển)
 .git
 .gitignore
+.gitattributes
 .assetsignore
 wrangler.jsonc
 README.md
 apps-script
 docs
 tests
+scripts
 _design
 .claude
 .vscode

@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Thiep cuoi Hong Thang Phuong Chi//VI
+BEGIN:VEVENT
+UID:tiec-cuoi@wd.tc626.workers.dev
+DTSTAMP:20261230T000000Z
+DTSTART:20270314T033000Z
+SUMMARY:Lễ cưới Hong Thang & Phuong Chi
+LOCATION:Trung tâm Hội nghị & Tiệc cưới De Valis\, 187-189 Nguy
+ ễn Chí Thanh\, Long Kim\, Hòa Thành\, Tây Ninh
+END:VEVENT
+END:VCALENDAR

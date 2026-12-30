@@ -311,6 +311,26 @@
   restoreScroll();
   startEntrance();
 
+  /* ---------------- Ba nút trong thiệp mời ---------------- */
+  var ev = cfg.event || {};
+  var mapLink = document.getElementById("mapLink");
+  if (ev.mapUrl) mapLink.href = ev.mapUrl;
+  else mapLink.hidden = true;
+  // iPhone, iPad, Mac: giữ link tới file .ics trong HTML, máy mở bằng ứng dụng Lịch. Máy khác: Google Calendar.
+  // iPad thường tự nhận là Macintosh
+  if (ev.start && !/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
+    var calLink = document.getElementById("calLink");
+    calLink.href = window.weddingCalendar.googleUrl(ev);
+    calLink.target = "_blank";
+    calLink.rel = "noopener";
+  }
+  // Tự cuộn, không dùng link #... vì hash dùng để chuyển màn
+  document.getElementById("rsvpBtn").addEventListener("click", function () {
+    var card = document.querySelector(".card");
+    card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    card.querySelector("h2").focus({ preventScroll: true }); // bàn phím và trình đọc màn hình đi tiếp từ form
+  });
+
   /* ---------------- Đếm ngược ---------------- */
   var target = new Date(cfg.weddingDate || "2027-03-14T11:00:00+07:00").getTime();
   var nums = {};

@@ -15,7 +15,7 @@ body { margin: 0; background: #fff; color: var(--ink); -webkit-font-smoothing: a
 img { display: block; max-width: none; height: auto; }
 p, h1, h2, ol, fieldset, legend { margin: 0; padding: 0; border: 0; font-weight: inherit; }
 [hidden] { display: none !important; }
-h1:focus { outline: none; }
+h1:focus, .card h2:focus { outline: none; }
 
 .page { container-type: inline-size; --u: calc(min(100vw, 1640px) / 1366); }
 @supports (width: 1cqw) { .page { --u: calc(min(100cqw, 1640px) / 1366); } }
@@ -459,6 +459,19 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 .venue { margin-top: 18px; font-size: clamp(23px, calc(32 * var(--u)), 38px); font-weight: 500; line-height: 1.35; }
 .txt { width: min(100%, 580px); margin: 12px auto 0; font: 500 clamp(15px, calc(16 * var(--u)), 18px)/1.7 "Montserrat", Arial, sans-serif; text-wrap: pretty; }
 .save .hours { margin-top: 20px; }
+.save-acts { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 18px 0 4px; }
+.save-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px;
+  font: 500 15px/1.2 "Montserrat", Arial, sans-serif; color: #4c6a3b; text-decoration: none; background: rgba(255, 255, 255, .55);
+  border: 1px solid #7f9f6b; border-radius: 999px; cursor: pointer; transition: background-color .25s;
+}
+.save-btn:hover { background: #fff; }
+.save-btn:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
+.save-acts.main { margin-top: 22px; }
+.save-btn.main { min-height: 48px; padding: 12px 30px; color: #fffdf8; background: var(--brown); border-color: var(--brown); }
+.save-btn.main:hover { background: #6a5746; }
+/* Nút "Xác nhận tham dự" cuộn tới form, chừa chỗ cho hai chú mèo */
+.card { scroll-margin-top: calc(90 * var(--u)); }
 .countdown { display: flex; justify-content: center; margin: 26px auto 0; font-family: "Noto Serif", Georgia, serif; }
 .countdown div { width: clamp(64px, calc(92 * var(--u)), 106px); }
 .cd-num, .cd-sep { display: block; font-size: clamp(38px, calc(56 * var(--u)), 66px); line-height: 1.15; font-variant-numeric: tabular-nums; }
@@ -735,6 +748,7 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 /* Hai bên form không đủ chỗ: hai chú mèo nằm trên mép form */
 @media (max-width: 1160px) {
   .rsvp-sec { padding-top: 140px; }
+  .card { scroll-margin-top: 90px; }
   .tiles { position: static; }
   .tiles::before { content: ""; position: absolute; inset: 40% 0 0; background: inherit; }
   .cat { z-index: 1; }
@@ -794,6 +808,7 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
   .save { padding-left: 26px; padding-right: 26px; padding-bottom: 64px; background-image: radial-gradient(circle at 18px 18px, #f1efe9 17px, rgba(241, 239, 233, 0) 18px), url("../assets/img/nen-tulip-s.webp"); background-size: 36px 18px, cover; }
   .save::before { --gap: 10px; --in: 10px; --bot: 36px; }
   .save::after { --gap: 10px; --in: 16px; --bot: 42px; }
+  .card { scroll-margin-top: 56px; }
 
   .rsvp-sec { padding: 104px 12px 48px; }
   .tiles { background-image: var(--fade), url("../assets/img/bg-tiles-s.webp"); background-size: auto, 640px auto; }

@@ -86,6 +86,10 @@
         <h2 class="disp up rv venue">Trung tâm Hội nghị &amp;<br>Tiệc cưới De Valis</h2>
         <p class="txt rv">Địa chỉ: 187-189 Nguyễn Chí Thanh, Long Kim, Hòa Thành, Tây Ninh</p>
         <p class="txt rv hours">Đón khách 10:30 | Khai tiệc 11:30</p>
+        <div class="save-acts rv">
+          <a id="mapLink" class="save-btn" target="_blank" rel="noopener">Chỉ đường</a>
+          <a id="calLink" class="save-btn" href="assets/thiep-cuoi.ics">Thêm vào lịch</a>
+        </div>
         <div class="countdown rv" id="countdown" aria-live="off">
           <div><span class="cd-num" data-k="d">00</span><small>Ngày</small></div><span class="cd-sep">:</span>
           <div><span class="cd-num" data-k="h">00</span><small>Giờ</small></div><span class="cd-sep">:</span>
@@ -93,6 +97,7 @@
           <div><span class="cd-num" data-k="s">00</span><small>Giây</small></div>
         </div>
         <p class="txt rv near">Ngày ấy đang đến gần!<br>Chúng mình mong được gặp lại những người thân thương, cùng nhau tạm gác những bộn bề bên ngoài kia để cùng chia sẻ niềm vui và viết tiếp câu chuyện cùng chúng mình.</p>
+        <div class="save-acts main rv"><button id="rsvpBtn" class="save-btn main" type="button">Xác nhận tham dự</button></div>
       </section>
 
       <section class="info">
@@ -125,7 +130,7 @@
           <img class="cat cat-o" src="assets/img/cat-orange-s.webp" srcset="assets/img/cat-orange-s.webp 220w, assets/img/cat-orange.webp 560w" sizes="(max-width: 700px) 140px, 21vw" alt="" width="283" height="100" loading="lazy">
         </div>
         <div class="card rv">
-          <h2 class="disp up">Xác nhận tham dự</h2>
+          <h2 class="disp up" tabindex="-1">Xác nhận tham dự</h2>
           <p class="lead">Chúng mình rất mong được đón tiếp bạn trong ngày đặc biệt sắp tới.<br>Hãy xác nhận sự có mặt của bạn để chúng mình chuẩn bị tiếp đón một cách chu đáo nhất!</p>
           <form id="rsvp" class="form" novalidate>
             <label class="lbl" for="f-name">Họ và tên</label>
@@ -295,6 +300,7 @@
 <audio id="bgMusic" loop preload="none"></audio>
 
 <script src="js/guest.js"></script>
+<script src="js/calendar.js"></script>
 <script src="js/intro.js"></script>
 <script src="js/dolls.js"></script>
 <script src="js/entrance.js"></script>
