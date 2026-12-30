@@ -228,7 +228,9 @@ Tắt hẳn: `showDolls: false` trong `js/config.js`.
 - Ba động tác nghỉ (`music`, `look`, `doze`) chỉ chạy khi búp bê đang đứng cả người, không tự trồi lên từ tư thế ló đầu. Mọi động tác khác đều cắt ngang được. Trên điện thoại búp bê thường chỉ ló đầu, nên ít thấy ba động tác này.
 - Bật "giảm chuyển động": không có động tác nghỉ; chạm vào chỉ hiện bóng thoại.
 - Chỉnh nhịp trong `js/dolls.js`: tư thế và mốc thời gian ở bảng `MOVES`, đường bay của bó hoa ở `TOSS` (đổi tư thế tung thì phải đo lại `x`, `y`), thứ tự khi chạm ở `TAPS`, khoảng nghỉ ở `IDLE`, `IDLE_GAP`, `DOZE_AFTER`.
-- Điện thoại: cuộn trang thì chỉ ló đầu; chỗ dừng có chữ hay liên kết bên dưới thì lặn hẳn. Đang nhập form hoặc xem ảnh lớn thì ẩn.
+- Điện thoại: cuộn trang thì chỉ ló đầu; chỗ dừng có chữ hay liên kết bên dưới thì lặn hẳn. Đang nhập form thì ẩn.
+- Máy tính (trên 700px): đang nhập form thì búp bê vẫn ở lại, chỉ thu xuống khi che chữ, liên kết hoặc ô nhập. Màn thấp từ 500px trở xuống (điện thoại xoay ngang) tính như điện thoại.
+- Bàn phím ảo đang mở hoặc đang xem ảnh lớn thì ẩn, ở mọi thiết bị.
 - Nút × ẩn búp bê, trình duyệt nhớ lựa chọn này (`dolls-hidden` trong localStorage). Nút "Hiện lại búp bê" khi đó nằm cuối trang.
 - `assets/img/dolls.webp` gộp mọi lớp ảnh (đầu, thân, tay, hoa, trái tim). Vị trí từng lớp nằm trong bảng `ART`; đổi ảnh thì phải sửa bảng này. Ảnh chỉ tải sau khi khách mở thiệp.
 

@@ -699,7 +699,7 @@
   function level() {
     if (blocked()) return "gone";
     if (cur === "party" || cur === "bow") return "up";
-    if (typing() || keyboardOpen()) return "gone";
+    if (phone.matches && typing() || keyboardOpen()) return "gone";
     if (cur && !(cur in IDLE) || keyFocus()) return "up"; // động tác nghỉ không giữ búp bê đứng lại
     if (!(phone.matches && scrolled) && !covers(area(1, closeBtn.offsetWidth), true)) return "up";
     return covers(area(PEEK, 0), false) ? "away" : "peek";
@@ -742,7 +742,11 @@
 
   document.addEventListener("focusin", function (e) {
     if (!root || !e.target.closest(".form")) return;
-    if (cur && e.target.tagName !== "BUTTON") { stop(); hush(); }
+    if (cur && e.target.tagName !== "BUTTON") {
+      // Máy tính: búp bê diễn tiếp, trừ khi đang che form. Bóng thoại che form thì chỉ cất bóng thoại
+      if (phone.matches || keyboardOpen() || covers(area(1, closeBtn.offsetWidth), true)) { stop(); hush(); }
+      else if (covers(bubble.getBoundingClientRect(), false)) hush();
+    }
     update();
   });
   document.addEventListener("focusout", settle);
