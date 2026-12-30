@@ -256,7 +256,7 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 /* ---------- Nền chạy liền xuống cụm phong bì ----------
    Nền nằm ở khối bọc chung của màn và .cluster nên hoa văn tự nối, không cần biết chiều cao.
    data-at: tên màn đang mở, js/main.js đổi cùng lúc với màn. */
-#content[data-at="trang-chinh"] { background: #fdf9f1 url("../assets/img/nen-hong.webp") center top / max(400px, 620 * var(--u)) auto; }
+#content[data-at="trang-chinh"] { background: #d6e2e8 url("../assets/img/nen-xanh.webp") center top / max(400px, 620 * var(--u)) auto; }
 #content[data-at="chuyen-tinh"] { background: linear-gradient(rgba(251, 246, 236, .25), rgba(251, 246, 236, .25)), #fbf6ec url("../assets/img/bg-floral.webp") center top / max(736px, 710 * var(--u)) auto; }
 /* Album: nền chương 2 bắt đầu giữa trang. Các phần của màn thành hàng của lưới, .bouquets trải từ chương 2 (hàng 3) tới hết cụm phong bì (hàng 4) */
 #content[data-at="album"] { display: grid; grid-template-columns: minmax(0, 1fr); background: #fbf4e6; } /* màu của dải "Thang & Chi" */
