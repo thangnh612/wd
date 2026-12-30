@@ -45,10 +45,20 @@ section { position: relative; overflow: hidden; }
 .env-btn:hover { transform: scale(1.03); }
 .env-btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 6px; }
 .env-btn .env { width: 100%; }
-.seal { position: absolute; left: 38.8%; top: 38.6%; width: 22.8%; }
+/* Con dấu nhấp nháy nhẹ, quầng hồng (::before) nằm sau và cùng nhịp. Chờ cảnh mở đầu xong mới chạy;
+   bấm mở thì đứng lại ngay tại chỗ (paused) để không giật khi phong bì nhấc lên */
+.seal { position: absolute; left: 38.8%; top: 38.6%; width: 22.8%; isolation: isolate; --beat: 3.2s; }
 .seal img { width: 100%; }
-.seal .mono { position: absolute; left: 32.5%; top: 23.9%; width: 40%; animation: pulse .92s ease-in-out infinite alternate; }
-@keyframes pulse { from { transform: scale(.88); } to { transform: scale(1.12); } }
+.seal .mono { position: absolute; left: 32.5%; top: 23.9%; width: 40%; }
+.seal::before {
+  content: ""; position: absolute; z-index: -1; inset: -34%; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(206, 112, 136, .28) 42%, rgba(206, 112, 136, .11) 56%, rgba(206, 112, 136, 0) 71%);
+}
+html:not(.intro) .seal { animation: sealBeat var(--beat) ease-in-out infinite; }
+html:not(.intro) .seal::before { animation: sealGlow var(--beat) ease-in-out infinite; }
+html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { animation-play-state: paused; }
+@keyframes sealBeat { 0%, 100% { transform: scale(1); filter: brightness(1); } 50% { transform: scale(1.02); filter: brightness(1.03); } }
+@keyframes sealGlow { 0%, 100% { opacity: 0; transform: scale(.86); } 50% { opacity: 1; transform: scale(1); } }
 
 /* Màn hình dọc: tranh nằm nửa dưới, lấy phần núi và tháp; phong bì ở phần trời phía trên */
 @media (max-aspect-ratio: 1/1) {

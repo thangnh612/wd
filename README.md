@@ -235,7 +235,7 @@ Cách hoạt động:
 
 ## Hiệu ứng
 
-- Chữ lồng TC trên dấu sáp "đập" nhẹ; bấm phong bì thì phong bì nhấc lên và bìa mờ dần.
+- Con dấu ở bìa nhấp nháy nhẹ sau khi cảnh mở đầu xong: `sealBeat` (con dấu) và `sealGlow` (quầng hồng) trong `css/style.css`, nhịp là `--beat` ở `.seal`. Bấm mở thì dừng tại chỗ; bật "giảm chuyển động" thì đứng yên, không có quầng. Bấm phong bì thì phong bì nhấc lên và bìa mờ dần.
 - Chữ và khối hiện dần khi cuộn tới. Màn mở lần đầu có hiệu ứng riêng, xem mục "Hiệu ứng mở đầu của bốn màn".
 - Số đếm ngược "rơi" nhẹ khi đổi giá trị.
 - Rê chuột hoặc Tab tới một thẻ trong cụm phong bì: thẻ phóng to, nhấc lên (thẻ "Thông tin buổi tiệc" rút lên khỏi phong bì), hoa đung đưa, phần còn lại nhạt đi. Độ nhấc, nghiêng, phóng là `--lift`, `--tilt`, `--grow` ở `.c-env`, `.c-pink`, `.c-green` trong `css/style.css`. Màn cảm ứng: thẻ lún xuống khi chạm.
