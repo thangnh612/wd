@@ -169,7 +169,7 @@ Thêm `?to=<tên khách>` vào link thì tên hiện ở:
 - trên đường kẻ đứt sau "Trân trọng kính mời:"
 - ô họ tên của form xác nhận và form lời chúc (điền sẵn)
 
-Link không có `?to=` thì trang giữ nguyên như cũ.
+Link không có `?to=` (hoặc `showGuestName: false`) thì dòng "Trân trọng kính mời:" ghi "Bạn cùng người thương", chữ này nằm ở `#inviteGuest` trong `index.html`. Bìa, hai ô họ tên và lời chào của búp bê giữ nguyên như khi không có tên.
 
 Tạo link hàng loạt bằng Google Sheet:
 

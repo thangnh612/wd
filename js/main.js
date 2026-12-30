@@ -19,7 +19,6 @@
     coverGuest.hidden = false;
     document.getElementById("cover").classList.add("has-guest"); // cây lá nhường chỗ cho tên
     document.getElementById("cover").classList.toggle("has-long", guest.length > 14);
-    inviteGuest.hidden = false;
   }
 
   var cover = document.getElementById("cover");
