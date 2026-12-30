@@ -1,6 +1,7 @@
 /* Búp bê cô dâu, chú rể ở góc trái dưới. Bật/tắt bằng showDolls trong js/config.js.
    Nghe sự kiện do main.js phát trên document, lỗi ở đây không ảnh hưởng phần còn lại:
-   wd:opening (bấm phong bì) · wd:screen {name, greet, entering} · wd:entered {name} · wd:say {kind} (dòng báo của form đổi chữ) · wd:rsvp {attend} · wd:lightbox {open}
+   wd:opening (bấm phong bì) · wd:screen {name, greet, entering} · wd:entered {name} · wd:attend {attend} (khách đổi lựa chọn tham dự) ·
+   wd:say {kind} (dòng báo của form đổi chữ) · wd:rsvp {attend} · wd:lightbox {open}
    Ngoài ra đọc trạng thái phát của #bgMusic, và nghe thao tác của khách khi búp bê đứng nghỉ. */
 (function () {
   "use strict";
@@ -39,6 +40,10 @@
     gSmile: [212, 528, 40, 24, 150, 98],
     gLaugh: [480, 474, 40, 28, 150, 98],
     gKiss: [296, 528, 28, 22, 156, 98],
+    bWide: [402, 248, 84, 40, 128, 78],
+    bOh: [402, 292, 24, 24, 158, 104],
+    gWide: [494, 248, 80, 40, 130, 66],
+    gOh: [432, 292, 24, 24, 158, 94],
     gUp: [396, 320, 32, 74, -16, -15],
     gFore: [520, 320, 30, 58, -15, -14],
     heartA: [50, 474, 44, 40, -22, -20],
@@ -74,11 +79,14 @@
   }
 
   /* ---------------- Dựng DOM (chỉ khi ảnh đã tải xong) ---------------- */
-  var root, box, hit, closeBtn, bubble, fx, B, G;
+  var root, box, hit, closeBtn, bubble, hint, fx, B, G;
 
   function build() {
     root = el("dolls");
     bubble = el("dl-bubble", root, "p"); // đứng trước .dl-box để cánh hoa bay phía trên bóng thoại
+    hint = el("dl-bubble", root, "p"); // câu nói lúc che mắt: chỉ để nhìn, trình đọc màn hình không đọc chen lúc khách đang gõ
+    hint.setAttribute("aria-hidden", "true");
+    hint.textContent = "Chúng mình không nhìn đâu!";
     box = el("dl-box", root);
     hit = el("dl-hit", box, "button");
     hit.type = "button";
@@ -102,6 +110,7 @@
     document.body.appendChild(root);
 
     hit.addEventListener("click", tap);
+    hit.addEventListener("mousedown", function (e) { if (cur === "hide") e.preventDefault(); }); // con trỏ vẫn ở ô đang gõ
     closeBtn.addEventListener("click", dismiss);
     [hit, closeBtn].forEach(function (b) {
       b.addEventListener("focus", update);
@@ -124,7 +133,7 @@
     sprite(k + "Body", d);
     var h = head();
     sprite(k + "Head", h[1]);
-    ["Eyes", "Shut", "Smile", "Laugh", "Kiss"].forEach(function (f) { o.face[f] = sprite(k + f, h[1]); });
+    ["Eyes", "Shut", "Wide", "Smile", "Laugh", "Kiss", "Oh"].forEach(function (f) { o.face[f] = sprite(k + f, h[1]); });
     o.heads = back ? [back[0], h[0]] : [h[0]];
     o.arms = [arm(bride ? 133 : 126, false), arm(bride ? 207 : 215, bride)];
 
@@ -305,6 +314,12 @@
     return [name, x, y, at, ms, [[0, 0, -8, .5, 0, "ease-out"], [18, -45, 6, .9, 1], [40, -110, -6, 1.25, 0]]];
   }
 
+  // Hai tay che mắt, bó hoa của cô dâu vẫn ở trên tay
+  var SHY = {
+    b: { h: [-4, 8], l: [154, -300, 1], r: [-148, 300, -204], e: "Shut" },
+    g: { h: [4, 8], l: [164, -303, 1], r: [-156, 294, 1], e: "Shut" },
+  };
+
   var MOVES = {
     dance: (function () {
       function hers(way) { return { d: [-4, -4, 0, 1.01, way], h: [-4, 0], l: [150, 8, 1], m: "Laugh", e: "Shut" }; }
@@ -372,6 +387,34 @@
         [600, 250, { h: [-4, 0], f: [-6, 0], m: "Laugh", r: [-160, -78, 0] }], [1600, 450, null]],
       fx: [],
     },
+    // Khách chọn "Tất nhiên". 240ms đầu dành cho việc bỏ tay xuống nếu đang che mắt, wow cũng vậy
+    happy: (function () {
+      function hers(d, h, eyes) { return { d: d, h: [h, 0], l: [150, 12, 1], m: "Laugh", e: eyes }; }
+      function his(d, h, eyes) { return { d: d, h: [h, 0], r: [-150, -10, 1], m: "Laugh", e: eyes }; }
+      var up = [0, -20, 0, 1.01], down = [0, 0, 0, .98];
+      function heart(name, x, y, at, dx, tilt, size) {
+        return [name, x, y, at, 1500, [[0, 0, 0, .22, 0, "ease-out"], [dx / 2, -36, tilt * .75, size, 1], [dx, -75, tilt, size, 0]]];
+      }
+      return {
+        b: [[240, 220, hers(up, -6, "Shut")], [460, 180, hers(down, -6, "Shut")], [900, 300, hers(null, 6, "Eyes")], [2400, 400, null]],
+        g: [[310, 220, his(up, 6, "Shut")], [530, 180, his(down, 6, "Shut")], [970, 300, his(null, -6, "Eyes")], [2400, 400, null]],
+        fx: [heart("heartA", 120, 50, 600, -29, -8, .81), heart("heartB", 215, 35, 780, 7, 2, .74), heart("heartA", 300, 45, 960, 32, 9, .81)],
+      };
+    })(),
+    // Khách chọn "Rất tiếc"
+    wow: (function () {
+      function hers(y, sy) { return { d: [-3, y, -1.5, sy], h: [-3, -3], f: [0, -3], l: [127, -258, 1], m: "Oh", e: "Wide" }; }
+      function his(y, sy) { return { d: [3, y, 1.5, sy], h: [3, -3], f: [0, -3], l: [137, -262, 1], r: [-131, 258, 1], m: "Oh", e: "Wide" }; }
+      return {
+        b: [[240, 160, hers(-10, 1.02)], [400, 160, hers(0, 1)], [1500, 300, { h: [5, 0], f: [6, 0], l: [133, -260, 1], m: "Oh", e: "Wide" }], [2700, 420, null]],
+        g: [[280, 160, his(-10, 1.02)], [440, 160, his(0, 1)], [1560, 300, { h: [-5, 0], f: [-6, 0], m: "Oh", e: "Wide" }], [2700, 420, null]],
+        fx: [],
+      };
+    })(),
+    // Che mắt. Số khuỷu lớn hơn 180 là cố ý: tay đi lên trước ngực mình, không quét sang người bên cạnh
+    hide: { b: [[0, 420, SHY.b]], g: [[90, 420, SHY.g]], fx: [] },
+    peepB: { b: [[0, 260, { h: [-1, 4], l: [169, -318, 1], r: [-106, 244, -176], f: [5, 1] }], [960, 220, SHY.b]], g: [], fx: [] },
+    peepG: { b: [], g: [[0, 260, { h: [1, 4], l: [171, -314, 1], r: [-118, 256, 1], f: [5, 1] }], [960, 220, SHY.g]], fx: [] },
   };
   var DOZE_LOOP = [2600, 4400];
 
@@ -410,19 +453,21 @@
     timers.forEach(clearTimeout);
     timers = [];
   }
-  function stop() {
+  function stop(ms) {
     var was = cur;
     clear();
+    clearTimeout(lowerTimer);
+    lowerTimer = 0;
     cur = null;
     asleep = false;
     if (was) rested(was);
     if (!root) return;
-    pose(null, null, 350, !!MOVES[was]);
+    pose(null, null, ms || (was === "hide" ? 380 : 350), !!MOVES[was]);
     fx.textContent = ""; // gỡ phần tử thì animation dừng theo
   }
   function hush() {
     clearTimeout(bubbleTimer);
-    if (bubble) bubble.classList.remove("show");
+    if (bubble) [bubble, hint].forEach(function (b) { b.classList.remove("show"); });
   }
   function speak(text, ms, low) {
     hush();
@@ -526,7 +571,16 @@
       later(DOZE_LOOP[1], breathe);
       return 0; // không tự xong: chờ wake()
     },
+    happy: feel("happy", { m: "Laugh", e: "Shut" }),
+    wow: feel("wow", { m: "Oh", e: "Wide" }),
   };
+  function feel(name, look) {
+    return function (still) {
+      if (!still) return play(MOVES[name]);
+      pose(look, look);
+      return 2000;
+    };
+  }
   function wave(out) {
     return function () {
       pose({ h: [-4, 0], l: [100, out ? 28 : 58, 1], m: "Laugh" }, { h: [4, 0], r: [-104, out ? -20 : -52, 1], m: "Laugh" }, 320);
@@ -544,11 +598,12 @@
     if (dismissed) return;
     if (!root || document.hidden) { pending = name; return; }
     pending = null;
-    stop();
-    if (blocked()) { update(); return; }
+    stop(name in FORM ? 240 : 0);
+    if (blocked() || shy()) { update(); return; }
     cur = name;
     baseY = window.scrollY;
     update();
+    if (cur !== name) return; // không có chỗ đứng
     later(ACTS[name](reduce.matches), done);
   }
   function done() { stop(); update(); }
@@ -558,12 +613,64 @@
   function tap() {
     if (asleep) { wake(); return; } // trình đọc màn hình bấm thẳng, không có pointerdown hay keydown
     // Chạm liên tục: diễn cho xong đã. Lần chạm vừa đánh thức búp bê cũng dừng ở đây, không tính vào vòng
-    if (TAPS.indexOf(cur) >= 0 || cur === "party" || cur === "bow" || cur === "doze") return;
+    if (TAPS.indexOf(cur) >= 0 || cur === "party" || cur === "bow" || cur === "doze" || cur in FORM) return;
     if (reduce.matches) { act("kiss"); return; } // chỉ có bóng thoại
     var name = TAPS[nextTap];
     act(name);
     if (cur === name) nextTap = (nextTap + 1) % TAPS.length;
   }
+
+  /* ---------------- Theo khách điền form (máy tính) ----------------
+     hide: che mắt khi con trỏ nằm trong ô chữ hoặc ô số · happy, wow: khách chọn tham dự hoặc không.
+     Ba động tác này không giữ búp bê đứng lại: che form thì búp bê vẫn ló đầu hoặc lặn xuống như lúc nghỉ. */
+  var FORM = { hide: true, happy: true, wow: true };
+  var LOWER_AFTER = 250;    // rời ô bao lâu mới bỏ tay, để chuyển thẳng sang ô khác tay vẫn giữ
+  var PEEP = [7000, 10000]; // cách nhau bao lâu thì một búp bê hé mắt, thay phiên
+  var lowerTimer = 0, hinted = false;
+  var answered = false; // form vừa báo kết quả: con trỏ còn trong ô cũng không che, tới khi khách bấm vào ô hoặc gõ tiếp
+
+  function writing(e) { return !!e && !!e.matches && e.matches(".form textarea, .form input:not([type=radio])"); }
+  function shy() { return !phone.matches && !answered && !document.hidden && writing(document.activeElement) && typing(); }
+  // Che mắt hoặc bỏ tay xuống cho khớp với con trỏ. Gọi ở cuối update()
+  function cover() {
+    var l = root.dataset.level;
+    if (shy() && (l === "up" || l === "peek")) {
+      clearTimeout(lowerTimer);
+      lowerTimer = 0;
+      if (cur !== "hide") hide();
+    } else if (cur === "hide" && !lowerTimer) lowerTimer = setTimeout(done, LOWER_AFTER);
+  }
+  function hide() {
+    stop();
+    hush();
+    cur = "hide";
+    if (reduce.matches) { pose(SHY.b, SHY.g); return; }
+    play(MOVES.hide);
+    later(rnd(PEEP[0], PEEP[1]), peep("peepG"));
+    // Bóng thoại: một lần mỗi lần mở trang. Đang che ô khách gõ thì để dành cho lần sau
+    if (hinted || meets(hint, document.activeElement)) return;
+    hinted = true;
+    hint.classList.add("show");
+    bubbleTimer = setTimeout(hush, 2200);
+  }
+  function peep(name) {
+    return function () {
+      if (root.dataset.level === "up") play(MOVES[name]);
+      later(rnd(PEEP[0], PEEP[1]), peep(name === "peepG" ? "peepB" : "peepG"));
+    };
+  }
+  function meets(a, b) {
+    var r = a.getBoundingClientRect(), q = b.getBoundingClientRect();
+    return q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top;
+  }
+  // Khách quay lại ô: bấm vào ô đang có con trỏ thì không có focusin, nên nghe cả hai
+  ["pointerdown", "input"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (!answered || !writing(e.target)) return;
+      answered = false;
+      if (root) update();
+    });
+  });
 
   /* ---------------- Động tác nghỉ ----------------
      Chỉ chạy khi búp bê đang đứng cả người và không diễn gì; bị cắt ngang bởi mọi động tác khác.
@@ -696,11 +803,12 @@
     return found;
   }
 
+  var HEIGHT = ["gone", "away", "peek", "up"]; // thấp đến cao
   function level() {
     if (blocked()) return "gone";
     if (cur === "party" || cur === "bow") return "up";
     if (phone.matches && typing() || keyboardOpen()) return "gone";
-    if (cur && !(cur in IDLE) || keyFocus()) return "up"; // động tác nghỉ không giữ búp bê đứng lại
+    if (cur && !(cur in IDLE || cur in FORM) || keyFocus()) return "up"; // động tác nghỉ không giữ búp bê đứng lại
     if (!(phone.matches && scrolled) && !covers(area(1, closeBtn.offsetWidth), true)) return "up";
     return covers(area(PEEK, 0), false) ? "away" : "peek";
   }
@@ -712,11 +820,12 @@
   function update() {
     if (!root) return;
     var l = level();
-    if (cur && (l === "gone" || l !== "up" && cur in IDLE)) stop();
+    if (cur && (l === "gone" || l !== "up" && cur in IDLE || l === "away" && cur in FORM)) { stop(); hush(); }
     if (l === "gone" && !dismissed) hush();
     root.dataset.level = l;
+    cover();
     // Tự trồi lên diễn ngay trên nút hay liên kết thì để chạm xuyên qua. Động tác do khách vừa chạm, hay lúc đứng nghỉ thì không cần
-    root.classList.toggle("pass", !!cur && TAPS.indexOf(cur) < 0 && !(cur in IDLE) && covers(area(1, closeBtn.offsetWidth), true, true));
+    root.classList.toggle("pass", !!cur && TAPS.indexOf(cur) < 0 && !(cur in IDLE || cur in FORM) && covers(area(1, closeBtn.offsetWidth), true, true));
     plan();
   }
 
@@ -740,22 +849,33 @@
   window.addEventListener("resize", settle);
   if (window.visualViewport) window.visualViewport.addEventListener("resize", update);
   // Chữ trong form đổi chỗ mà trang không cuộn: dòng báo đổi chữ, ô số lượng mở hoặc thu
-  document.addEventListener("wd:say", update);
+  document.addEventListener("wd:say", function (e) {
+    if (e.detail.kind) answered = true;
+    update();
+  });
   if (window.ResizeObserver) {
-    var formSize = new ResizeObserver(settle);
+    var formSize = new ResizeObserver(function () {
+      // Ô đang mở mà chạm búp bê thì nhường chỗ ngay, còn trồi lên lại thì chờ dừng hẳn
+      if (root && HEIGHT.indexOf(level()) < HEIGHT.indexOf(root.dataset.level)) update();
+      settle();
+    });
     document.querySelectorAll(".form").forEach(function (f) { formSize.observe(f); });
   }
 
   document.addEventListener("focusin", function (e) {
     if (!root || !e.target.closest(".form")) return;
-    if (cur && e.target.tagName !== "BUTTON") {
-      // Máy tính: búp bê diễn tiếp, trừ khi đang che form. Bóng thoại che form thì chỉ cất bóng thoại
+    answered = false;
+    if (cur && cur !== "hide" && e.target.tagName !== "BUTTON") {
+      // Máy tính: vào ô chữ thì che mắt (update). Vào hai ô chọn thì diễn tiếp, trừ khi đang che form. Bóng thoại che form thì chỉ cất bóng thoại
       if (phone.matches || keyboardOpen() || covers(area(1, closeBtn.offsetWidth), true)) { stop(); hush(); }
       else if (covers(bubble.getBoundingClientRect(), false)) hush();
     }
     update();
   });
-  document.addEventListener("focusout", settle);
+  document.addEventListener("focusout", function () {
+    if (cur === "hide") cover();
+    settle();
+  });
 
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
@@ -842,7 +962,14 @@
     else act(ON_ENTER[screenName]);
   });
   document.addEventListener("wd:lightbox", function (e) { lightbox = e.detail.open; update(); });
+  document.addEventListener("wd:attend", function (e) {
+    if (!root || phone.matches || document.hidden) return;
+    answered = writing(document.activeElement); // có trình duyệt không chuyển con trỏ sang ô chọn khi bấm chuột
+    hush();
+    act(e.detail.attend === "yes" ? "happy" : "wow");
+  });
   document.addEventListener("wd:rsvp", function (e) {
+    answered = true;
     // Màn cảm ứng: cất bàn phím để khách thấy búp bê
     var a = document.activeElement;
     if (window.matchMedia("(pointer: coarse)").matches && a && a.closest(".form")) a.blur();

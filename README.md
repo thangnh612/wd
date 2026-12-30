@@ -219,6 +219,9 @@ Tắt hẳn: `showDolls: false` trong `js/config.js`.
 | Vào Thông tin buổi tiệc | Chú rể chỉ tay, cô dâu nhìn theo và gật, "Hẹn bạn 14.03 nhé!" (ngày lấy từ `weddingDate`) |
 | Vào Our Love Story | Nghiêng đầu vào nhau, trái tim bay |
 | Vào Album | Tạo dáng, đèn flash nháy một lần, "Cười lên nào!" |
+| Con trỏ trong ô chữ hoặc ô số của form | Hai tay che mắt (`hide`), 7 – 10 giây một búp bê hé một mắt, thay phiên. Lần đầu có bóng thoại "Chúng mình không nhìn đâu!". Rời ô 250ms thì bỏ tay |
+| Chọn "Tất nhiên tôi sẽ tham dự" | Nhún lên, cười to, giơ tay, ba trái tim (`happy`) |
+| Chọn "Rất tiếc, tôi không thể tham dự" | Mắt mở to, miệng chữ "o", áp tay lên má rồi mỉm cười (`wow`) |
 | Gửi form xong | Tham dự: nhảy và tung hoa. Không tham dự: cúi chào cảm ơn. Gửi lỗi: không làm gì |
 | Khách chạm vào | Mỗi lần một động tác, lần lượt: hôn gió, xoay một vòng (`dance`), tung bó hoa (`toss`), thơm má (`cheek`), rồi quay lại từ đầu. Đang diễn thì bỏ qua lần chạm tiếp |
 | Đứng nghỉ, nhạc đang phát | Lắc lư, nốt nhạc bay (`music`). Diễn một lượt rồi nghỉ 15 – 20 giây; nhạc dừng thì dừng |
@@ -226,8 +229,12 @@ Tắt hẳn: `showDolls: false` trong `js/config.js`.
 | Khách để yên 60 giây | Gục đầu vào nhau ngủ (`doze`) tới khi khách chạm, cuộn, gõ phím hoặc rê chuột, rồi giật mình tỉnh dậy. Chạm lúc đang ngủ chỉ đánh thức |
 
 - Ba động tác nghỉ (`music`, `look`, `doze`) chỉ chạy khi búp bê đang đứng cả người, không tự trồi lên từ tư thế ló đầu. Mọi động tác khác đều cắt ngang được. Trên điện thoại búp bê thường chỉ ló đầu, nên ít thấy ba động tác này.
-- Bật "giảm chuyển động": không có động tác nghỉ; chạm vào chỉ hiện bóng thoại.
-- Chỉnh nhịp trong `js/dolls.js`: tư thế và mốc thời gian ở bảng `MOVES`, đường bay của bó hoa ở `TOSS` (đổi tư thế tung thì phải đo lại `x`, `y`), thứ tự khi chạm ở `TAPS`, khoảng nghỉ ở `IDLE`, `IDLE_GAP`, `DOZE_AFTER`.
+- `hide`, `happy`, `wow` chỉ có trên máy tính (trên 700px) và không giữ búp bê đứng lại: che form thì vẫn ló đầu hoặc lặn xuống. Đang ló đầu thì che mắt nhưng không hé.
+- Gửi xong, gửi lỗi hoặc thiếu ô thì búp bê không che mắt dù con trỏ còn trong ô, tới khi khách bấm vào ô hoặc gõ tiếp.
+- Bóng thoại lúc che mắt hiện một lần mỗi lần mở trang, có `aria-hidden` để trình đọc màn hình không đọc chen lúc khách đang gõ. Nếu đang che đúng ô khách gõ thì chờ lần che mắt sau.
+- Số khuỷu lớn hơn 180 trong `SHY` và `wow` là cố ý. Đổi về góc tương đương nhỏ hơn thì tay chú rể quét ngang người cô dâu.
+- Bật "giảm chuyển động": không có động tác nghỉ; chạm vào chỉ hiện bóng thoại; che mắt thì đổi thẳng tư thế, không hé, không bóng thoại; chọn tham dự thì chỉ đổi nét mặt 2 giây.
+- Chỉnh nhịp trong `js/dolls.js`: tư thế và mốc thời gian ở bảng `MOVES`, đường bay của bó hoa ở `TOSS` (đổi tư thế tung thì phải đo lại `x`, `y`), thứ tự khi chạm ở `TAPS`, khoảng nghỉ ở `IDLE`, `IDLE_GAP`, `DOZE_AFTER`, nhịp che mắt ở `LOWER_AFTER`, `PEEP`.
 - Điện thoại: cuộn trang thì chỉ ló đầu; chỗ dừng có chữ hay liên kết bên dưới thì lặn hẳn. Đang nhập form thì ẩn.
 - Máy tính (trên 700px): đang nhập form thì búp bê vẫn ở lại, chỉ thu xuống khi che chữ, liên kết hoặc ô nhập. Màn thấp từ 500px trở xuống (điện thoại xoay ngang) tính như điện thoại.
 - Dòng báo của form đổi chữ, hoặc ô số lượng mở hay thu, thì búp bê tính lại chỗ đứng. Riêng lúc ăn mừng và cúi chào sau khi gửi thì diễn hết rồi mới tính lại.

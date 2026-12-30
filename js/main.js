@@ -407,6 +407,7 @@
     if (e.target.name !== "attend") return;
     fieldset.classList.remove("err");
     syncCount();
+    fire("attend", { attend: e.target.value });
   });
   window.addEventListener("pageshow", syncCount); // tải lại hoặc quay lại trang: trình duyệt có thể tự chọn lại như cũ
   if (guest) nameEl.value = guest;
