@@ -102,14 +102,14 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 
 | Màn | Nền | Nền sau cụm phong bì | Hoa trang trí |
 |---|---|---|---|
-| Trang chính | `nen-hoa-dao` | nối tiếp nền trên | Hai cành `sprig-green` sau khung tên |
+| Trang chính | `nen-hong`, dùng chung cho máy tính và điện thoại | nối tiếp nền trên | Hai cành `sprig-green` sau khung tên |
 | Buổi tiệc | `nen-tulip`, chữ nằm trên tấm thiệp; từ lịch tiệc trở xuống là nền giấy `bg-paper` | nền giấy `bg-paper` | `bouquet` cạnh bàn tiệc (chỉ máy tính) |
 | Our Love Story | `bg-floral` phủ lớp kem | nối tiếp nền trên | `raceme` ở hai góc trên, `blossom` quanh trái tim, `lily` ở góc khung thư, `orchid` hai bên khung (chỉ máy tính) |
 | Album | `nen-hoa-hong` cho phần đầu và chương 1, `nen-bo-hoa` cho chương 2 | nối tiếp `nen-bo-hoa` của chương 2 | Ở mép ảnh lớn: `bouquet` (02), `orchid` (11), `lily` (17, 20), `sprig-green` sau khung (20) |
 
 - Hoa trang trí là các thẻ `<i class="d-*">`, ảnh và vị trí nằm ở nhóm `.d-*` trong `css/style.css`. Tất cả đứng yên, không nhận chạm, nằm sau nội dung; riêng `.d-lily` nằm trên góc khung thư và `.d-a02`, `.d-a11`, `.d-a17`, `.d-a20` nằm trên mép ảnh Album.
 - Ảnh đều là nền CSS nên chỉ tải khi mở màn chứa nó. Đổi sang thẻ `<img>` thì phải có `loading="lazy"`, nếu không ảnh sẽ tải ngay từ cảnh mở đầu.
-- `nen-hoa-dao` và `bg-floral` lặp liền cả hai chiều. `nen-hoa-hong` và `nen-bo-hoa` chỉ lặp liền theo chiều dọc, nên `--chintz` phải luôn rộng ít nhất bằng trang, kể cả trên 1640px.
+- `nen-hong` và `bg-floral` lặp liền cả hai chiều. `nen-hoa-hong` và `nen-bo-hoa` chỉ lặp liền theo chiều dọc, nên `--chintz` phải luôn rộng ít nhất bằng trang, kể cả trên 1640px.
 - Phần đầu Album và chương 1 nằm chung trong `.roses` để nền chạy liền. Đừng đặt nền riêng cho từng phần.
 - Nền chạy liền xuống cụm phong bì vì nằm ở khối bọc chung `#content`, đổi theo `data-at` (tên màn, `js/main.js` gắn khi đổi màn). Đừng đặt nền riêng cho `.home`, `.love`, `.chap-2` hay `.cluster`, hoa văn sẽ lệch ở chỗ giáp.
 - Album: `#content` là lưới, `.bouquets` trải từ chương 2 (hàng 3) tới hết cụm phong bì (hàng 4). Thêm phần mới vào màn này thì sửa số hàng theo.
@@ -247,7 +247,7 @@ Tắt hẳn: `showDolls: false` trong `js/config.js`.
 | Ảnh | Nguồn |
 |---|---|
 | Hoa, phong bì, khung, mèo, bàn tiệc, nền, tranh bìa | Xuất từ PDF của Canva kèm lớp trong suốt |
-| `nen-hoa-dao` | Ghép lặp từ một pin Pinterest: https://www.pinterest.com/pin/873909502720991039/. **Chưa xác minh bản quyền** |
+| `nen-hong` | Một pin Pinterest, đã đổi nền sang kem, làm nhạt và thay các bông bị cắt ở mép: https://www.pinterest.com/pin/118149190220179699/. **Chưa xác minh bản quyền** |
 | `nen-tulip` | "Tulip", 1875, Cleveland Museum of Art, CC0: https://clevelandart.org/art/1937.579 |
 | `nen-hoa-hong` | "Glazed Chintz Fragment", khoảng 1830, Cleveland Museum of Art, CC0: https://clevelandart.org/art/1928.210 |
 | `nen-bo-hoa` | "Glazed Chintz Fragment", khoảng 1830, Cleveland Museum of Art, CC0: https://clevelandart.org/art/1928.211 |
