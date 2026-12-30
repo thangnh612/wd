@@ -229,6 +229,7 @@ Tắt hẳn: `showDolls: false` trong `js/config.js`.
 Cách hoạt động:
 - Cảnh mở đầu không có nhạc. Nhạc bắt đầu khi khách bấm con dấu, âm lượng tăng dần trong 1.5s và lặp lại liên tục.
 - Nút tròn góc dưới phải dùng để tắt/bật.
+- Điện thoại (≤ 700px): cuộn xuống quá 24px thì nút mờ đi để không che chữ, nhạc vẫn phát. Cuộn lên 8px, về gần đầu trang hoặc tới cuối trang thì nút hiện lại. Tab tới nút thì nút luôn hiện.
 - Nhạc tự dừng khi khách chuyển tab hoặc khoá màn hình, và phát lại khi quay về.
 - Nếu không tìm thấy file nhạc, nút tự ẩn và trang vẫn chạy bình thường.
 - Mở thẳng một màn bằng hash thì nhạc không tự phát: trình duyệt chỉ cho phát sau khi khách bấm.

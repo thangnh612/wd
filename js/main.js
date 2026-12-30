@@ -97,6 +97,26 @@
     setTimeout(function () { musicBtn.classList.add("show"); }, reduceMotion ? 0 : delay);
   }
 
+  /* Điện thoại: khách cuộn xuống đọc thì nút nhạc mờ đi để không che chữ (.tuck, chỉ có tác dụng từ 700px
+     trở xuống, xem css/style.css). turnY: chỗ đổi chiều cuộn gần nhất */
+  var turnY = 0, tucked = false;
+  function tuckMusic(on) {
+    tucked = on;
+    turnY = window.scrollY;
+    if (on) musicBtn.classList.add("quick"); // từ đây ẩn hiện trong .25s, lần hiện đầu tiên vẫn .6s
+    musicBtn.classList.toggle("tuck", on);
+  }
+  window.addEventListener("scroll", function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var y = Math.max(0, Math.min(window.scrollY, max)); // iOS kéo quá mép
+    var atEnd = y >= max - 4;
+    if (tucked) {
+      if (atEnd || turnY - y >= 8 || (y < turnY && y <= 80)) tuckMusic(false);
+      else turnY = Math.max(turnY, y);
+    } else if (!atEnd && y - turnY > 24) tuckMusic(true);
+    else turnY = Math.min(turnY, y);
+  }, { passive: true });
+
   /* ---------------- Chuyển màn bằng hash ----------------
      Không có hash → bìa. #noi-dung và hash lạ → Trang chính. */
   var HOME = "trang-chinh";
@@ -178,6 +198,7 @@
   function restoreScroll() {
     clearTimeout(scrollTimer);
     window.scrollTo(0, (history.state && history.state.y) || 0);
+    tuckMusic(false); // trang tự cuộn, không phải khách
   }
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.addEventListener("scroll", function () {
@@ -204,6 +225,7 @@
         greet = true;
         render();
         window.scrollTo(0, 0);
+        tuckMusic(false);
         startEntrance();
       }, reduceMotion ? 0 : 1250),
     ];

@@ -808,6 +808,10 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
   .opt { padding: 10px 14px; min-height: 60px; }
   .send { font-size: 18px; }
 
+  /* Nút nhạc mờ đi khi khách cuộn xuống đọc (js/main.js). Không dùng visibility để bàn phím vẫn tới được */
+  .music-btn.quick { transition-duration: .25s; }
+  .music-btn.tuck:not(:focus-visible) { opacity: 0; pointer-events: none; }
+
   .wish-sec { grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 48px 12px; }
   .wish-sec h2 { margin-top: 0; text-align: center; }
   .wish-card { padding: 22px 16px; font-size: 16px; }
