@@ -5,7 +5,6 @@
 :root {
   --ink: #3b2c20;
   --brown: #574636;
-  --sand: #e3dbce;
   --rose: #8f3a55;
   --ease-out: cubic-bezier(.22, .61, .36, 1);
 }
@@ -500,16 +499,17 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 .cat-o { left: calc(50% + 376 * var(--u)); top: calc(-86 * var(--u)); width: calc(283 * var(--u)); }
 .card {
   position: relative; width: min(692px, 100%); margin: 0 auto; padding: 56px 58px 48px;
-  background: var(--brown); color: #fff; border-radius: 84px;
+  background: #fffdf8; color: var(--brown); border: 1px solid #dba9b3; border-radius: 84px; box-shadow: 0 8px 26px rgba(84, 52, 40, .16);
 }
+.card::after { content: ""; position: absolute; inset: 10px; border: 1px solid #e9cbd0; border-radius: 74px; pointer-events: none; }
 .card h2 { font-size: 42px; text-align: center; }
 .lead { margin: 26px 0 30px; font: 500 21px/1.45 "Ysabeau", Arial, sans-serif; text-align: center; text-wrap: balance; }
 
-.form { font: 400 18px/1.4 "Space Grotesk", Arial, sans-serif; --line: rgba(255, 255, 255, .6); --err: #ffb3a6; }
+.form { font: 400 18px/1.4 "Space Grotesk", Arial, sans-serif; --line: #a08672; --err: #b3261e; }
 .lbl { display: block; margin-bottom: 12px; }
 .form input[type="text"], .form input[type="number"], .form textarea {
   display: block; width: 100%; height: 56px; padding: 0 16px;
-  font: inherit; color: inherit; background: transparent;
+  font: inherit; color: inherit; background: #fff;
   border: 1px solid var(--line); border-radius: 10px;
   transition: border-color .25s, background-color .25s; -moz-appearance: textfield; appearance: none;
 }
@@ -519,27 +519,27 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 .form input:disabled { opacity: .45; }
 .form .err { border-color: var(--err); box-shadow: 0 0 0 1px var(--err); }
 fieldset { min-width: 0; margin: 32px 0; }
-.opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 68px; margin-bottom: 12px; padding: 10px 20px; background: #6d5c4d; border-radius: 10px; cursor: pointer; transition: background-color .25s; }
-.opt:hover { background: #786757; }
+.opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 68px; margin-bottom: 12px; padding: 10px 20px; background: #f8ecec; border-radius: 10px; cursor: pointer; transition: background-color .25s; }
+.opt:hover { background: #f3e0e0; }
 .opt input { position: absolute; opacity: 0; pointer-events: none; }
-.box { flex: none; position: relative; width: 24px; height: 24px; border: 1.5px solid #fff; border-radius: 6px; }
-.box::after { content: ""; position: absolute; inset: 4px; background: #fff; border-radius: 2px; transform: scale(0); transition: transform .25s var(--ease-out); }
+.box { flex: none; position: relative; width: 24px; height: 24px; border: 1.5px solid var(--brown); border-radius: 6px; background: #fff; }
+.box::after { content: ""; position: absolute; inset: 4px; background: var(--brown); border-radius: 2px; transform: scale(0); transition: transform .25s var(--ease-out); }
 .opt input:checked + .box::after { transform: scale(1); }
-.opt input:focus-visible + .box { outline: 2px solid #fff; outline-offset: 3px; }
-fieldset.err { border: 0; box-shadow: none; }
+.opt input:focus-visible + .box { outline: 2px solid var(--brown); outline-offset: 3px; }
+.form fieldset.err { border: 0; box-shadow: none; }
 fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 .send {
   display: block; width: 100%; min-height: 60px; margin-top: 28px; padding: 8px 16px;
-  font: inherit; font-size: 20px; font-weight: 500; color: var(--ink); background: var(--sand);
+  font: inherit; font-size: 20px; font-weight: 500; color: #fffdf8; background: var(--brown);
   border: 0; border-radius: 999px; cursor: pointer; transition: transform .2s, background-color .25s, opacity .25s;
 }
-.send:hover { background: #f1ece2; }
+.send:hover { background: #6a5746; }
 .send:active { transform: scale(.98); }
-.send:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.send:focus-visible { outline: 2px solid var(--brown); outline-offset: 3px; }
 .send[disabled] { opacity: .6; cursor: progress; }
 .msg { min-height: 1.4em; margin-top: 12px; font-size: 16px; text-align: center; }
-.msg.ok { color: #dcebcb; }
-.msg.bad { color: #ffc9bf; }
+.msg.ok { color: #3e6128; }
+.msg.bad { color: #9c241c; }
 
 /* ---------- Màn 2: Lời chúc ---------- */
 .wish-sec {
@@ -554,8 +554,6 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 .wish-card input + .lbl, .wish-card textarea + .lbl { margin-top: 24px; }
 .wish-card .send { background: var(--ink); color: #fff; }
 .wish-card .send:hover { background: #55412f; }
-.wish-card .msg.ok { color: #3e6128; }
-.wish-card .msg.bad { color: #9c241c; }
 
 /* ---------- Màn 3: Our Love Story ---------- */
 .love {
@@ -802,6 +800,7 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
   .cat-b { left: 40px; top: 58px; width: 104px; }
   .cat-o { right: 42px; top: 58px; width: 138px; }
   .card { padding: 58px 20px 28px; border-radius: 48px; }
+  .card::after { inset: 8px; border-radius: 40px; }
   .card h2 { font-size: 29px; }
   .lead { margin: 16px 0 24px; font-size: 18px; }
   .form { font-size: 17px; }
