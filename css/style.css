@@ -345,7 +345,8 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 .cl-cv a[aria-current]::before { cursor: default; }
 .photo { pointer-events: none; transition: filter .4s ease; }
 .mv {
-  position: relative; display: block; transform-origin: var(--ox, 50%) var(--oy, 50%);
+  display: flow-root; /* giữ lề âm của .stk ở trong, nếu không .mv và bóng .sh bị kéo lệch lên */
+  position: relative; transform-origin: var(--ox, 50%) var(--oy, 50%);
   transform: translateY(calc(var(--on, 0) * var(--lift) + var(--press, 0) * 2.5%)) rotate(calc(var(--on, 0) * var(--tilt)))
     scale(calc(1 + var(--on, 0) * var(--grow) - var(--press, 0) * .09));
   transition: transform .5s var(--spring);
@@ -363,6 +364,10 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 .lay { position: relative; }
 .lay ~ .mv, .mv ~ .lay { position: absolute; left: 0; top: 0; width: 100%; }
 .mv .art { position: relative; }
+/* Hình sticker (stk-*.webp) có lề trống 48px mỗi phía, tính trên hình lớn, để chứa viền trắng và bóng vẽ sẵn.
+   --pf = 48 / bề ngang của hình khi chưa có lề. Hình nới ra đúng phần lề nên --x, --y, --w và vùng bấm tính theo hình chưa có lề.
+   Phải đứng sau các quy tắc width: 100% ở trên. */
+.cl-cv .stk { max-width: none; height: auto; width: calc(var(--w) * var(--k) * (1 + 2 * var(--pf))); margin: calc(var(--w) * var(--k) * -1 * var(--pf)); }
 .mv .sh {
   position: absolute; left: 0; top: 0; opacity: calc(var(--on, 0) * .5);
   transform: translate(1.5%, 6%); filter: brightness(0) sepia(1) blur(calc(13 * var(--k)));
@@ -387,8 +392,9 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 .cl-cv a[aria-current] .ln { text-decoration-color: transparent; }
 .photo img { transition: transform .5s var(--spring); }
 .c-lily, .c-lily2, .c-bouquet, .c-orchid { transform: rotate(calc(var(--sw, 0) * 1deg)); transition: transform 1.3s var(--sway); }
-.c-bouquet { transform-origin: 55% 95%; }
-.c-orchid { transform-origin: 60% 4%; }
+/* Tâm đung đưa, đã tính cả lề trống của sticker */
+.c-bouquet { transform-origin: 54.3% 91.8%; }
+.c-orchid { transform-origin: 57.3% 8.3%; }
 
 .cl-cv a:focus-visible .word { outline: 3px solid #6b1231; outline-offset: calc(8 * var(--k)); box-shadow: 0 0 0 calc(8 * var(--k)) rgba(255, 255, 255, .45); }
 .cl-cv a:not([aria-current]):focus-visible { --on: 1; }
@@ -419,19 +425,19 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 .cl-cv a.press:not([aria-current]) { --press: 1; }
 .cl-cv a.press .mv { transition-duration: .12s; transition-timing-function: ease-out; }
 
-.c-env     { --x: 279.5; --y: .5;    --w: 550.5; --fs: 52; --lift: -11%; --tilt: -1.5deg; --grow: .08; --ox: 48%; --oy: 45%;
+.c-env     { --x: 279.5; --y: .5;    --w: 550.5; --pf: .0436; --fs: 52; --lift: -11%; --tilt: -1.5deg; --grow: .08; --ox: 48%; --oy: 45%;
   --hit: polygon(0 38%, 14% 27%, 14% 12%, 48% 0, 84% 12%, 84% 27%, 100% 38%, 100% 100%, 0 100%); }
 .c-env .word   { left: 48%; top: 39.7%; }
-.c-p1      { --x: 2;     --y: 218.5; --w: 344.5; --fix: 17.9deg; --hit: polygon(0 19%, 62% 0, 100% 80%, 32% 100%); }
-.c-lily    { --x: 211.5; --y: 231;   --w: 137; }
-.c-p2      { --x: 147.5; --y: 535.5; --w: 256.5; }
-.c-orchid  { --x: .5;    --y: 506;   --w: 130; }
-.c-lily2   { --x: 98;    --y: 510;   --w: 114; }
-.c-p3      { --x: 871.5; --y: 284;   --w: 255.5; --fix: -8.1deg; --hit: polygon(13% 0, 100% 9%, 87% 100%, 0 91%); }
-.c-bouquet { --x: 658;   --y: 31.5;  --w: 308.5; }
-.c-pink    { --x: 393;   --y: 562.5; --w: 394;   --fs: 52; --lift: -4%; --tilt: -2.5deg; --grow: .1; }
+.c-p1      { --x: 2;     --y: 218.5; --w: 344.5; --pf: .0697; --fix: 17.9deg; --hit: polygon(0 19%, 62% 0, 100% 80%, 32% 100%); }
+.c-lily    { --x: 211.5; --y: 231;   --w: 137; --pf: .1752; }
+.c-p2      { --x: 147.5; --y: 535.5; --w: 256.5; --pf: .0936; }
+.c-orchid  { --x: .5;    --y: 506;   --w: 130; --pf: .1846; }
+.c-lily2   { --x: 98;    --y: 510;   --w: 114; --pf: .1752; }
+.c-p3      { --x: 871.5; --y: 284;   --w: 255.5; --pf: .0939; --fix: -8.1deg; --hit: polygon(13% 0, 100% 9%, 87% 100%, 0 91%); }
+.c-bouquet { --x: 658;   --y: 31.5;  --w: 308.5; --pf: .0778; }
+.c-pink    { --x: 393;   --y: 562.5; --w: 394; --pf: .0609; --fs: 52; --lift: -4%; --tilt: -2.5deg; --grow: .1; }
 .c-pink .word  { left: 48%; top: 52%; }
-.c-green   { --x: 667;   --y: 529.5; --w: 496.5; --fs: 52; --lift: -5%; --tilt: 2.5deg; --grow: .1; --ox: 25%;
+.c-green   { --x: 667;   --y: 529.5; --w: 496.5; --pf: .0483; --fs: 52; --lift: -5%; --tilt: 2.5deg; --grow: .1; --ox: 25%;
   --hit: polygon(0 32%, 14% 8%, 33% 22%, 50% 12%, 85% 0, 100% 8%, 100% 70%, 60% 88%, 22% 100%, 14% 62%); }
 .c-green .word { left: 57%; top: 48.5%; --rot: -14deg; }
 .home-link {
@@ -786,7 +792,7 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
   .cl-cv, .on-home .cl-cv { --k: calc(100vw / 390); width: calc(390 * var(--k)); height: calc(790 * var(--k)); }
   @supports (width: 1cqw) { .cl-cv, .on-home .cl-cv { --k: calc(100cqw / 390); } }
   .c-env     { --x: 34;  --y: 0;   --w: 300; --fs: 29; }
-  .c-bouquet { --x: 256; --y: 14;  --w: 134; }
+  .c-bouquet { --x: 252; --y: 14;  --w: 134; } /* chừa mép phải cho viền trắng */
   .c-p1      { --x: 4;   --y: 268; --w: 138; }
   .c-lily    { --x: 92;  --y: 262; --w: 58; }
   .c-p3      { --x: 262; --y: 282; --w: 122; }

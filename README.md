@@ -23,7 +23,11 @@ Tất cả nằm trong một `index.html`. Đổi màn bằng hash nên nhạc k
 | `#chuyen-tinh` | Our Love Story (trái tim 21 ảnh) |
 | `#album` | Album 20 ảnh, chia hai chương |
 
-Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung cho cả 4 màn.
+Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung cho cả 4 màn. Hình trong cụm là bộ sticker `stk-*.webp`:
+
+- Viền trắng và bóng vẽ sẵn trong hình (ba khung ảnh chỉ có bóng). Mỗi hình lớn có lề trống 48px mỗi phía để chứa phần này; class `.stk` nới hình ra đúng phần lề.
+- `--x`, `--y`, `--w` và vùng bấm trong `css/style.css` tính theo hình chưa có lề. Đổi hình thì sửa `--pf` = 48 / bề ngang hình chưa có lề.
+- Bóng khi rê chuột (`img.sh`) vẫn dùng `env-card`, `card-pink`, `card-green` không có viền. Hoa trang trí ở các màn dùng `lily`, `orchid`, `bouquet` cũng không viền.
 
 ## Cấu trúc
 
