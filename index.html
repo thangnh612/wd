@@ -140,8 +140,13 @@
               <label class="opt"><input type="radio" name="attend" value="yes" required><span class="box"></span>Tất nhiên tôi sẽ tham dự</label>
               <label class="opt"><input type="radio" name="attend" value="no"><span class="box"></span>Rất tiếc, tôi không thể tham dự</label>
             </fieldset>
-            <label class="lbl" for="f-count">Số lượng người tham dự</label>
-            <input id="f-count" name="guests" type="number" inputmode="numeric" min="1" max="20">
+            <!-- Chỉ mở khi khách chọn "Tất nhiên" (js/main.js) -->
+            <div class="count">
+              <div class="count-in">
+                <label class="lbl" for="f-count">Số lượng người tham dự</label>
+                <input id="f-count" name="guests" type="number" inputmode="numeric" min="1" max="20" required disabled>
+              </div>
+            </div>
             <button type="submit" class="send">Gửi thông tin xác nhận</button>
             <p class="msg" role="status" aria-live="polite"></p>
           </form>

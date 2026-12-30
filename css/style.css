@@ -529,9 +529,15 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 .form textarea { height: auto; min-height: 92px; padding: 12px 16px; resize: vertical; }
 .form input::-webkit-outer-spin-button, .form input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .form input:focus, .form textarea:focus { outline: 2px solid currentColor; outline-offset: 1px; }
-.form input:disabled { opacity: .45; }
 .form .err { border-color: var(--err); box-shadow: 0 0 0 1px var(--err); }
 fieldset { min-width: 0; margin: 32px 0; }
+/* Ô số lượng: đóng thì cao 0 và ẩn với bàn phím, trình đọc màn hình. Lề âm bù cho khoảng cách trong .count-in
+   để lúc đóng không dư khoảng trống. .count-in cắt phần thừa nên chừa 4px cho viền focus và viền lỗi */
+.count { display: grid; grid-template-rows: 0fr; margin: -24px -4px -4px; visibility: hidden; opacity: 0; transition: grid-template-rows .3s ease, opacity .3s ease, visibility 0s .3s; }
+.count.open { grid-template-rows: 1fr; visibility: visible; opacity: 1; transition-delay: 0s; }
+.count-in { min-height: 0; overflow: hidden; padding: 0 4px; }
+.count-in .lbl { margin-top: 24px; }
+.count-in input { margin-bottom: 4px; }
 .opt { position: relative; display: flex; align-items: center; gap: 12px; min-height: 68px; margin-bottom: 12px; padding: 10px 20px; background: #f8ecec; border-radius: 10px; cursor: pointer; transition: background-color .25s; }
 .opt:hover { background: #f3e0e0; }
 .opt input { position: absolute; opacity: 0; pointer-events: none; }

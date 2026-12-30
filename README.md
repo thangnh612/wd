@@ -173,6 +173,12 @@ Nằm ở màn Buổi tiệc, cấu hình trong mục `event` của `js/config.j
 - Ảnh cầu thang (05) canh theo đáy để không cắt đuôi váy.
 - Hai chương không có tiêu đề trên trang, chỉ phân biệt bằng nền hoa và dải nghỉ. Tên cho trình đọc màn hình nằm ở `aria-label` của `.chap-1`, `.chap-2`.
 
+## Form xác nhận tham dự
+
+- Ô "Số lượng người tham dự" chỉ mở khi khách chọn "Tất nhiên tôi sẽ tham dự". Lúc đóng, phím Tab và trình đọc màn hình bỏ qua ô này.
+- Đổi sang "Rất tiếc" thì ô thu lại, số đã nhập bị xoá, Google Sheet nhận số người là 0.
+- Đóng mở bằng class `.open` của `.count` trong `css/style.css`; `syncCount()` trong `js/main.js` đặt class này theo lựa chọn hiện tại. Gửi thành công thì form được xoá trắng nên ô đóng lại.
+
 ## Form lời chúc
 
 Đang tắt (`showWishes: false`). Chỉ bật sau khi triển khai bản `Code.gs` mới, xem `apps-script/README.md`. Với bản cũ, lời chúc bị mất mà khách vẫn thấy báo thành công.

@@ -675,18 +675,20 @@
   }
 
   // Có chữ, liên kết hay ô nhập nào nằm dưới khung r không. photos: tính cả ảnh bấm được; noText: bỏ qua chữ
+  // Ô số lượng đang đóng vẫn có toạ độ dù không nhìn thấy, nên bỏ qua
   function covers(r, photos, noText) {
     function over(q) { return q.width > 0 && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }
+    function shut(e) { return !!e.closest(".count:not(.open)"); }
     var found = false;
     document.querySelectorAll(".screen:not([hidden]) > *, .cluster").forEach(function (part) {
       if (found || !over(part.getBoundingClientRect())) return;
       found = Array.prototype.some.call(part.querySelectorAll("a, button, input, textarea, label"), function (e) {
-        return (photos || !e.hasAttribute("data-full")) && over(e.getBoundingClientRect());
+        return (photos || !e.hasAttribute("data-full")) && over(e.getBoundingClientRect()) && !shut(e);
       });
       if (noText) return;
       var walk = document.createTreeWalker(part, NodeFilter.SHOW_TEXT), range = document.createRange(), n;
       while (!found && (n = walk.nextNode())) {
-        if (!n.data.trim() || !over(n.parentElement.getBoundingClientRect())) continue;
+        if (!n.data.trim() || !over(n.parentElement.getBoundingClientRect()) || shut(n.parentElement)) continue;
         range.selectNodeContents(n);
         found = Array.prototype.some.call(range.getClientRects(), over);
       }

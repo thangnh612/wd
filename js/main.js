@@ -390,17 +390,24 @@
   var say = sayIn(form);
   var nameEl = form.elements.name;
   var countEl = form.elements.guests;
+  var countBox = form.querySelector(".count");
   var fieldset = form.querySelector("fieldset");
   var STORE_KEY = "rsvp-sent";
 
+  function attending() { return (form.querySelector('input[name="attend"]:checked') || {}).value; }
+  // Ô số lượng chỉ mở khi chọn "Tất nhiên". Khoá ô để phím Tab bỏ qua ngay, không chờ thu xong
+  function syncCount() {
+    var yes = attending() === "yes";
+    countBox.classList.toggle("open", yes);
+    countEl.disabled = !yes;
+    if (!yes) { countEl.value = ""; countEl.classList.remove("err"); }
+  }
   form.addEventListener("change", function (e) {
-    if (e.target.name === "attend") {
-      fieldset.classList.remove("err");
-      var no = e.target.value === "no";
-      countEl.disabled = no;
-      if (no) { countEl.value = ""; countEl.classList.remove("err"); }
-    }
+    if (e.target.name !== "attend") return;
+    fieldset.classList.remove("err");
+    syncCount();
   });
+  window.addEventListener("pageshow", syncCount); // tải lại hoặc quay lại trang: trình duyệt có thể tự chọn lại như cũ
   if (guest) nameEl.value = guest;
   clearErrOnInput(nameEl);
   clearErrOnInput(countEl);
@@ -412,7 +419,7 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var name = nameEl.value.trim();
-    var attend = (form.querySelector('input[name="attend"]:checked') || {}).value;
+    var attend = attending();
     var guests = parseInt(countEl.value, 10);
     var ok = true;
 
@@ -427,8 +434,15 @@
       guests: attend === "yes" ? String(guests) : "0",
     }, function () {
       say("Cảm ơn bạn! Chúng mình đã nhận được xác nhận.", "ok");
+      // Gửi bằng Enter trong ô số lượng: ô sắp ẩn nên chuyển focus sang nút gửi
+      var inCount = document.activeElement === countEl;
       form.reset();
-      countEl.disabled = false;
+      syncCount();
+      if (inCount) {
+        var btn = form.querySelector(".send");
+        btn.disabled = false;
+        btn.focus({ preventScroll: true });
+      }
       try { localStorage.setItem(STORE_KEY, "1"); } catch (_) {}
       fire("rsvp", { attend: attend });
     });
