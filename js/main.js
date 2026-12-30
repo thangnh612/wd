@@ -366,6 +366,7 @@
     return function (text, kind) {
       msg.textContent = text;
       msg.className = "msg" + (kind ? " " + kind : "");
+      fire("say", { kind: kind || "" });
     };
   }
   function send(form, say, data, onOk) {

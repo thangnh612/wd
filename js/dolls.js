@@ -1,6 +1,6 @@
 /* Búp bê cô dâu, chú rể ở góc trái dưới. Bật/tắt bằng showDolls trong js/config.js.
    Nghe sự kiện do main.js phát trên document, lỗi ở đây không ảnh hưởng phần còn lại:
-   wd:opening (bấm phong bì) · wd:screen {name, greet, entering} · wd:entered {name} · wd:rsvp {attend} · wd:lightbox {open}
+   wd:opening (bấm phong bì) · wd:screen {name, greet, entering} · wd:entered {name} · wd:say {kind} (dòng báo của form đổi chữ) · wd:rsvp {attend} · wd:lightbox {open}
    Ngoài ra đọc trạng thái phát của #bgMusic, và nghe thao tác của khách khi búp bê đứng nghỉ. */
 (function () {
   "use strict";
@@ -739,6 +739,12 @@
   }, { passive: true });
   window.addEventListener("resize", settle);
   if (window.visualViewport) window.visualViewport.addEventListener("resize", update);
+  // Chữ trong form đổi chỗ mà trang không cuộn: dòng báo đổi chữ, ô số lượng mở hoặc thu
+  document.addEventListener("wd:say", update);
+  if (window.ResizeObserver) {
+    var formSize = new ResizeObserver(settle);
+    document.querySelectorAll(".form").forEach(function (f) { formSize.observe(f); });
+  }
 
   document.addEventListener("focusin", function (e) {
     if (!root || !e.target.closest(".form")) return;
