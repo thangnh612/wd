@@ -8,7 +8,6 @@
   var IMG_WAIT = 1200; // ms: chờ ảnh của phần có hiệu ứng, quá thì chạy luôn
   var LIMIT = 5500;    // ms: quá mốc này thì về thẳng trạng thái cuối
 
-  var SOFT = "ease-in-out";
   var FADE = [{ opacity: 0 }, { opacity: 1 }];
   var LABEL = [{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }];
   // Tấm thiệp có sẵn translateX(-50%) để nằm giữa
@@ -23,13 +22,6 @@
     { opacity: 1, filter: FADED, offset: .18 },
     { opacity: 1, filter: "sepia(0) contrast(1) brightness(1)" },
   ];
-  // d: 1 hoặc -1, chiều xoay
-  function drop(d) {
-    function at(y, r, offset, easing) {
-      return { transform: "translateY(" + y + "%) rotate(" + r * d + "deg)", offset: offset, easing: easing };
-    }
-    return [at(-125, 0, 0, "cubic-bezier(.3,.6,.35,1)"), at(2, 4, .34, SOFT), at(0, -3, .52, SOFT), at(0, 1.7, .7, SOFT), at(0, -.7, .86, SOFT), at(0, 0, 1, SOFT)];
-  }
   function rise() {
     return [
       { opacity: 0, transform: "translateY(" + Math.round(window.innerHeight * .09) + "px)" },
@@ -51,10 +43,7 @@
       add(".save", UNFOLD, 100, 800, "cubic-bezier(.3,.7,.25,1)", { pseudo: "::after" });
       add(".save .rv", FADE, 450, 450, "ease-out", { all: true });
     },
-    "chuyen-tinh": function (add) {
-      // Nhánh thứ i trong mỗi bên: từ mép ngoài vào giữa
-      add(".d-hang i", function (i) { return drop(i % 2 ? -1 : 1); }, function (i) { return 100 + i % 4 * 90; }, 2600, "linear", { wait: true });
-    },
+    "chuyen-tinh": function () {}, // chỉ hiện dần như phần còn lại của trang
     album: function (add) {
       add("h1", LABEL, 0, 550, "cubic-bezier(.2,.8,.3,1)");
       add(".hero .shot", DEVELOP, 150, 1500, "ease-out", { wait: true });
