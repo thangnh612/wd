@@ -178,13 +178,17 @@
 
   // Nhớ vị trí cuộn của từng mục lịch sử để Back và tải lại về đúng chỗ
   var scrollTimer;
+  function inAlbum() { return current === "album" && !!window.albumBook; } // js/album.js
   function saveScroll() {
     clearTimeout(scrollTimer);
-    history.replaceState({ y: Math.round(window.scrollY) }, "");
+    // Album nhớ theo số trang, vì cùng một vị trí cuộn sẽ là trang khác khi xoay máy
+    history.replaceState({ y: Math.round(window.scrollY), spot: inAlbum() ? window.albumBook.spot() : null }, "");
   }
   function restoreScroll() {
     clearTimeout(scrollTimer);
-    window.scrollTo(0, (history.state && history.state.y) || 0);
+    var was = history.state || {};
+    if (inAlbum()) window.albumBook.show(was.spot);
+    else window.scrollTo(0, was.y || 0);
     tuckMusic(false); // trang tự cuộn, không phải khách
   }
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -252,21 +256,11 @@
     lbImg.alt = btn.querySelector("img").alt;
     lbCount.textContent = (shotIndex + 1) + " / " + shots.length;
   }
-  // Mọi ảnh của màn đang mở. Trong một cụm .trio: xếp từ trái sang, rồi từ trên xuống,
-  // vì ảnh lớn đứng đầu trong HTML nhưng ở chương 2 nằm bên phải trên máy tính
+  // Mọi ảnh của màn đang mở, theo số trong tên file (01, 02…). Trang sổ ở Album xếp ảnh theo bố cục nên thứ tự HTML khác
   function shotsIn(screen) {
-    var list = [], group = 0, last;
-    screen.querySelectorAll("[data-full]").forEach(function (el) {
-      var r = el.getBoundingClientRect(), trio = el.closest(".trio");
-      if (!trio || trio !== last) group++;
-      last = trio;
-      list.push({ el: el, group: group, x: r.left, y: r.top });
+    return Array.prototype.slice.call(screen.querySelectorAll("[data-full]")).sort(function (a, b) {
+      return a.dataset.full < b.dataset.full ? -1 : 1;
     });
-    list.sort(function (a, b) {
-      if (a.group !== b.group) return a.group - b.group;
-      return Math.abs(a.x - b.x) > 30 ? a.x - b.x : a.y - b.y;
-    });
-    return list.map(function (s) { return s.el; });
   }
   document.querySelectorAll("[data-full]").forEach(function (btn) {
     btn.addEventListener("click", function () {

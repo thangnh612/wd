@@ -1,7 +1,8 @@
 /* Búp bê cô dâu, chú rể ở góc trái dưới. Bật/tắt bằng showDolls trong js/config.js.
    Nghe sự kiện do main.js phát trên document, lỗi ở đây không ảnh hưởng phần còn lại:
    wd:opening (bấm phong bì) · wd:screen {name, greet, entering} · wd:entered {name} · wd:attend {attend} (khách đổi lựa chọn tham dự) ·
-   wd:say {kind} (dòng báo của form đổi chữ) · wd:rsvp {attend} · wd:lightbox {open}
+   wd:say {kind} (dòng báo của form đổi chữ) · wd:rsvp {attend} · wd:lightbox {open} ·
+   wd:page {page} (js/album.js, trang Album đã nằm yên)
    Ngoài ra đọc trạng thái phát của #bgMusic, và nghe thao tác của khách khi búp bê đứng nghỉ. */
 (function () {
   "use strict";
@@ -781,10 +782,10 @@
   }
 
   // Có chữ, liên kết hay ô nhập nào nằm dưới khung r không. photos: tính cả ảnh bấm được; noText: bỏ qua chữ
-  // Ô số lượng đang đóng vẫn có toạ độ dù không nhìn thấy, nên bỏ qua
+  // Ô số lượng đang đóng và các trang Album chưa lật tới vẫn có toạ độ dù không nhìn thấy, nên bỏ qua
   function covers(r, photos, noText) {
     function over(q) { return q.width > 0 && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }
-    function shut(e) { return !!e.closest(".count:not(.open)"); }
+    function shut(e) { return !!e.closest(".count:not(.open), .sheet:not(.on), .curl"); }
     var found = false;
     document.querySelectorAll(".screen:not([hidden]) > *, .cluster").forEach(function (part) {
       if (found || !over(part.getBoundingClientRect())) return;
@@ -813,7 +814,7 @@
   }
   // Khung nhìn thấy của búp bê khi trồi lên một phần (part = 1: cả người)
   function area(part, extra) {
-    var left = box.offsetLeft, bottom = window.innerHeight;
+    var left = box.offsetLeft, bottom = root.offsetHeight; // ở Album trên điện thoại, .dolls kết thúc trên thanh dưới
     return { left: left, right: left + box.offsetWidth + extra, top: bottom - box.offsetHeight * part, bottom: bottom };
   }
   function update() {
@@ -960,6 +961,7 @@
     if (phone.matches && scrolled) update();
     else act(ON_ENTER[screenName]);
   });
+  document.addEventListener("wd:page", settle); // Album vừa lật xong một trang
   document.addEventListener("wd:lightbox", function (e) { lightbox = e.detail.open; update(); });
   document.addEventListener("wd:attend", function (e) {
     if (!root || phone.matches || document.hidden) return;

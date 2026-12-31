@@ -9,18 +9,11 @@
   var LIMIT = 5500;    // ms: quá mốc này thì về thẳng trạng thái cuối
 
   var FADE = [{ opacity: 0 }, { opacity: 1 }];
-  var LABEL = [{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }];
   // Tấm thiệp có sẵn translateX(-50%) để nằm giữa
   var UNFOLD = [
     { opacity: 0, transform: "translateX(-50%) scaleX(.02)" },
     { opacity: 1, offset: .12 },
     { opacity: 1, transform: "translateX(-50%) scaleX(1)" },
-  ];
-  var FADED = "sepia(.7) contrast(.3) brightness(1.75)";
-  var DEVELOP = [
-    { opacity: 0, filter: FADED },
-    { opacity: 1, filter: FADED, offset: .18 },
-    { opacity: 1, filter: "sepia(0) contrast(1) brightness(1)" },
   ];
   function rise() {
     return [
@@ -44,10 +37,7 @@
       add(".save .rv", FADE, 450, 450, "ease-out", { all: true });
     },
     "chuyen-tinh": function () {}, // chỉ hiện dần như phần còn lại của trang
-    album: function (add) {
-      add("h1", LABEL, 0, 550, "cubic-bezier(.2,.8,.3,1)");
-      add(".hero .shot", DEVELOP, 150, 1500, "ease-out", { wait: true });
-    },
+    album: function () {}, // trang 1 tự hé rồi hạ xuống, xem js/album.js
   };
 
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
