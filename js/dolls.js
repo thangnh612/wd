@@ -14,7 +14,6 @@
   var STORE_KEY = "dolls-hidden";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var phone = window.matchMedia("(max-width: 700px), (max-height: 500px)");
-  var guest = (cfg.showGuestName !== false && window.getGuestName) ? window.getGuestName(location.search) : "";
 
   /* ---------------- Các lớp ảnh trong dolls.webp ----------------
      [x, y trong ảnh, rộng, cao, x, y trên khung vẽ]. Khung vẽ cao 424 đơn vị, 100 đơn vị = 1em.
@@ -471,7 +470,7 @@
   }
   function speak(text, ms, low) {
     hush();
-    bubble.textContent = text; // tên khách lấy từ URL: chỉ gán bằng textContent
+    bubble.textContent = text;
     bubble.classList.toggle("low", !!low);
     bubble.classList.add("show");
     bubbleTimer = setTimeout(hush, ms);
@@ -479,8 +478,8 @@
 
   var ACTS = {
     greet: function (still) {
-      var ms = guest.length > 28 ? 6000 : 4600;
-      speak(guest ? "Chào " + guest + "!" : "Chào bạn!", ms);
+      var ms = 4600;
+      speak("Chào bạn!", ms);
       if (!still) {
         for (var i = 0; i < 7; i++) later(450 + i * 330, wave(i % 2));
         later(450 + 7 * 330, function () { pose(null, null, 500); });

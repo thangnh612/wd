@@ -8,17 +8,6 @@
   // Báo cho js/dolls.js biết trang vừa làm gì
   function fire(name, detail) { document.dispatchEvent(new CustomEvent("wd:" + name, { detail: detail })); }
 
-  /* ---------------- Tên khách (?to=...) ---------------- */
-  var guest = (cfg.showGuestName !== false && window.getGuestName) ? window.getGuestName(location.search) : "";
-  if (guest) {
-    var coverGuest = document.getElementById("coverGuest");
-    coverGuest.querySelector(".cg-name").textContent = guest;
-    coverGuest.classList.toggle("is-long", guest.length > 28);
-    coverGuest.hidden = false;
-    document.getElementById("cover").classList.add("has-guest"); // cây lá nhường chỗ cho tên
-    document.getElementById("cover").classList.toggle("has-long", guest.length > 14);
-  }
-
   var cover = document.getElementById("cover");
   var content = document.getElementById("content");
   var openBtn = document.getElementById("openBtn");
@@ -408,7 +397,6 @@
     fire("attend", { attend: e.target.value });
   });
   window.addEventListener("pageshow", syncCount); // tải lại hoặc quay lại trang: trình duyệt có thể tự chọn lại như cũ
-  if (guest) nameEl.value = guest;
   clearErrOnInput(nameEl);
   clearErrOnInput(countEl);
 
@@ -454,7 +442,6 @@
     var wishSay = sayIn(wishForm);
     var wName = wishForm.elements.name, wWish = wishForm.elements.wish, wNote = wishForm.elements.note;
     document.getElementById("wishSec").hidden = false;
-    if (guest) wName.value = guest;
     clearErrOnInput(wName);
     [wWish, wNote].forEach(function (el) {
       el.addEventListener("input", function () { wWish.classList.remove("err"); });

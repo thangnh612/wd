@@ -13,7 +13,7 @@ Mở http://localhost:5173. Thêm hash ở bảng dưới vào cuối URL để 
 
 ## Các màn
 
-Tất cả nằm trong một `index.html`. Đổi màn bằng hash nên nhạc không ngắt và `?to=` không mất.
+Tất cả nằm trong một `index.html`. Đổi màn bằng hash nên nhạc không ngắt.
 
 | Hash | Màn |
 |---|---|
@@ -35,15 +35,14 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 |---|---|
 | `index.html` | Toàn bộ nội dung |
 | `css/style.css` | Bố cục, font, hiệu ứng |
-| `js/config.js` | **Ngày cưới**, **link chỉ đường và sự kiện lịch**, **URL nhận form**, nhạc, bật/tắt cảnh mở đầu, hiệu ứng mở đầu các màn, tên khách và lời chúc: chỉnh ở đây |
+| `js/config.js` | **Ngày cưới**, **link chỉ đường và sự kiện lịch**, **URL nhận form**, nhạc, bật/tắt cảnh mở đầu, hiệu ứng mở đầu các màn, búp bê và lời chúc: chỉnh ở đây |
 | `js/main.js` | Mở thiệp, chuyển màn, nhạc, đếm ngược, xem ảnh lớn, gửi form |
 | `js/intro.js` | Cảnh mở đầu "cổng hoa": rèm tự mở, tranh, chữ TC, tên |
 | `js/entrance.js` | Hiệu ứng mở đầu của 4 màn bên trong |
 | `js/dolls.js` | Hai búp bê ở góc trái dưới: tư thế, động tác, lúc nào ló đầu hoặc ẩn |
-| `js/guest.js` | Đọc tên khách từ `?to=` trong link |
 | `js/calendar.js` | Nội dung cho nút "Thêm vào lịch": file `.ics` và link Google Calendar |
 | `scripts/make-ics.js` | Ghi lại `assets/thiep-cuoi.ics` theo `js/config.js` |
-| `tests/` | Test cho `js/guest.js`, `js/calendar.js` và `apps-script/Code.gs` (`node --test tests/`) |
+| `tests/` | Test cho `js/calendar.js`, `apps-script/Code.gs` và việc bỏ qua `?to=` trong link cũ (`node --test tests/`, cần Node 16.17 trở lên) |
 | `assets/img/` | Ảnh web đã nén. `*-s.webp`: cỡ nhỏ cho điện thoại; `*-l.webp`: cỡ lớn, chỉ tải khi khách bấm xem ảnh; `album-*-m.webp`, `album-*-x.webp`: cỡ cho ô ảnh lớn của Album trên màn nét cao |
 | `apps-script/` | Script Google Sheets nhận form và hướng dẫn cài |
 | `resources/` | Ảnh gốc và file thiết kế, chỉ để trên máy, không đưa lên git hay web |
@@ -63,7 +62,6 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 Khối `.garden` trong `#cover` (`index.html`), nằm dưới `.cover-stage` và không nhận chạm. Chuyển động viết bằng CSS nên vẫn chạy khi tắt cảnh mở đầu, bấm "Bỏ qua" hoặc Back về bìa.
 
 - `.g` giữ vị trí và cỡ, ảnh bên trong đung đưa (`--a` góc, `--d` thời gian, `--dl` lệch nhịp). Cỡ tính theo `--q`. Cánh hoa rơi: `.fall`. Thêm hoặc bớt cành thì sửa dãy độ trễ trượt vào trong `js/intro.js` (`slides`).
-- Có tên khách thì `#cover` có class `has-guest`, tên dài hơn 14 ký tự thêm `has-long`: cây lá lùi ra để không chạm chữ. Đổi vị trí cây thì xem lại với tên dài ở điện thoại.
 - `tree-a`, `tree-b`, `sprig-*` tách từ tranh Tây Ninh của bìa (bản lớn trong PDF Canva) rồi nhuộm màu và ghép lại; `raceme`, `blossom` vẽ riêng. Điện thoại tải bản `-s`, tổng khoảng 200KB.
 - Mở bằng hash thì không tải các ảnh này. Khi có cảnh mở đầu, ảnh chỉ tải sau khi cảnh đã đủ ảnh của nó.
 - Dừng khi thẻ bị ẩn (`.still`) hoặc rời bìa; bật "giảm chuyển động" thì đứng yên.
@@ -119,7 +117,7 @@ Giây tính từ lúc rèm bắt đầu mở:
 - Nền chạy liền xuống cụm phong bì vì nằm ở khối bọc chung `#content`, đổi theo `data-at` (tên màn, `js/main.js` gắn khi đổi màn). Đừng đặt nền riêng cho `.home`, `.love`, `.chap-2` hay `.cluster`, hoa văn sẽ lệch ở chỗ giáp.
 - Album: `#content` là lưới, `.bouquets` trải từ chương 2 (hàng 3) tới hết cụm phong bì (hàng 4). Thêm phần mới vào màn này thì sửa số hàng theo.
 - Khung thư (`.letter`) ở Trang chính và Our Love Story: `.lt-hi` là câu nhấn, thêm `.end` cho câu kết (có vạch ngắn phía trên). `&nbsp;` ở cuối đoạn giữ ba chữ cuối đi cùng nhau; sửa chữ thì đặt lại.
-- Tấm thiệp Save the date là `.save::before` và `.save::after`, tự cao theo chữ nên tên khách dài vẫn nằm gọn.
+- Tấm thiệp Save the date là `.save::before` và `.save::after`, tự cao theo chữ.
 - Buổi tiệc: hoa tulip nối sang giấy bằng viền ren vòng cung (lớp nền đầu tiên của `.save`). `.info`, `.rsvp-sec` và `.cluster` mỗi phần trải `bg-paper` riêng, chỗ giáp có dải chuyển 90px về `#f1efe9`; đổi màu giấy thì sửa cả các dải này. Chân gạch hoa mờ dần bằng `--fade` trong nền của `.tiles`, đừng dùng `mask` vì sẽ cắt mất hai chú mèo.
 - Điện thoại (≤ 700px) tải bản `-s` của các nền `nen-*`.
 
@@ -186,31 +184,11 @@ Nằm ở màn Buổi tiệc, cấu hình trong mục `event` của `js/config.j
 
 Đang tắt (`showWishes: false`). Chỉ bật sau khi triển khai bản `Code.gs` mới, xem `apps-script/README.md`. Với bản cũ, lời chúc bị mất mà khách vẫn thấy báo thành công.
 
-## Link riêng cho từng khách
+## Link gửi khách
 
-> Bật/tắt bằng `showGuestName` trong `js/config.js` (`true` = hiện tên, `false` = tắt).
+Mọi khách dùng chung một link: https://wd.tc626.workers.dev. Khách tự ghi tên ở form xác nhận tham dự.
 
-Thêm `?to=<tên khách>` vào link thì tên hiện ở:
-- trang bìa, dạng "Kính gửi …", phía trên phong bì
-- trên đường kẻ đứt sau "Trân trọng kính mời:"
-- ô họ tên của form xác nhận và form lời chúc (điền sẵn)
-
-Link không có `?to=` (hoặc `showGuestName: false`) thì dòng "Trân trọng kính mời:" ghi "Bạn cùng người thương", chữ này nằm ở `#inviteGuest` trong `index.html`. Bìa, hai ô họ tên và lời chào của búp bê giữ nguyên như khi không có tên.
-
-Tạo link hàng loạt bằng Google Sheet:
-
-| | A | B |
-|---|---|---|
-| 1 | Tên khách | Link |
-| 2 | Anh Minh & gia đình | `="https://wd.tc626.workers.dev/?to="&ENCODEURL(A2)` |
-
-Kéo công thức ở cột B xuống cho các dòng tiếp theo.
-
-Lưu ý:
-- Tên tối đa 60 ký tự. Phần dư sẽ bị cắt, kể cả cắt giữa một từ, nên hãy viết tên ngắn gọn.
-- Đổi domain thì sửa phần `https://wd.tc626.workers.dev/` trong công thức.
-- Ảnh xem trước khi gửi qua Zalo/Facebook giống nhau cho mọi link. Tên chỉ hiện khi khách mở thiệp.
-- Test của hàm đọc tên: `node --test tests/` (cần Node 16.17 trở lên).
+Link cũ có `?to=<tên khách>` vẫn mở bình thường, phần `?to=` bị bỏ qua.
 
 ## Búp bê cô dâu, chú rể
 
@@ -218,7 +196,7 @@ Tắt hẳn: `showDolls: false` trong `js/config.js`.
 
 | Lúc nào | Búp bê làm gì |
 |---|---|
-| Vừa mở phong bì | Ló lên, vẫy tay, bóng thoại "Chào <tên khách>!" hoặc "Chào bạn!" |
+| Vừa mở phong bì | Ló lên, vẫy tay, bóng thoại "Chào bạn!" |
 | Vào Thông tin buổi tiệc | Chú rể chỉ tay, cô dâu nhìn theo và gật, "Hẹn bạn 14.03 nhé!" (ngày lấy từ `weddingDate`) |
 | Vào Our Love Story | Nghiêng đầu vào nhau, trái tim bay |
 | Vào Album | Tạo dáng, đèn flash nháy một lần, "Cười lên nào!" |

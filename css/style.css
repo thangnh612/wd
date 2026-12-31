@@ -67,20 +67,7 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
     -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%);
   }
   .cover-stage { top: 36%; width: min(80vw, 44svh); }
-  .cg-name { font-size: clamp(21px, min(5svh, 9vw), 46px); }
 }
-
-/* Tên khách (?to=...) phía trên phong bì */
-.cover-guest {
-  position: absolute; bottom: calc(100% + 1.6svh); left: 50%; transform: translateX(-50%);
-  width: max-content; max-width: min(88vw, 760px);
-  margin: 0; text-align: center; color: var(--rose);
-  text-shadow: 0 0 4px #fff, 0 0 10px #fff, 0 0 18px #fff;
-  transition: opacity .35s ease;
-}
-.cg-label { display: block; font: 500 clamp(11px, 1.8svh, 14px)/1.4 "Montserrat", Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
-.cg-name { display: block; font: 400 clamp(21px, 5svh, 46px)/1.15 "Pinyon Script", cursive; overflow-wrap: anywhere; text-wrap: balance; }
-.cover-guest.is-long .cg-name { font-size: clamp(20px, min(4svh, 7vw), 36px); }
 
 /* ---------- Cây lá quanh phong bì ----------
    .g giữ vị trí (cảnh mở đầu trượt lớp này vào), ảnh bên trong đung đưa. Lớp này nằm dưới .cover-stage.
@@ -90,7 +77,6 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 .g img { display: block; width: 100%; height: auto; will-change: transform; animation: sway var(--d, 9s) ease-in-out var(--dl, 0s) infinite alternate; }
 @keyframes sway { from { transform: rotate(calc(var(--a, 1deg) * -1)); } to { transform: rotate(var(--a, 1deg)); } }
 .g-tree-a { width: calc(42 * var(--q)); right: calc(-3 * var(--q)); top: calc(-2 * var(--q)); }
-.has-long .g-tree-a { right: calc(-8 * var(--q)); top: calc(-6 * var(--q)); }
 .g-tree-a img { transform-origin: 100% 30%; --a: .7deg; --d: 7.5s; }
 .g-tree-b { width: calc(34.4 * var(--q)); left: calc(-2 * var(--q)); bottom: calc(-2 * var(--q)); }
 .g-tree-b img { transform-origin: 10% 100%; --a: .7deg; --d: 9s; --dl: -4s; }
@@ -132,8 +118,6 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
   .garden { --q: min(1vw, .56svh); }
   .g-tree-a { width: calc(80 * var(--q)); right: calc(-7 * var(--q)); top: calc(-7 * var(--q)); }
   .g-tree-b { width: calc(60 * var(--q)); left: calc(-14 * var(--q)); bottom: calc(-6 * var(--q)); }
-  .has-guest .g-tree-a { right: calc(-20 * var(--q)); top: calc(-15 * var(--q)); }
-  .has-long .g-tree-a { right: calc(-29 * var(--q)); top: calc(-13 * var(--q)); }
   .g-race1 { width: calc(15 * var(--q)); left: calc(-5 * var(--q)); top: calc(10 * var(--q)); }
   .g-race2 { width: calc(15 * var(--q)); right: calc(-4 * var(--q)); top: calc(43 * var(--q)); }
   .g-green1 { width: calc(34 * var(--q)); left: calc(-10 * var(--q)); top: calc(-14 * var(--q)); }
@@ -150,24 +134,7 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
   .b5 { left: 58%; top: 82%; }
   .b6 { left: 74%; top: 52.5%; }
 }
-/* Tên khách chiếm chỗ: cây lá và bông hoa gần chữ lùi ra */
-.has-guest .b6, .has-long .b1 { display: none; }
-@media (max-aspect-ratio: 1/1) { .has-guest .b6 { display: block; } }
-@media (max-aspect-ratio: 1/1) and (max-width: 500px) {
-  .has-long .g-race1 { left: calc(-8 * var(--q)); }
-  .has-long .g-green1 { left: calc(-14 * var(--q)); top: calc(-19 * var(--q)); }
-  .has-long .b1 { display: none; }
-}
-@media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 1/2) and (max-width: 500px) {
-  .has-guest .g-tree-a { right: calc(-25 * var(--q)); top: calc(-20 * var(--q)); }
-  .has-long .g-tree-a { right: calc(-30 * var(--q)); top: calc(-6 * var(--q)); transform: rotate(42deg); } /* xoay cho tán chạy dọc mép phải */
-  .has-guest .g-race2 { top: calc(30 * var(--q)); }
-  .has-long .g-race2 { top: calc(46 * var(--q)); z-index: 1; }
-  .has-guest .b1 { display: none; }
-}
-
 /* Phong bì "nhấc lên" rồi mờ đi khi mở thiệp */
-.opening .cover-guest { opacity: 0; }
 .opening .env-btn { animation: envOut .9s var(--ease-out) forwards; }
 @keyframes envOut {
   35%  { transform: scale(1.06); }
@@ -423,7 +390,7 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
   /* Lớp đầu: viền ren vòng cung màu giấy ở mép dưới, nối sang nền giấy của .info */
   background: radial-gradient(circle at 26px 26px, #f1efe9 25px, rgba(241, 239, 233, 0) 26px) center bottom / 52px 26px repeat-x, #c3d6ae url("../assets/img/nen-tulip.webp") center / cover;
 }
-/* Tấm thiệp dưới chữ: cao theo .save nên tên khách dài vẫn nằm gọn bên trong */
+/* Tấm thiệp dưới chữ: cao theo .save */
 .save::before, .save::after { content: ""; position: absolute; z-index: -1; left: 50%; transform: translateX(-50%); top: var(--in); bottom: var(--bot); width: calc(min(760px, 100% - 20px) - 2 * (var(--in) - var(--gap))); border: 1px solid #7f9f6b; border-radius: 6px; }
 .save::before { --gap: 18px; --in: 18px; --bot: 52px; background: rgba(243, 249, 236, .93); }
 .save::after { --gap: 18px; --in: 27px; --bot: 61px; border-color: #a9c397; border-radius: 0; }
