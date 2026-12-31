@@ -290,11 +290,6 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
    Đứng yên, không nhận chạm, nằm sau nội dung; riêng .d-lily nằm trên góc khung thư.
    Đều là ảnh nền CSS nên chỉ tải khi màn chứa nó được mở. */
 :where([class^="d-"], [class^="d-"] i) { position: absolute; display: block; pointer-events: none; background: center / 100% 100% no-repeat; }
-/* Hai cành sau khung tên: tính theo cỡ khung (--f) để luôn ôm sát khung */
-.d-sprig { z-index: -1; left: calc(var(--f) * -.4065); top: calc(var(--f) * .106); width: calc(var(--f) * .598); aspect-ratio: 420 / 453; transform: rotate(-62deg); background-image: url("../assets/img/sprig-green.webp"); }
-.d-sprig.r { left: auto; right: calc(var(--f) * -.505); transform: rotate(62deg) scaleX(-1); }
-/* Khung vô hình trùng khung tên, để cành lá vươn ra từ tâm khung (js/entrance.js) */
-.d-fan { z-index: -1; inset: 0; }
 .d-back { z-index: -1; inset: 0; }
 .d-hang { left: 0; top: 0; width: 100%; height: 0; }
 .d-hang.r { transform: scaleX(-1); }
@@ -772,8 +767,6 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
   .home { padding: 24px 12px 36px; }
   .letter { margin-top: 34px; padding: 30px 22px; }
 
-  .d-sprig { left: calc(var(--f) * -.16); top: calc(var(--f) * .186); width: calc(var(--f) * .4034); transform: rotate(-60deg); background-image: url("../assets/img/sprig-green-s.webp"); }
-  .d-sprig.r { right: calc(var(--f) * -.3326); top: calc(var(--f) * .428); transform: rotate(75deg) scaleX(-1); }
   .d-hang i { background-image: url("../assets/img/raceme-s.webp"); }
   .d-hang i:nth-child(1) { --x: -14; --y: -137; --w: 150; }
   .d-hang i:nth-child(2) { --x: 123; --y: -260; --w: 123; }

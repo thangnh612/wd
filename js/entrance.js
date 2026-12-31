@@ -24,15 +24,6 @@
     { opacity: 1, filter: "sepia(0) contrast(1) brightness(1)" },
   ];
   // d: 1 hoặc -1, chiều xoay
-  function grow(d) {
-    return [
-      { opacity: 0, transform: "scale(.35) rotate(" + 14 * d + "deg)", easing: "cubic-bezier(.25,.7,.35,1)" },
-      { opacity: 1, offset: .15 },
-      { transform: "scale(1.03) rotate(" + -2.5 * d + "deg)", offset: .6, easing: SOFT },
-      { transform: "scale(1) rotate(" + d + "deg)", offset: .82, easing: SOFT },
-      { opacity: 1, transform: "scale(1) rotate(0deg)" },
-    ];
-  }
   function drop(d) {
     function at(y, r, offset, easing) {
       return { transform: "translateY(" + y + "%) rotate(" + r * d + "deg)", offset: offset, easing: easing };
@@ -53,7 +44,6 @@
     "trang-chinh": function (add) {
       add(".name-frame > img", FADE, 0, 450, "ease-out", { wait: true });
       add(".nf-text", FADE, 0, 450, "ease-out");
-      add(".d-fan", function (i) { return grow(i ? -1 : 1); }, 150, 1300, "linear", { wait: true });
       add(".letter", rise(), 200, 850, "cubic-bezier(.2,.7,.3,1)");
     },
     "buoi-tiec": function (add) {
@@ -149,7 +139,7 @@
     document.addEventListener("visibilitychange", onHide);
     timers.push(setTimeout(finish, LIMIT));
     try {
-      // Khung tên chứa hai cành lá nên không làm mờ cả khung, chỉ làm mờ hình và chữ bên trong
+      // Khung tên: hình và chữ bên trong tự hiện dần (PLAN), không làm mờ thêm cả khung
       each(screen.querySelectorAll(".name-frame"), settleRv);
       PLAN[name](add);
       // Phần còn lại trong khung nhìn: hiện dần
