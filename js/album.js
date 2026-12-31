@@ -113,7 +113,13 @@
     if (refit()) return;
     var y = window.scrollY - top(), inView = y < box.book;
     root.classList.toggle("at-book", y < last * box.step + 40);
-    if (goal === "end") return; // "Mục khác": đi thẳng tới cụm phong bì, không lật từng trang
+    if (goal === "end") {
+      // "Mục khác": đi thẳng tới cụm phong bì, tới nơi mới đổi sang trang cuối chứ không lật dồn cả sổ
+      if (y < box.book - 2 && window.scrollY + window.innerHeight < root.scrollHeight - 2) return;
+      goal = null;
+      jump = true;
+    }
+    if (typeof goal === "number" && Math.abs(y - goal * box.step) < 2) goal = null; // tới nơi
     var c = pageAt(y, box.step, n), was = cur;
     if (c !== cur || jump) {
       cur = c;
@@ -250,6 +256,7 @@
     });
     if (now < 0) now = last;
     book.classList.toggle("peeking", peek > 0);
+    sheets[1].inert = peek > 0; // trang 2 chỉ lộ ra để nhìn, Tab không tới
     under.forEach(function (e, i) { e.style.opacity = i === now && i > 0 && p[i - 1] < 1 ? ((1 - p[i - 1]) * .16).toFixed(3) : 0; });
     if (peek > 0) now = 0; // trang 1 chỉ hé: khách bấm vào ảnh thì vẫn là ảnh của trang 1
     if (now === shown) return;
@@ -262,7 +269,7 @@
 
   function tick(t) {
     // t là mốc đầu khung hình, có thể sớm hơn lúc khách bấm: không để tờ giấy đi lùi
-    var dt = Math.max(0, Math.min(50, t - lastT)) / MS;
+    var dt = Math.max(0, Math.min(100, t - lastT)) / MS;
     lastT = Math.max(lastT, t);
     if (peek > 0) {
       peek = Math.max(0, peek - dt);
@@ -301,10 +308,12 @@
   function aim(to) {
     goal = to;
     clearTimeout(goalTimer);
+    // Máy chậm có thể lâu mới tới sự kiện cuộn kế. Hết giờ mà chưa tới nơi (lệnh cuộn bị một lần cuộn khác đè mất) thì tới thẳng
     goalTimer = setTimeout(function () {
       goal = null;
-      sync(to === "end"); // tới cụm phong bì thì đổi thẳng sang trang cuối, không lật dồn cả sổ
-    }, 250);
+      if (on && !held && to !== "end" && cur !== to) window.scrollTo(0, spotY({ page: to }));
+      sync(false);
+    }, 1000);
   }
   function flip(by) {
     var to = (typeof goal === "number" ? goal : cur) + by;
@@ -324,6 +333,7 @@
   var KEYS = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, " ": 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 };
   document.addEventListener("keydown", function (e) {
     var by = KEYS[e.key];
+    if (e.key === "Home" || e.key === "End") goal = null; // trình duyệt tự cuộn
     if (!on || !by || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === " ") {
       if (e.target.closest && e.target.closest("a, button")) return; // phím cách trên nút là bấm nút
