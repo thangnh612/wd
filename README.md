@@ -105,7 +105,7 @@ Giây tính từ lúc rèm bắt đầu mở:
 | Màn | Nền | Nền sau cụm phong bì | Hoa trang trí |
 |---|---|---|---|
 | Trang chính | `nen-xanh`, dùng chung cho máy tính và điện thoại | nối tiếp nền trên | Không có |
-| Buổi tiệc | `nen-tulip`, chữ nằm trên tấm thiệp; từ lịch tiệc trở xuống là nền giấy `bg-paper` | nền giấy `bg-paper` | `bouquet` cạnh bàn tiệc (chỉ máy tính) |
+| Buổi tiệc | `nen-tulip`, chữ nằm trên tấm thiệp; từ lịch tiệc trở xuống là nền giấy `bg-paper` | nền giấy `bg-paper` | Không có |
 | Our Love Story | `bg-floral` phủ lớp kem | nối tiếp nền trên | Không có |
 | Album | `nen-hoa-hong` cho phần đầu và chương 1, `nen-bo-hoa` cho chương 2 | nối tiếp `nen-bo-hoa` của chương 2 | Ở mép ảnh lớn: `bouquet` (02), `orchid` (11), `lily` (17, 20), `sprig-green` sau khung (20) |
 

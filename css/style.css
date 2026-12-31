@@ -261,7 +261,6 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
    Đứng yên, không nhận chạm, nằm sau nội dung.
    Đều là ảnh nền CSS nên chỉ tải khi màn chứa nó được mở. */
 :where([class^="d-"], [class^="d-"] i) { position: absolute; display: block; pointer-events: none; background: center / 100% 100% no-repeat; }
-.d-bouquet { right: calc(96 * var(--u)); bottom: calc(55 * var(--u)); width: calc(341.5 * var(--u)); aspect-ratio: 617 / 1265; background-image: url("../assets/img/bouquet.webp"); }
 
 /* ---------- Cụm phong bì (dùng chung) ----------
    Toạ độ px của trang 2 trong Canva, gốc (58, 861); --k: tỉ lệ thu nhỏ. */
@@ -713,7 +712,6 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
   .letter { margin-top: 34px; padding: 34px 24px; }
   .letter .lt-hi { font-size: 1.22em; }
 
-  .d-bouquet { display: none; }
 
   /* Cụm phong bì xếp dọc, toạ độ riêng trên khung rộng 390 */
   .cluster { padding: 24px 0 48px; }
