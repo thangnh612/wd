@@ -310,15 +310,19 @@
     clearTimeout(goalTimer);
     // Máy chậm có thể lâu mới tới sự kiện cuộn kế. Hết giờ mà chưa tới nơi (lệnh cuộn bị một lần cuộn khác đè mất) thì tới thẳng
     goalTimer = setTimeout(function () {
+      var lost = goal === to; // vẫn chưa tới, và khách chưa tự cuộn đi chỗ khác
       goal = null;
-      if (on && !held && to !== "end" && cur !== to) window.scrollTo(0, spotY({ page: to }));
+      if (lost && on && !held && to !== "end" && cur !== to) window.scrollTo(0, spotY({ page: to }));
       sync(false);
     }, 1000);
   }
   function flip(by) {
     var to = (typeof goal === "number" ? goal : cur) + by;
     if (to < 0) return;
-    if (to > last) { more(); return; }
+    if (to > last) more();
+    else go(to);
+  }
+  function go(to) {
     aim(to);
     window.scrollTo({ top: top() + to * box.step, behavior: smooth() });
   }
@@ -333,8 +337,15 @@
   var KEYS = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, " ": 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1 };
   document.addEventListener("keydown", function (e) {
     var by = KEYS[e.key];
-    if (e.key === "Home" || e.key === "End") goal = null; // trình duyệt tự cuộn
-    if (!on || !by || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (!on || e.ctrlKey || e.metaKey || e.altKey) return;
+    if ((e.key === "Home" || e.key === "End") && !held) {
+      // Tự cuộn thay trình duyệt: lệnh cuộn của lần bấm nút ngay trước đó đang chạy thì trình duyệt bỏ qua hai phím này
+      e.preventDefault();
+      if (e.key === "Home") go(0);
+      else { goal = null; window.scrollTo({ top: root.scrollHeight, behavior: smooth() }); }
+      return;
+    }
+    if (!by) return;
     if (e.key === " ") {
       if (e.target.closest && e.target.closest("a, button")) return; // phím cách trên nút là bấm nút
       if (e.shiftKey) by = -1;
