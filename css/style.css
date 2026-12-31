@@ -275,16 +275,20 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 .nf-text .amp { font-size: .85em; }
 .nf-text time { margin: .5em 0 0 3.4em; font: 500 max(12px, .5em)/1.4 "Montserrat", sans-serif; letter-spacing: .06em; }
 
-/* Khung thư: bề rộng chữ + đệm 44px và viền 1px mỗi bên */
+/* Khung thư. --lw: bề rộng khung, tính cả đệm và viền */
 .letter {
   --lw: calc(max(610 * var(--u), 560px) + 90px);
-  position: relative; width: min(100%, var(--lw)); margin: calc(52 * var(--u)) auto 0; padding: 38px 44px;
+  position: relative; width: min(100%, var(--lw)); margin: calc(52 * var(--u)) auto 0; padding: 46px 48px;
   background: rgba(255, 253, 248, .95); border: 1px solid #dba9b3; border-radius: 4px;
   font: 400 max(16px, calc(17 * var(--u)))/1.85 "Noto Serif", Georgia, serif;
-  color: #4c443c; text-align: center; text-wrap: pretty;
+  color: #4c443c; text-align: center; text-wrap: balance;
 }
 .letter::before { content: ""; position: absolute; inset: 7px; border: 1px solid #e9cbd0; pointer-events: none; }
-.letter p + p { margin-top: .9em; }
+.letter p + p { margin-top: 1.25em; }
+/* Câu nhấn. Câu kết (.end) có vạch ngắn phía trên */
+.letter .lt-hi { font: 500 1.32em/1.55 "Noto Serif Display", "Times New Roman", serif; color: #8f3a55; }
+.letter .lt-hi + p, .letter p + .lt-hi { margin-top: 1em; }
+.letter .end { padding-top: 1.1em; background: linear-gradient(#dba9b3, #dba9b3) center top / 72px 1px no-repeat; }
 
 /* ---------- Hoa trang trí của các màn (.d-*) ----------
    Đứng yên, không nhận chạm, nằm sau nội dung.
@@ -739,7 +743,8 @@ fieldset.err .opt { box-shadow: inset 0 0 0 1.5px var(--err); }
 @media (max-width: 700px) {
   #content[data-at="trang-chinh"] { background-size: 400px auto; }
   .home { padding: 24px 12px 36px; }
-  .letter { margin-top: 34px; padding: 30px 22px; }
+  .letter { margin-top: 34px; padding: 34px 24px; }
+  .letter .lt-hi { font-size: 1.22em; }
 
   .d-bouquet { display: none; }
 
