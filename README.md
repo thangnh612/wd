@@ -37,7 +37,7 @@ Cụm phong bì có 3 liên kết ở cuối trang là một khối dùng chung 
 | `css/style.css` | Bố cục, font, hiệu ứng |
 | `js/config.js` | **Ngày cưới**, **link chỉ đường và sự kiện lịch**, **URL nhận form**, nhạc, bật/tắt cảnh mở đầu, hiệu ứng mở đầu các màn, tên khách và lời chúc: chỉnh ở đây |
 | `js/main.js` | Mở thiệp, chuyển màn, nhạc, đếm ngược, xem ảnh lớn, gửi form |
-| `js/intro.js` | Cảnh mở đầu "cổng hoa": hai chú mèo, rèm, tranh, chữ TC, tên |
+| `js/intro.js` | Cảnh mở đầu "cổng hoa": rèm tự mở, tranh, chữ TC, tên |
 | `js/entrance.js` | Hiệu ứng mở đầu của 4 màn bên trong |
 | `js/dolls.js` | Hai búp bê ở góc trái dưới: tư thế, động tác, lúc nào ló đầu hoặc ẩn |
 | `js/guest.js` | Đọc tên khách từ `?to=` trong link |
@@ -81,15 +81,15 @@ Khi rèm mở, `js/intro.js` đặt thêm nhóm `.in-top` lên tranh: lớp sư�
 
 Tắt hẳn: `showIntro: false` trong `js/config.js`. Khi đó trang mở thẳng vào bìa phong bì.
 
-Giây tính từ lúc mèo bắt đầu kéo rèm:
+Giây tính từ lúc rèm bắt đầu mở:
 
 | Giây | Diễn biến |
 |---|---|
-| trước 0 | Rèm khép, hai chú mèo nắm mép rèm, nhìn nhau và gật đầu (khoảng 0,9 giây sau khi ảnh tải xong) |
-| 0 – 2,3 | Mèo lùi ra hai bên, kéo rèm theo; núi nhô lên sau dãy nhà, rồi bùng binh đậm lên và tiến ra trước; mây, chim, cáp treo, xe hoa chuyển động |
-| 2,3 – 3,55 | Mèo quay ra khách, cúi chào, một tay đặt trước ngực; viền ren, hoa lan, hoa ly lớp sau hiện ra; từ giây 3 núi và bùng binh thu về đúng cỡ |
-| 3,55 – 4,3 | Hai mèo bước ra khỏi mép màn hình phía mình; hoa ly lớp trước nở vào chỗ trống; núi và bùng binh về màu tranh gốc, cả tranh nhạt bớt |
-| 4,3 – 6,3 | Chữ TC được vẽ dần (mèo đã khuất hẳn) |
+| trước 0 | Rèm khép, đứng yên 0,9 giây (`PRE`) sau khi ảnh tải xong |
+| 0 – 2,3 | Rèm tự mở sang hai bên; núi nhô lên sau dãy nhà, rồi bùng binh đậm lên và tiến ra trước; mây, chim, cáp treo, xe hoa chuyển động |
+| 2,3 – 3,6 | Rèm trượt nốt ra ngoài; viền ren, hoa lan hiện ra; hoa ly lớp sau nở từ giây 2,4, lớp trước từ giây 2,55; từ giây 3 núi và bùng binh thu về đúng cỡ |
+| 3,6 – 4,3 | Núi và bùng binh về màu tranh gốc, cả tranh nhạt bớt; cánh hoa rơi, bướm bay |
+| 4,3 – 6,3 | Chữ TC được vẽ dần |
 | 6,2 – 8,4 | Tên hai bạn và ngày cưới |
 | 8,35 – 9,7 | Hoa lui đi, cây lá trượt vào từ các góc cùng lúc phong bì hiện ra |
 | 9,7 – 10 | Bìa đã hiện đủ nhưng chưa nhận chạm, để cú chạm "bỏ qua" muộn không mở luôn thiệp (`GUARD`) |
@@ -97,27 +97,28 @@ Giây tính từ lúc mèo bắt đầu kéo rèm:
 - Chạm, Enter, Space, Esc hoặc nút "Bỏ qua" để vào bìa ngay. Mở bằng hash, bấm Back về bìa, hoặc bật "giảm chuyển động" thì không có cảnh.
 - Quá 3 giây mà ảnh chưa tải xong, hoặc có ảnh lỗi, thì vào thẳng bìa.
 - Đoạn script đầu `index.html` gắn class `intro` lên `<html>`; `js/intro.js` dựng cảnh trong `#cover` rồi gỡ hết khi xong.
-- Sửa nhịp: đổi số giây trong các lệnh `track()` của `js/intro.js`; tổng thời gian là `END`, thời gian kéo rèm là `PULL`, lúc mèo chào, bước đi và khuất hẳn là `BOW`, `EXIT`, `GONE`.
-- Tay mèo khớp mép rèm vì cả hai cùng tính từ `pullAt()`. Muốn đổi cách kéo thì sửa hàm này, đừng sửa riêng rèm hoặc mèo.
+- Sửa nhịp: đổi số giây trong các lệnh `track()` của `js/intro.js`; tổng thời gian là `END`, thời gian mở rèm là `PULL`, lúc bắt đầu vẽ chữ TC là `WRITE`.
+- Nhịp mở rèm nằm ở `pullAt()`: rèm đi được bao xa và nghiêng bao nhiêu ở mỗi thời điểm.
 - Đổi tranh bìa thì phải sửa thêm toạ độ dây cáp (`ROPE`), xe hoa (`CAR`), quầng nắng `.in-sun` và vùng cắt `.in-lane`: chúng tính theo px của `cover.webp`.
-- Mèo, rèm, mây, chim, cáp treo, xe hoa, bướm, cánh hoa là SVG vẽ riêng cho thiệp. Chữ TC vẽ lại theo logo: T và C là hai hình riêng, mỗi hình một mặt nạ, các nét bút chung một nhịp `stroke-dashoffset` (`monogram()`, `PEN`). Nền rèm, hoa ly, hoa lan dùng ảnh có sẵn.
+- Rèm, mây, chim, cáp treo, xe hoa, bướm, cánh hoa là SVG vẽ riêng cho thiệp. Chữ TC vẽ lại theo logo: T và C là hai hình riêng, mỗi hình một mặt nạ, các nét bút chung một nhịp `stroke-dashoffset` (`monogram()`, `PEN`). Nền rèm, hoa ly, hoa lan dùng ảnh có sẵn.
 
 ## Nền và hoa trang trí của bốn màn bên trong
 
 | Màn | Nền | Nền sau cụm phong bì | Hoa trang trí |
 |---|---|---|---|
-| Trang chính | `nen-xanh`, dùng chung cho máy tính và điện thoại | nối tiếp nền trên | Hai cành `sprig-green` sau khung tên |
+| Trang chính | `nen-xanh`, dùng chung cho máy tính và điện thoại | nối tiếp nền trên | Không có |
 | Buổi tiệc | `nen-tulip`, chữ nằm trên tấm thiệp; từ lịch tiệc trở xuống là nền giấy `bg-paper` | nền giấy `bg-paper` | `bouquet` cạnh bàn tiệc (chỉ máy tính) |
-| Our Love Story | `bg-floral` phủ lớp kem | nối tiếp nền trên | `raceme` ở hai góc trên, `blossom` quanh trái tim, `lily` ở góc khung thư, `orchid` hai bên khung (chỉ máy tính) |
+| Our Love Story | `bg-floral` phủ lớp kem | nối tiếp nền trên | Không có |
 | Album | `nen-hoa-hong` cho phần đầu và chương 1, `nen-bo-hoa` cho chương 2 | nối tiếp `nen-bo-hoa` của chương 2 | Ở mép ảnh lớn: `bouquet` (02), `orchid` (11), `lily` (17, 20), `sprig-green` sau khung (20) |
 
-- Hoa trang trí là các thẻ `<i class="d-*">`, ảnh và vị trí nằm ở nhóm `.d-*` trong `css/style.css`. Tất cả đứng yên, không nhận chạm, nằm sau nội dung; riêng `.d-lily` nằm trên góc khung thư và `.d-a02`, `.d-a11`, `.d-a17`, `.d-a20` nằm trên mép ảnh Album.
+- Hoa trang trí là các thẻ `<i class="d-*">`, ảnh và vị trí nằm ở nhóm `.d-*` trong `css/style.css`. Tất cả đứng yên, không nhận chạm, nằm sau nội dung; riêng `.d-a02`, `.d-a11`, `.d-a17`, `.d-a20` nằm trên mép ảnh Album.
 - Ảnh đều là nền CSS nên chỉ tải khi mở màn chứa nó. Đổi sang thẻ `<img>` thì phải có `loading="lazy"`, nếu không ảnh sẽ tải ngay từ cảnh mở đầu.
 - Nền xanh của Trang chính đang dùng thử. Đổi về Hồng rải: ở quy tắc `#content[data-at="trang-chinh"]` đầu tiên trong `css/style.css`, thay `nen-xanh.webp` bằng `nen-hong.webp` và màu lót `#d6e2e8` bằng `#fdf9f1`. Cỡ và vị trí giữ nguyên. Vì vậy `nen-hong.webp` vẫn nằm trong dự án dù chưa chỗ nào dùng.
 - `nen-xanh`, `nen-hong` và `bg-floral` lặp liền cả hai chiều. `nen-hoa-hong` và `nen-bo-hoa` chỉ lặp liền theo chiều dọc, nên `--chintz` phải luôn rộng ít nhất bằng trang, kể cả trên 1640px.
 - Phần đầu Album và chương 1 nằm chung trong `.roses` để nền chạy liền. Đừng đặt nền riêng cho từng phần.
 - Nền chạy liền xuống cụm phong bì vì nằm ở khối bọc chung `#content`, đổi theo `data-at` (tên màn, `js/main.js` gắn khi đổi màn). Đừng đặt nền riêng cho `.home`, `.love`, `.chap-2` hay `.cluster`, hoa văn sẽ lệch ở chỗ giáp.
 - Album: `#content` là lưới, `.bouquets` trải từ chương 2 (hàng 3) tới hết cụm phong bì (hàng 4). Thêm phần mới vào màn này thì sửa số hàng theo.
+- Khung thư (`.letter`) ở Trang chính và Our Love Story: `.lt-hi` là câu nhấn, thêm `.end` cho câu kết (có vạch ngắn phía trên). `&nbsp;` ở cuối đoạn giữ ba chữ cuối đi cùng nhau; sửa chữ thì đặt lại.
 - Tấm thiệp Save the date là `.save::before` và `.save::after`, tự cao theo chữ nên tên khách dài vẫn nằm gọn.
 - Buổi tiệc: hoa tulip nối sang giấy bằng viền ren vòng cung (lớp nền đầu tiên của `.save`). `.info`, `.rsvp-sec` và `.cluster` mỗi phần trải `bg-paper` riêng, chỗ giáp có dải chuyển 90px về `#f1efe9`; đổi màu giấy thì sửa cả các dải này. Chân gạch hoa mờ dần bằng `--fade` trong nền của `.tiles`, đừng dùng `mask` vì sẽ cắt mất hai chú mèo.
 - Điện thoại (≤ 700px) tải bản `-s` của các nền `nen-*`.
@@ -129,12 +130,10 @@ Tắt hẳn: `showEntrance: false` trong `js/config.js`.
 | Màn | Phần tử | Chuyển động | Bắt đầu, kéo dài |
 |---|---|---|---|
 | Trang chính | Khung tên | Hiện dần | 0s, 0,45s |
-| | Hai cành lá | Vươn từ sau khung tên ra ngoài, lắc nhẹ | 0,15s, 1,3s |
 | | Lá thư | Trượt lên từ dưới, hiện dần | 0,2s, 0,85s |
 | Buổi tiệc | Tấm thiệp | Mở ngang từ giữa ra hai bên | 0,1s, 0,8s |
 | | Chữ trên thiệp | Hiện dần | 0,45s, 0,45s |
 | Our Love Story | Tiêu đề và ảnh | Hiện dần | 0s, 0,45s |
-| | Rèm hoa | Thả từ mép trên, đung đưa rồi đứng yên; mỗi nhánh trễ 0,09s từ mép ngoài vào giữa | 0,1s, 2,6s |
 | Album | Nhãn "Album" | Hiện dần, hơi phóng to | 0s, 0,55s |
 | | Ảnh đầu tiên | Nhạt màu rồi rõ dần | 0,15s, 1,5s |
 | | Ảnh còn lại trong khung nhìn | Hiện dần | 0s, 0,45s |
@@ -142,8 +141,7 @@ Tắt hẳn: `showEntrance: false` trong `js/config.js`.
 - Chỉnh nhịp: bảng `PLAN` trong `js/entrance.js` (bắt đầu, kéo dài, đường cong); khung hình nằm ngay phía trên bảng đó.
 - Mỗi màn chạy một lần trong một lượt xem; tải lại trang thì tính là lượt mới. Quay lại màn đã xem, hoặc bật "giảm chuyển động" thì hiện ngay.
 - Trạng thái ẩn chỉ nằm trong animation, không nằm trong CSS, nên animation xong hoặc bị huỷ là phần tử về đúng hình tĩnh. Đừng thêm `opacity: 0` vào CSS cho các phần này.
-- Khung tên, cành lá, rèm hoa và ảnh đầu Album chờ ảnh tải xong, tối đa 1,2 giây (`IMG_WAIT`). Quá 5,5 giây (`LIMIT`), khách chuyển màn hoặc chuyển tab thì về thẳng trạng thái cuối.
-- Cành lá nằm trong `.d-fan` để vươn ra từ tâm khung tên mà không đụng vào `transform` đang giữ vị trí.
+- Khung tên và ảnh đầu Album chờ ảnh tải xong, tối đa 1,2 giây (`IMG_WAIT`). Quá 5,5 giây (`LIMIT`), khách chuyển màn hoặc chuyển tab thì về thẳng trạng thái cuối.
 - Búp bê ở Buổi tiệc và Album chờ sự kiện `wd:entered` rồi mới ló ra.
 
 ## Ba nút trong thiệp mời
