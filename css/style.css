@@ -230,10 +230,6 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 .in-cloth { background: #faf6ec url("../assets/img/bg-floral.webp") center / cover; }
 .in-lace .in-cloth { background-size: 420px auto; }
 .in-pic { pointer-events: none; }
-.in-cats { inset: 0; }
-.in-cat { position: absolute; left: 0; top: 0; width: 1.4em; height: 2.06em; }
-.in-flip { position: absolute; inset: 0; }
-.in-shade { position: absolute; left: .14em; right: .14em; bottom: -.07em; height: .17em; background: radial-gradient(closest-side, rgba(107, 59, 74, .34), transparent); }
 .in-mono svg { display: block; }
 .in-names { left: 0; right: 0; text-align: center; color: var(--rose); transform: translateY(-50%); }
 .in-row { font: 400 1em/1.12 "Pinyon Script", cursive; white-space: nowrap; }

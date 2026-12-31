@@ -25,7 +25,7 @@ window.WEDDING_CONFIG = {
   // Hiện tên khách từ link ?to=... (bìa, lời mời, ô họ tên). Đổi thành false để tắt.
   showGuestName: true,
 
-  // Cảnh mở đầu: hai chú mèo kéo cổng hoa trước khi hiện bìa phong bì. Đổi thành false để vào thẳng bìa.
+  // Cảnh mở đầu: cổng hoa tự mở, tranh Tây Ninh, chữ TC và tên trước khi hiện bìa phong bì. Đổi thành false để vào thẳng bìa.
   showIntro: true,
 
   // Hiệu ứng mở đầu của 4 màn bên trong (js/entrance.js). Đổi thành false để các màn hiện ngay.

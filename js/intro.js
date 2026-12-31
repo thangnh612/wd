@@ -1,4 +1,4 @@
-/* Cảnh mở đầu trước bìa phong bì: hai chú mèo kéo cổng hoa, tranh Tây Ninh hiện ra, chữ TC rồi tên hai bạn.
+/* Cảnh mở đầu trước bìa phong bì: cổng hoa tự mở, tranh Tây Ninh hiện ra, chữ TC rồi tên hai bạn.
    Bật/tắt bằng showIntro trong js/config.js. Đoạn script ở đầu index.html quyết định có chạy hay không
    (class "intro" trên <html>); gỡ class đó là bìa phong bì hiện ra như bình thường.
    Mọi chuyển động là Web Animations dài bằng nhau, bắt đầu cùng lúc: sửa nhịp thì sửa số giây trong track(). */
@@ -27,9 +27,9 @@
   function run() {
   var GUARD = 300;          // ms sau khi cảnh tự hết: bỏ qua cú chạm vốn định bấm "bỏ qua"
   var WAIT = 3000;          // chờ ảnh tối đa, tính từ lúc mở trang (ms)
-  var PRE = 0.9, END = 9.7; // giây: đứng chờ trước khi kéo, và từ lúc kéo tới lúc bấm được phong bì
-  var PULL = 2.3;           // giây: thời gian mèo kéo rèm
-  var BOW = 2.65, EXIT = 3.55, GONE = 4.3; // giây: mèo cúi chào, bắt đầu bước đi, đã khuất hẳn (chữ TC vẽ từ lúc này)
+  var PRE = 0.9, END = 9.7; // giây: đứng chờ trước khi rèm mở, và từ lúc rèm mở tới lúc bấm được phong bì
+  var PULL = 2.3;           // giây: thời gian rèm mở
+  var WRITE = 4.3;          // giây: bắt đầu vẽ chữ TC
   var TOTAL = (PRE + END) * 1000;
 
   var cover = document.getElementById("cover");
@@ -59,7 +59,7 @@
     e.style.top = y / 100 + "em";
     return e;
   }
-  // frames: [[giây, giá trị, easing tới khung sau]...], giây 0 là lúc bắt đầu kéo rèm
+  // frames: [[giây, giá trị, easing tới khung sau]...], giây 0 là lúc rèm bắt đầu mở
   function track(node, prop, frames) {
     var keys = frames.map(function (f) {
       var k = { offset: Math.min(1, Math.max(0, (f[0] + PRE) * 1000 / TOTAL)), easing: f[2] || "linear" };
@@ -94,106 +94,6 @@
     return node;
   }
   var OUT = "cubic-bezier(.22,.61,.36,1)", INOUT = "cubic-bezier(.45,.05,.4,1)", SPRING = "cubic-bezier(.3,1.35,.5,1)";
-
-  /* ---------------- Hai chú mèo ----------------
-     Khung vẽ 140 x 210 đơn vị, 100 đơn vị = 1em, chân ở y = 206. Cả hai vẽ với phía ngoài bên trái;
-     mèo cô dâu được lật ngang. Mỗi bộ phận vẽ quanh khớp của nó. */
-  var SHOULDER = [90, 108], UPPER = 27, FORE = 27; // tay phía trong: khớp vai, hai đoạn tay
-  var FUR = {
-    groom: { fill: "#2b2628", line: "#120e10", light: "#6d6468", paw: "#f7efe0", pawLine: "#b9a893", ear: "#d9a9a9" },
-    bride: { fill: "#e9a565", line: "#8a4a22", light: "#c0713a", paw: "#fff1da", pawLine: "#b98655", ear: "#f4b9ae" }
-  };
-  function catArt(who) {
-    var c = FUR[who], bride = who === "bride";
-    var ol = 'stroke="' + c.line + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
-    function p(d, fill, more) { return '<path d="' + d + '" fill="' + (fill || "none") + '" ' + (more || "") + "/>"; }
-    function hair(d, w) { return p(d, "none", 'stroke="' + c.light + '" stroke-width="' + (w || 1.3) + '" stroke-linecap="round"' + (bride ? "" : ' opacity=".75"')); }
-    function stripe(d) { return p(d, c.light, ""); }
-    var pawArt = function (x, y, r) {
-      return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + r * .95 + '" fill="' + c.paw + '" stroke="' + c.pawLine + '" stroke-width="1.5"/>';
-    };
-    var leg = p("M-12-8C-14 12-12 26-11 34C-17 36-18 46-11 46H8C14 46 13 37 10 34C13 22 13 6 12-8Z", c.fill, ol) +
-      p("M-11.5 31L-7 28L-3 31.5L1 28L5 31.5L10 29.5C11 32 10.5 34 11 35C14 39 13 45 8 45H-11C-17 45-16 37-11.5 34.5Z", c.paw, 'stroke="' + c.pawLine + '" stroke-width="1"') +
-      p("M-6 45V40M0 45V40", "none", 'stroke="' + c.pawLine + '" stroke-width="1.3" stroke-linecap="round"');
-    var arm = p("M-7.5-3C-7.5-11 7.5-11 7.5-3L7 " + UPPER + "C7 34-7 34-7 " + UPPER + "Z", c.fill, ol) +
-      (bride ? stripe("M-7 6L1 9L-7 11ZM7 15L-1 18L7 20Z") : hair("M-3 3C-4 9-4 14-3 20"));
-    var fore = p("M-7 0C-7-8 7-8 7 0L6.5 " + (FORE - 3) + "H-6.5Z", c.fill, ol) +
-      (bride ? stripe("M-6.5 5L1 8L-6.5 10ZM6.5 11L-1 14L6.5 16Z") : hair("M3 2C4 7 4 11 3 16")) +
-      pawArt(0, FORE, 8.6) + p("M-3 " + (FORE + 7.5) + "V" + (FORE + 3.5) + "M3 " + (FORE + 7.5) + "V" + (FORE + 3.5), "none", 'stroke="' + c.pawLine + '" stroke-width="1.3" stroke-linecap="round"') +
-      '<circle r="5.8" cy="-.5" fill="' + c.fill + '"/>'; // che đường viền ở khuỷu tay
-    var tailD = "M4 2C-20 6-35-12-29-34C-25-48-33-57-41-53";
-    var tail = p(tailD, "none", 'stroke="' + c.line + '" stroke-width="14.5" stroke-linecap="round"') +
-      p(tailD, "none", 'stroke="' + c.fill + '" stroke-width="11" stroke-linecap="round"') +
-      (bride ? p(tailD, "none", 'stroke="' + c.light + '" stroke-width="11" stroke-dasharray="4 11" stroke-dashoffset="-14"') : hair("M-8 1C-20 0-28-12-26-28"));
-    var body = p("M52 94C44 108 37 130 39 152C41 170 54 177 70 177C86 177 99 170 101 152C103 130 96 108 88 94C82 86 58 86 52 94Z", c.fill, ol) +
-      (bride
-        ? p("M57 93C54 103 55 110 51 118L55 117C52 130 52 146 56 157C60 169 80 169 84 157C88 146 88 130 85 117L89 118C85 110 86 103 83 93Z", c.paw) +
-          stripe("M42 124L52 129L40.5 131ZM39.5 141L50 146L39.5 149ZM98 124L88 129L99.5 131ZM100.5 141L90 146L100.5 149Z") +
-          p("M62 120L64 126M78 120L76 126M70 136V142M62 150L64 155M78 150L76 155", "none", 'stroke="#e5c79f" stroke-width="1.5" stroke-linecap="round"')
-        : hair("M50 112C45 124 44 136 46 148M57 108C53 118 52 126 52 134M92 118C96 130 96 140 94 152M64 160C70 163 76 162 80 159"));
-    var ear = "M33 55C27 36 30 17 36 7C47 13 57 23 62 36Z", inn = "M38 44C35 32 36 23 39 17C45 21 50 27 53 34Z";
-    var flip = 'transform="matrix(-1 0 0 1 140 0)"';
-    var head = p(ear, c.fill, ol) + p(inn, c.ear) + p(ear, c.fill, ol + " " + flip) + p(inn, c.ear, flip) +
-      p("M28 63C26 41 45 31 70 31C95 31 114 41 112 63C111 84 93 95 70 95C47 95 29 84 28 63Z", c.fill, ol) +
-      (bride
-        ? stripe("M67.5 33H72.5L70 47ZM57 34.5L62.5 33.5L63 45ZM83 34.5L77.5 33.5L77 45ZM29 60L40 64L29.5 66ZM31 72L42 73L33 78ZM111 60L100 64L110.5 66ZM109 72L98 73L107 78Z")
-        : hair("M52 38C58 35 64 34 70 34M36 52C38 47 41 44 45 41M36 78C40 84 46 88 52 90M96 86C101 82 104 78 106 73"));
-    function smile(x) { return "M" + (x - 7) + " 63C" + (x - 4) + " 56 " + (x + 4) + " 56 " + (x + 7) + " 63"; }
-    var ink = bride ? "#5b2d16" : "#fdf7ec";
-    var line = 'stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
-    var muzzle = (bride ? p("M70 50C66 60 58 62 52 70C46 80 56 92 70 92C84 92 94 80 88 70C82 62 74 60 70 50Z", c.paw) : "") +
-      '<ellipse cx="45" cy="73" rx="6.5" ry="4" fill="#e8798f" opacity="' + (bride ? .5 : .55) + '"/><ellipse cx="95" cy="73" rx="6.5" ry="4" fill="#e8798f" opacity="' + (bride ? .5 : .55) + '"/>' +
-      p("M66 69.5C68 68 72 68 74 69.5C74 72 71.5 74 70 74.5C68.5 74 66 72 66 69.5Z", "#ee8f98") +
-      p("M70 74.5V77M62.5 77.5C64 82 69 81.5 70 77C71 81.5 76 82 77.5 77.5", "none", line.replace("2.4", "2")) +
-      p("M40 77L22 74M41 81L24 83M100 77L118 74M99 81L116 83", "none", 'stroke="' + (bride ? "#fffaf0" : "#fdf7ec") + '" stroke-width="1.4" stroke-linecap="round"') +
-      (bride ? p("M22 74L40 77M24 83L41 81M118 74L100 77M116 83L99 81", "none", 'stroke="#a8632f" stroke-width=".7" stroke-linecap="round" opacity=".7"') : "");
-    var shut = p(smile(53) + smile(87), "none", line);
-    function eye(x) {
-      return bride
-        ? '<ellipse cx="' + x + '" cy="60" rx="5" ry="6.6" fill="#4a2413"/><circle cx="' + (x + 1.8) + '" cy="57.3" r="2" fill="#fff"/>'
-        : '<ellipse cx="' + x + '" cy="60" rx="7" ry="7.6" fill="#f7e9b0"/><ellipse cx="' + (x + .8) + '" cy="60.3" rx="4.2" ry="5.9" fill="#1a1516"/><circle cx="' + (x + 2.4) + '" cy="57.6" r="1.8" fill="#fff"/>';
-    }
-    var bow = '<g stroke="#7d2743" stroke-width="1.6" stroke-linejoin="round">' + p("M70 97C62 89 52 88 50 92C48 98 49 104 52 106C58 107 65 103 70 98Z", "#c2496f") + p("M70 97C78 89 88 88 90 92C92 98 91 104 88 106C82 107 75 103 70 98Z", "#c2496f") +
-      '<rect x="65.5" y="92.5" width="9" height="9.5" rx="3" fill="#d9638a"/></g>' + p("M54 95C57 96 60 97 63 98M86 95C83 96 80 97 77 98", "none", 'stroke="#f0a5bb" stroke-width="1.3" stroke-linecap="round"');
-    var lace = 'stroke="#e39ab0" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"';
-    var veil = p("M50 29C32 40 18 74 14 116Q20 122 25 117Q31 124 37 118Q44 125 50 118L62 92H78L90 118Q96 125 103 118Q109 124 115 117Q120 122 126 116C122 74 108 40 90 29Z", "#fffafa", lace + ' fill-opacity=".86"') +
-      p("M40 44C30 64 25 86 24 108M100 44C110 64 115 86 116 108M34 74C32 88 34 100 36 110M106 74C108 88 106 100 104 110", "none", 'stroke="#efb9c8" stroke-width="1" stroke-linecap="round"');
-    var petals = "";
-    [0, 72, 144, 216, 288].forEach(function (a) { petals += '<path d="M0 0C-5-3-5-10 0-11.5C5-10 5-3 0 0Z" transform="rotate(' + a + ')"/>'; });
-    var flower = p("M44 34C54 25 86 25 96 34C88 33 80 31 70 31C60 31 52 33 44 34Z", "#fffafa", lace) +
-      '<g transform="translate(46 30)">' + p("M4 4C10 8 16 8 20 5C15 1 9 0 4 4ZM-5 3C-10 9-16 10-20 8C-16 2-10 0-5 3Z", "#8fae72", 'stroke="#5f7d47" stroke-width="1"') +
-      '<g fill="#ea7d9d" stroke="#a83a60" stroke-width="1.2">' + petals + '</g><circle r="3" fill="#f7d774" stroke="#b98a2c" stroke-width=".8"/></g>';
-    return { leg: leg, arm: arm, fore: fore, tail: tail, body: body, head: head, face: muzzle, open: eye(53) + eye(87), shut: shut, bow: bride ? "" : bow, veil: bride ? veil : "", flower: bride ? flower : "" };
-  }
-  function buildCat(who, parent) {
-    var a = catArt(who), o = {};
-    o.root = el("in-cat", parent);
-    o.flip = el("in-flip", o.root);
-    if (who === "bride") o.flip.style.transform = "scaleX(-1)";
-    el("in-shade", o.flip);
-    o.lean = joint(70, 206, o.flip);
-    function at(x, y, html, on) { var j = joint(x, y, on); if (html) draw(j, html); return j; }
-    function abs(html, on) { return draw(on, '<g transform="translate(-70 -92)">' + html + "</g>"); }
-    var base = joint(-70, -206, o.lean);
-    o.tail = at(48, 164, a.tail, base);
-    o.legs = [at(57, 160, a.leg, base), at(83, 160, '<g transform="scale(-1 1)">' + a.leg + "</g>", base)];
-    o.headBack = joint(70, 92, base);
-    if (a.veil) abs(a.veil, o.headBack);
-    o.outer = at(50, SHOULDER[1], a.arm, base);
-    o.outerFore = at(0, UPPER, a.fore, o.outer);
-    draw(base, a.body);
-    o.head = joint(70, 92, base);
-    abs(a.head, o.head);
-    o.face = joint(0, 0, o.head);
-    abs(a.face, o.face);
-    o.open = joint(0, 0, o.face); abs(a.open, o.open);
-    o.shut = joint(0, 0, o.face); abs(a.shut, o.shut);
-    if (a.flower) abs(a.flower, o.head);
-    if (a.bow) draw(base, a.bow);
-    o.arm = at(SHOULDER[0], SHOULDER[1], a.arm, base);
-    o.fore = at(0, UPPER, a.fore, o.arm);
-    return o;
-  }
 
   /* ---------------- Khung cảnh ---------------- */
   var root = el("in-root", cover);
@@ -312,10 +212,10 @@
 
   /* ---------------- Cổng hoa ----------------
      Hai cánh cùng một đường viền (cánh phải lật ngang). Đường viền lồi ra khỏi trục giữa ít nhất 2px ở mọi
-     độ cao nên khi khép luôn đè lên nhau. Đoạn thẳng NOTCH là chỗ mèo nắm. */
-  var catH = tall ? Math.min(.225 * H, .52 * W) : Math.max(.29 * H, 122);
-  var S = catH / 2.06, ground = H - Math.max(8, .022 * H); // S: 100 đơn vị vẽ mèo tính ra px
-  var gripY = [ground - .74 * S, ground - .92 * S];
+     độ cao nên khi khép luôn đè lên nhau. */
+  // S: đơn vị cỡ chung của rèm, hoa ly, cánh hoa và bướm
+  var S = (tall ? Math.min(.225 * H, .52 * W) : Math.max(.29 * H, 122)) / 2.06, ground = H - Math.max(8, .022 * H);
+  var gripY = [ground - .74 * S, ground - .92 * S]; // độ cao điểm kéo của cánh trái, cánh phải: rèm nghiêng quanh điểm này
   var A = Math.max(16, Math.min(.07 * W, .036 * H)), M = .09 * H; // A: độ lồi, M: phần thừa phía ngoài để rèm nghiêng
   var EDGE = M + W / 2, PW = EDGE + 2 + A + 14; // EDGE: trục giữa tính trong khung của cánh trái
 
@@ -329,10 +229,10 @@
     }
     return d;
   }
-  var n1 = gripY[1] - .14 * S, n2 = gripY[0] + .14 * S;
+  var n1 = gripY[1] - .14 * S; // phần rèm phía trên điểm kéo: chia múi và đặt hoạ tiết theo đoạn này
   var up = Math.max(3, Math.round(n1 / (tall ? 105 : H / 6.5)));
   if (up % 2 === 0) up++;
-  var edgeD = "M" + (EDGE + 2) + " -4" + scallops(-4, n1, up, 1, EDGE + 2) + "V" + n2 + scallops(n2, H + 6, 1, .9, EDGE + 2);
+  var edgeD = "M" + (EDGE + 2) + " -4" + scallops(-4, H + 6, up + 2, 1, EDGE + 2);
   function panel(right) {
     var p = box(el("in-panel", scene), -M, 0, PW, H);
     if (right) p.style.left = px(W + M - PW);
@@ -369,7 +269,7 @@
 
   /* ---------------- Khung hoa ---------------- */
   var ow = tall ? Math.min(.215 * W, .13 * H) : Math.min(.105 * W, .17 * H);
-  var CX = tall ? .69 * S : Math.max(.72 * S, .066 * W); // tâm mèo khi đã đứng ở góc
+  var CX = tall ? .69 * S : Math.max(.72 * S, .066 * W); // tâm cụm hoa ly ở mỗi góc dưới
   [0, 1].forEach(function (side) {
     var f = side ? " scaleX(-1)" : "";
     // hoa lan rủ hai góc trên
@@ -390,7 +290,7 @@
     track(l, "transform", [[2.3, "translateY(-110%)", OUT], [3.1, "translateY(0)"], [8.4, "translateY(0)", "ease-in"], [9, "translateY(-110%)"]]);
   })();
 
-  // Hoa ly: lớp xa đứng sau mèo, lớp gần đứng trước chân mèo
+  // Hoa ly hai góc dưới: lớp sau nở trước, lớp trước (near) nở tiếp ngay sau
   function lily(x, y, size, rot, t, near) {
     var i = pic("lily", scene), s = size * S;
     box(i, x - s / 2, y - s * .44, s);
@@ -400,108 +300,31 @@
   }
   function lilies(list, near) {
     list.forEach(function (l, i) {
-      lily(l[0] * S + CX, H - l[1] * S, l[2], l[3], (near ? EXIT - .05 : 2.4) + i * .1, near);
-      lily(W - l[0] * S - CX, H - l[1] * S, l[2], -l[3] + 14, (near ? EXIT : 2.48) + i * .1, near);
+      lily(l[0] * S + CX, H - l[1] * S, l[2], l[3], (near ? 2.55 : 2.4) + i * .1, near);
+      lily(W - l[0] * S - CX, H - l[1] * S, l[2], -l[3] + 14, (near ? 2.6 : 2.48) + i * .1, near);
     });
   }
   lilies([[-.62, 1.3, .95, -34], [.72, .78, 1, 24]].concat(tall ? [] : [[1.4, .42, .85, -10]]), false);
 
-  /* ---------------- Mèo kéo rèm ---------------- */
-  var cats = el("in-cats", scene);
-  cats.style.fontSize = S + "px";
-  track(cats, "visibility", [[GONE, "visible"], [GONE + .02, "hidden"]]);
-
+  /* ---------------- Mở rèm ---------------- */
   function smooth(x) { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }
-  var HOLD = [.52, .37];                              // mép rèm cách tâm mèo: lúc đầu, lúc cuối
-  var last = Math.min(CX, .46 * S);                    // tâm mèo lúc mở hết, sau đó bước lại về CX
-  var gripEnd = last + HOLD[1] * S, travel = W / 2 - gripEnd; // mép rèm đi từ giữa màn hình tới gripEnd
-  var STEPS = 92, D2R = Math.PI / 180;
-  function pullAt(t) { // t: 0 → 1. Trả về mọi thứ của một khung, tính bằng đơn vị S (trừ d)
+  var travel = W / 2 - Math.min(CX, .46 * S) - .37 * S; // mỗi cánh đi từ giữa màn hình ra gần mép
+  var STEPS = 92;
+  function pullAt(t) { // t: 0 → 1. d: rèm đã đi được bao xa (px)
     var p = t < .5 ? 2.6 * Math.pow(t, 2.38) : 1 - 2.6 * Math.pow(1 - t, 2.38);
-    p = smooth(t) * .55 + p * .45;
-    var d = travel * p;                          // rèm đã đi được bao xa
-    var hold = HOLD[0] + (HOLD[1] - HOLD[0]) * smooth((p - .2) / .8); // mép rèm cách tâm mèo
-    var speed = Math.sin(Math.PI * t);
-    var walked = (d - (HOLD[0] - hold) * S) / S;    // quãng đường mèo đã lùi
-    var phase = walked / (tall ? .24 : .34) * Math.PI;
-    return { p: p, d: d, hold: hold, speed: speed, x: W / 2 - d - hold * S, phase: phase,
-      bob: -.035 * Math.abs(Math.sin(phase)) * Math.min(1, speed * 1.6), lean: -9 * Math.sin(Math.PI * Math.min(1, t * 1.05)) };
+    return { d: travel * (smooth(t) * .55 + p * .45), speed: Math.sin(Math.PI * t) };
   }
-  // Góc vai và khuỷu để bàn tay chạm đúng điểm (x, y) so với chân mèo
-  function reach(x, y, lean) {
-    var r = -lean * D2R, X = x * Math.cos(r) - y * Math.sin(r), Y = x * Math.sin(r) + y * Math.cos(r);
-    X -= (SHOULDER[0] - 70) / 100;
-    Y -= (SHOULDER[1] - 206) / 100;
-    var a = UPPER / 100, b = FORE / 100, q = Math.min(a + b - .002, Math.max(.05, Math.sqrt(X * X + Y * Y)));
-    var bend = Math.acos((a * a + b * b - q * q) / (2 * a * b)), in1 = Math.acos((a * a + q * q - b * b) / (2 * a * q));
-    var aim = Math.atan2(-X, Y);
-    return [(aim + in1) / D2R, -(180 - bend / D2R)];
-  }
-  function rot(a) { return "rotate(" + a.toFixed(2) + "deg)"; }
-
-  ["groom", "bride"].forEach(function (who, side) {
-    var wrap = el("in-catw", cats);
-    var c = buildCat(who, wrap), g = (gripY[side] - ground) / S; // độ cao chỗ nắm so với chân
-    var X = [], P = [], L = [], U = [], F = [], G = [[], []], i;
-    for (i = 0; i <= STEPS; i++) {
-      var t = PULL * i / STEPS, s = pullAt(i / STEPS), ik = reach(s.hold, g - s.bob, s.lean);
-      var x = s.x - .7 * S, sway = -3.2 * s.speed * (1 - .55 * i / STEPS); // phần rèm phía trên trễ hơn tay
-      X.push([t, move(side ? W - x - 1.4 * S : x, ground - 2.06 * S + s.bob * S)]);
-      P.push([t, "translateX(" + px(side ? s.d : -s.d) + ") skewX(" + (side ? -sway : sway).toFixed(3) + "deg)"]);
-      L.push([t, rot(s.lean)]);
-      U.push([t, rot(ik[0])]);
-      F.push([t, rot(ik[1])]);
-      G[0].push([t, rot(24 * Math.sin(s.phase) * Math.min(1, s.speed * 1.6))]);
-      G[1].push([t, rot(-24 * Math.sin(s.phase) * Math.min(1, s.speed * 1.6))]);
+  panels.forEach(function (panel, side) {
+    var P = [], dir = side ? 1 : -1, off = W / 2 + A + 40 + M * .3;
+    for (var i = 0; i <= STEPS; i++) {
+      var s = pullAt(i / STEPS), sway = 3.2 * s.speed * (1 - .55 * i / STEPS); // phần rèm phía trên trễ hơn điểm kéo
+      P.push([PULL * i / STEPS, "translateX(" + px(dir * s.d) + ") skewX(" + (dir * sway).toFixed(3) + "deg)"]);
     }
-    // Rèm tuột khỏi tay, trượt nốt ra ngoài
-    var off = W / 2 + A + 40 + M * .3;
-    P[P.length - 1][2] = "cubic-bezier(.5,0,.7,1)";
-    P.push([PULL + .55, "translateX(" + px(side ? off : -off) + ") skewX(0deg)"]);
-    track(panels[side], "transform", P);
-    track(panels[side], "visibility", [[0, "visible"], [PULL + .6, "visible"], [PULL + .62, "hidden"]]);
-    // Thả rèm, bước lại chỗ đứng chào
-    var home = CX - .7 * S, top = ground - 2.06 * S;
-    X[STEPS][2] = INOUT;
-    X.push([PULL + .55, move(side ? W - home - 1.4 * S : home, top)]);
-    X[STEPS + 1][0] = BOW;
-    [1, -1].forEach(function (d, n) { G[n].push([PULL + .1, rot(14 * d)], [PULL + .2, rot(0)], [PULL + .28, rot(-14 * d)], [BOW, rot(0)]); });
-    // Chào xong, bước ra khỏi mép màn hình phía mình
-    var away = home + 1.75 * S;
-    for (i = 0; i <= 24; i++) {
-      var u = i / 24, gone = away * Math.pow(u, 1.35), step = gone / (.36 * S) * Math.PI, when = EXIT + (GONE - EXIT) * u;
-      var at = home - gone;
-      X.push([when, move(side ? W - at - 1.4 * S : at, top - .03 * S * Math.abs(Math.sin(step)))]);
-      G[0].push([when, rot(20 * Math.sin(step))]);
-      G[1].push([when, rot(-20 * Math.sin(step))]);
-    }
-    track(c.root, "transform", X);
-    track(c.legs[0], "transform", G[0]);
-    track(c.legs[1], "transform", G[1]);
-    // Cúi chào, một tay đặt trước ngực
-    L.push([BOW, "rotate(0deg)", INOUT], [BOW + .3, "rotate(0deg) scale(1.03,.92)"], [BOW + .7, "rotate(0deg) scale(1.03,.92)", INOUT], [EXIT, "rotate(0deg)", "ease-in-out"], [EXIT + .2, "rotate(-4deg)"]);
-    track(c.lean, "transform", L);
-    U[STEPS][2] = OUT; F[STEPS][2] = OUT;
-    U.push([PULL + .35, rot(-10), INOUT], [BOW + .15, rot(38)], [BOW + .7, rot(38), INOUT], [EXIT + .05, rot(-14)], [GONE, rot(16)]);
-    F.push([PULL + .35, rot(-6), INOUT], [BOW + .15, rot(62)], [BOW + .7, rot(62), INOUT], [EXIT + .05, rot(-8)]);
-    track(c.arm, "transform", U);
-    track(c.fore, "transform", F);
-    track(c.outer, "transform", [[-PRE, rot(12)], [0, rot(12), INOUT], [.5, rot(38), "ease-in-out"], [1.7, rot(30), INOUT], [2.5, rot(12)]]);
-    track(c.outerFore, "transform", [[-PRE, rot(-8)], [0, rot(-8), INOUT], [.5, rot(-34)], [1.7, rot(-28), INOUT], [2.5, rot(-8)]]);
-    // Đầu: nhìn nhau, gật, kéo, cúi chào, quay ra ngoài bước đi
-    function head(x, y, a) { return "translate(" + x / 100 + "em," + y / 100 + "em) rotate(" + a + "deg)"; }
-    var heads = [[-PRE, head(0, 0, 0), INOUT], [-.62, head(1, 0, 5), INOUT], [-.42, head(1, 5, 9), INOUT], [-.2, head(1, -1, 4), INOUT], [.15, head(0, 0, 6), INOUT], [PULL * .8, head(0, 0, 5), INOUT],
-      [BOW, head(0, 0, 0), INOUT], [BOW + .3, head(1, 14, 4)], [BOW + .7, head(1, 14, 4), INOUT], [EXIT, head(0, -1, 0), "ease-in-out"], [EXIT + .2, head(-1, 0, -5)]];
-    track(c.head, "transform", heads);
-    track(c.headBack, "transform", heads);
-    track(c.face, "transform", [[-PRE, "translate(0,0)", INOUT], [-.62, "translate(.055em,0)"], [PULL, "translate(.045em,0)", INOUT], [BOW, "translate(0,0)"], [BOW + .3, "translate(0,.04em)"], [BOW + .7, "translate(0,.04em)", INOUT], [EXIT, "translate(0,0)"], [EXIT + .2, "translate(-.055em,0)"]]);
-    var SHUT = [[-PRE, 0], [-.5, 0], [-.44, 1], [-.22, 1], [-.16, 0], [1.2, 0], [1.26, 1], [2.3, 1], [2.36, 0], [BOW + .15, 0], [BOW + .21, 1], [BOW + .7, 1], [BOW + .76, 0]];
-    track(c.shut, "opacity", SHUT);
-    track(c.open, "opacity", SHUT.map(function (f) { return [f[0], 1 - f[1]]; }));
-    loop(c.tail, [{ transform: "rotate(-7deg)" }, { transform: "rotate(11deg)" }], 620 + side * 90, { direction: "alternate" });
-    // Chớp mắt: mắt khép quanh y = 60 (32 đơn vị trên cổ)
-    c.open.style.transformOrigin = "0 -.32em";
-    loop(c.open, [{ transform: "scaleY(1)" }, { transform: "scaleY(1)", offset: .9 }, { transform: "scaleY(.08)", offset: .94 }, { transform: "scaleY(1)", offset: .98 }, { transform: "scaleY(1)" }], 1900, { delay: side * 260 - 900 });
+    // Trượt nốt ra ngoài màn hình
+    P[STEPS][2] = "cubic-bezier(.5,0,.7,1)";
+    P.push([PULL + .55, "translateX(" + px(dir * off) + ") skewX(0deg)"]);
+    track(panel, "transform", P);
+    track(panel, "visibility", [[0, "visible"], [PULL + .6, "visible"], [PULL + .62, "hidden"]]);
   });
 
   lilies([[-.05, .66, 1.05, 6], [-.72, .16, 1.05, 12], [.5, .1, .85, -22], [1.12, .2, .95, 30]].concat(tall ? [[1.75, .02, .8, -8]] : [[1.9, .1, 1.05, -16], [2.7, -.02, .8, 20]]), true);
@@ -623,14 +446,14 @@
   var mono = box(el("in-mono", scene), W / 2 - mw / 2, mid - mh / 2, mw, mh);
   mono.innerHTML = monogram("in", "#8f3a55", mw, mh, true);
   // T: thanh ngang rồi thân; C: một mạch từ đầu tới cuối nét
-  var PEN = { bar: [GONE, 4.7, "cubic-bezier(.4,0,.6,1)"], stem: [4.52, 4.92, "cubic-bezier(.3,0,.5,1)"], c: [4.8, 5.66, "cubic-bezier(.4,.1,.5,.95)"] };
+  var PEN = { bar: [WRITE, 4.7, "cubic-bezier(.4,0,.6,1)"], stem: [4.52, 4.92, "cubic-bezier(.3,0,.5,1)"], c: [4.8, 5.66, "cubic-bezier(.4,.1,.5,.95)"] };
   Array.prototype.forEach.call(mono.querySelectorAll("[data-pen]"), function (p) {
     var t = PEN[p.dataset.pen];
     track(p, "strokeDashoffset", [[t[0], +p.dataset.len, t[2]], [t[1], 0]]);
   });
   shine(mono, 0, mw, mh, function (n) { n.innerHTML = monogram("inShine", "#f6b9c8", mw, mh, false); }, 5.6, 6.1);
   track(mono, "transform", [[5.95, "scale(1)", "ease-in"], [6.3, "scale(1.05)"]]);
-  track(mono, "opacity", [[GONE - .02, 0], [GONE, 1], [5.95, 1], [6.3, 0]]);
+  track(mono, "opacity", [[WRITE - .02, 0], [WRITE, 1], [5.95, 1], [6.3, 0]]);
 
   var fs = tall ? Math.min(.135 * W, .07 * H) : Math.min(.062 * W, .135 * H);
   var names = el("in-names", scene);
