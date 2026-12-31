@@ -12,10 +12,8 @@
   var guest = (cfg.showGuestName !== false && window.getGuestName) ? window.getGuestName(location.search) : "";
   if (guest) {
     var coverGuest = document.getElementById("coverGuest");
-    var inviteGuest = document.getElementById("inviteGuest");
     coverGuest.querySelector(".cg-name").textContent = guest;
     coverGuest.classList.toggle("is-long", guest.length > 28);
-    inviteGuest.textContent = guest;
     coverGuest.hidden = false;
     document.getElementById("cover").classList.add("has-guest"); // cây lá nhường chỗ cho tên
     document.getElementById("cover").classList.toggle("has-long", guest.length > 14);

@@ -451,8 +451,7 @@ html:not(.intro) .opening .seal, html:not(.intro) .opening .seal::before { anima
 .save-title { font-size: clamp(38px, calc(58 * var(--u)), 66px); letter-spacing: .02em; }
 .save-date { margin-top: .5em; font-size: clamp(27px, calc(36 * var(--u)), 42px); }
 .cap { margin-top: 18px; font: italic 500 clamp(14px, calc(16 * var(--u)), 18px)/1.65 "Montserrat", Arial, sans-serif; text-transform: uppercase; }
-.guest-line { width: min(540px, 100%); min-height: 46px; margin: 4px auto 0; display: flex; align-items: flex-end; justify-content: center; border-bottom: 2px dashed currentColor; }
-.guest-name { padding: 4px 0; font: 400 clamp(28px, calc(36 * var(--u)), 40px)/1.2 "Pinyon Script", cursive; overflow-wrap: anywhere; text-wrap: balance; }
+.cap + .cap { margin-top: 2px; } /* đọc liền với dòng "Trân trọng kính mời" ngay trên */
 .venue { margin-top: 18px; font-size: clamp(23px, calc(32 * var(--u)), 38px); font-weight: 500; line-height: 1.35; }
 .txt { width: min(100%, 580px); margin: 12px auto 0; font: 500 clamp(15px, calc(16 * var(--u)), 18px)/1.7 "Montserrat", Arial, sans-serif; text-wrap: pretty; }
 .save .hours { margin-top: 20px; }
